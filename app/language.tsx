@@ -1,0 +1,74 @@
+import { useState, useEffect } from "react";
+import { Text, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+import Container from "@/components/container";
+import { Button } from "@/components/ui/button";
+import { Colors } from "@/constants/Colors";
+import Sizes from "@/constants/Sizes";
+
+
+export default function LanguageScreen() {
+  const [name, setName] = useState("");
+  const router = useRouter();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const username = await AsyncStorage.getItem("name");
+      if (username) {
+        setName(username);
+      }
+    };
+    fetchData();
+  }, []);
+  return (
+    <Container style={styles.container}>
+      <Text style={styles.title}>
+        Mau belajar bahasa apa, <Text style={styles.nameText}>{name}</Text>?
+      </Text>
+      <Button
+        title="Indonesia"
+        style={[styles.buttonBase, styles.buttonSiswa]}
+        onPress={() => {
+          router.push("/(auth)/siswa");
+        }}
+      />
+      <Button
+        title="Inggris"
+        style={[styles.buttonBase, styles.buttonGuru]}
+        onPress={() => {
+          router.push("/(inggris)/home");
+        }}
+      />
+    </Container>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  title: {
+    fontSize: Sizes.xSmall,
+    textAlign: "center",
+    fontWeight: "bold",
+    fontFamily: "Sniglet-ExtraBold",
+  },
+  nameText: {
+    color: "orange",
+  },
+  buttonBase: {
+    alignItems: "center",
+    width: "100%",
+  },
+  buttonSiswa: {
+    backgroundColor: Colors.LightBlue,
+  },
+  buttonGuru: {
+    backgroundColor: Colors.Purple,
+    marginTop: Sizes.fixMedium,
+  },
+});
