@@ -10,6 +10,7 @@ import { colors } from "@/data/color";
 
 export default function ColorDetailScreen() {
   const router = useRouter();
+  const { id } = useLocalSearchParams();
 
   const currentId = parseInt(id as string);
   const currentColor = colors.find((color) => color.id === currentId);

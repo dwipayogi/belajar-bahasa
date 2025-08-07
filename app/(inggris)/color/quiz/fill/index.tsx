@@ -146,7 +146,7 @@ export default function ColorQuizScreen() {
       console.error("Error saving quiz answers:", error);
     }
 
-    router.push("/(inggris)/color/quiz/answer" as any);
+    router.push("/(inggris)/color/quiz/answer/1" as any);
 
     // Show results alert
     // Alert.alert(
