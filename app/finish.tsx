@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet } from "react-native";
+import { Text, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
 
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
@@ -6,19 +7,21 @@ import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
 export default function FinishScreen() {
+  const router = useRouter();
+
   return (
-    <Container>
-      <View style={styles.container}>
-        <Text style={styles.title}>Selamat!</Text>
-        <Text style={styles.subtitle}>Kamu telah menyelesaikan semua pelajaran.</Text>
-        <Button
+    <Container style={styles.container}>
+      <Text style={styles.title}>Selamat!</Text>
+      <Text style={styles.subtitle}>
+        Kamu telah menyelesaikan semua pelajaran.
+      </Text>
+      <Button
         title="Kembali ke Beranda"
-          onPress={() => {
-            // Navigate to home or any other screen
-          }}
-          style={styles.button}
-        />
-      </View>
+        onPress={() => {
+          router.push("/home");
+        }}
+        style={styles.button}
+      />
     </Container>
   );
 }
@@ -28,8 +31,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    padding: Sizes.fixSmall,
-    backgroundColor: Colors.White,
   },
   title: {
     fontSize: Sizes.fixLarge,
@@ -44,5 +45,6 @@ const styles = StyleSheet.create({
   button: {
     width: "100%",
     paddingVertical: Sizes.fixXSmall,
+    backgroundColor: Colors.Black,
   },
 });

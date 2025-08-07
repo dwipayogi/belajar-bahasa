@@ -10,7 +10,6 @@ import { colors } from "@/data/color";
 
 export default function ColorDetailScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams();
 
   const currentId = parseInt(id as string);
   const currentColor = colors.find((color) => color.id === currentId);
@@ -57,8 +56,7 @@ export default function ColorDetailScreen() {
     if (!isLast) {
       router.push(`/(inggris)/color/${currentId + 1}` as any);
     } else {
-      // Go back to home when finished
-      router.push("/(inggris)/home" as any);
+      router.push("/(inggris)/color/quiz/fill" as any);
     }
   };
 

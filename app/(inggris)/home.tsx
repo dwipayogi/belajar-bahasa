@@ -38,7 +38,9 @@ export default function HomeScreen() {
         </TouchableOpacity>
         <TouchableOpacity
           style={[styles.button, styles.buttonFamily]}
-          onPress={() => {}}
+          onPress={() => {
+            router.push("/(inggris)/family/1");
+          }}
         >
           <Image
             source={require("@/assets/images/icon/family.svg")}
