@@ -92,28 +92,21 @@ export default function QuizPage() {
       // Pindah ke pertanyaan berikutnya
       router.push(`/(inggris)/color/quiz/answer/${nextQuestionId}`);
     } else {
-      // Tampilkan hasil akhir dan kembali ke halaman colors
-      Alert.alert(
-        isCorrect ? "Correct!" : "Wrong!",
-        isCorrect
-          ? "Great job!"
-          : `The correct answer is: ${currentQuestion.answer}`,
-        [{ text: "Finish", onPress: () => router.push("/(inggris)/colors") }]
-      );
+      router.push("/(inggris)/color/quiz/drag");
     }
   };
 
   return (
     <Container style={styles.container}>
       <Text style={styles.title}>Quiz</Text>
-        <Image source={currentQuestion.image} style={styles.image} />
-        <TextInputComponent
-          style={styles.textInput}
-          placeholder="Type your answer"
-          value={userAnswer}
-          onChangeText={handleAnswerChange}
-          autoCapitalize="none"
-        />
+      <Image source={currentQuestion.image} style={styles.image} />
+      <TextInputComponent
+        style={styles.textInput}
+        placeholder="Type your answer"
+        value={userAnswer}
+        onChangeText={handleAnswerChange}
+        autoCapitalize="none"
+      />
 
       <View style={styles.buttonContainer}>
         <Button

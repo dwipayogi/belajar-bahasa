@@ -69,7 +69,7 @@ export default function NumberQuizScreen() {
       router.push(`/(inggris)/number/quiz/${currentId + 1}` as any);
     } else {
       // Go back to home when quiz is finished
-      router.push("/(inggris)/home");
+      router.push("/(inggris)/english" as any);
     }
   };
 

@@ -6,7 +6,7 @@ import Container from "@/components/container";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
-export default function HomeScreen() {
+export default function EnglishScreen() {
   const router = useRouter();
   return (
     <Container style={styles.container}>

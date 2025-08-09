@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "belajarbahasa",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
@@ -36,7 +36,8 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-audio"
+      "expo-audio",
+      "expo-video"
     ],
     "experiments": {
       "typedRoutes": true
@@ -44,7 +45,7 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "c76c3297-0656-442b-9d00-55f0f0d4faca"
+        "projectId": "515e5068-da25-42b0-a4a2-18922477e26b"
       }
     },
     "owner": "dwipayogi"

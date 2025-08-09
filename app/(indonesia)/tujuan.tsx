@@ -1,0 +1,43 @@
+import { View, Text, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+
+import Container from "@/components/container";
+import { Button } from "@/components/ui/button";
+import { Colors } from "@/constants/Colors";
+import Sizes from "@/constants/Sizes";
+
+export default function TujuanScreen() {
+  const router = useRouter();
+
+  return (
+    <Container style={styles.container}>
+      <Text style={styles.title}>
+        “Tujuan: Mengenal dan membuat kalimat sederhana.”
+      </Text>
+      <Button title="Mulai Belajar" onPress={() => {
+        router.push("/(indonesia)/video" as any);
+      }} style={styles.button} />
+    </Container>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "space-around",
+    alignItems: "center",
+    padding: Sizes.fixLarge,
+  },
+  title: {
+    fontSize: Sizes.small,
+    fontFamily: "Sniglet-ExtraBold",
+    textAlign: "center",
+    fontWeight: "bold",
+    marginBottom: Sizes.fixMedium,
+  },
+  button: {
+    marginTop: Sizes.fixLarge,
+    backgroundColor: Colors.Green,
+    width: "100%",
+  },
+});

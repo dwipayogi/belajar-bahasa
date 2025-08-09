@@ -17,7 +17,7 @@ export default function FamilyDetailScreen() {
 
   // If family member not found, redirect to family list
   if (!currentFamily) {
-    router.replace("/(inggris)/home");
+    router.replace("/(inggris)/english");
     return null;
   }
 
