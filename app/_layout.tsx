@@ -2,15 +2,17 @@ import { Stack } from "expo-router/stack";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
-import "react-native-reanimated";
+import 'react-native-reanimated';
 
 import { ModalProvider } from "@/hooks/useModal";
 import ConfirmationModal from "@/components/modal";
 
-export { ErrorBoundary } from "expo-router";
+export {
+  ErrorBoundary,
+} from 'expo-router';
 
 export const unstable_settings = {
-  initialRouteName: "index",
+  initialRouteName: 'index',
 };
 
 SplashScreen.preventAutoHideAsync();
@@ -52,5 +54,5 @@ function RootLayoutNav() {
       </Stack>
       <ConfirmationModal />
     </ModalProvider>
-  );
+  )
 }
