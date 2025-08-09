@@ -1,6 +1,6 @@
 import { Stack } from "expo-router/stack";
 
-export default function InggrisLayout() {
+export default function IndonesiaLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="indonesia" options={{ headerShown: false }} />
@@ -8,9 +8,9 @@ export default function InggrisLayout() {
       <Stack.Screen name="video" options={{ headerShown: false }} />
       <Stack.Screen name="tujuan" options={{ headerShown: false }} />
       <Stack.Screen name="contoh" options={{ headerShown: false }} />
-      <Stack.Screen name="latihan" options={{ headerShown: false }} />
-      <Stack.Screen name="quiz" options={{ headerShown: false }} />
       <Stack.Screen name="latihan/[id]" options={{ headerShown: false }} />
+      <Stack.Screen name="quiz" options={{ headerShown: false }} />
+      <Stack.Screen name="quiz/[id]" options={{ headerShown: false }} />
     </Stack>
   );
 }
