@@ -5,7 +5,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { colorsQuiz, FillBlankQuestion } from "@/data/color";
@@ -168,6 +168,7 @@ export default function ColorQuizScreen() {
 
   return (
     <Container style={styles.container}>
+      <ExitButton />
       <Text style={styles.pageTitle}>Quiz</Text>
 
       {questions.map((question, questionIndex) => (

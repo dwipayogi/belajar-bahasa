@@ -1,9 +1,9 @@
-import { View, Text, StyleSheet } from "react-native";
+import { Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
@@ -11,6 +11,7 @@ export default function MateriScreen() {
   const router = useRouter();
   return (
     <Container style={styles.container}>
+      <ExitButton />
       <Text style={styles.text}>Contoh “Ibu memasak.”</Text>
       <Button
         style={styles.button}

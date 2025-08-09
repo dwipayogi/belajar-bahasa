@@ -3,6 +3,9 @@ import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+import { ModalProvider } from "@/hooks/useModal";
+import ConfirmationModal from "@/components/modal";
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -22,13 +25,16 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
-      <Stack.Screen name="language" options={{ headerShown: false }} />
-      <Stack.Screen name="finish" options={{ headerShown: false }} />
-      <Stack.Screen name="(inggris)" options={{ headerShown: false }} />
-      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-    </Stack>
+    <ModalProvider>
+      <Stack initialRouteName="index" screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="language" options={{ headerShown: false }} />
+        <Stack.Screen name="finish" options={{ headerShown: false }} />
+        <Stack.Screen name="(inggris)" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
+      <ConfirmationModal />
+    </ModalProvider>
   );
 }

@@ -3,7 +3,7 @@ import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { colors } from "@/data/color";
@@ -69,6 +69,7 @@ export default function ColorDetailScreen() {
 
   return (
     <Container style={[styles.container, { backgroundColor }]}>
+      <ExitButton />
       <Text style={styles.title}> </Text>
 
       <View style={styles.imageContainer}>

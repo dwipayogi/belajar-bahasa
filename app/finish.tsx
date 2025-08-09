@@ -18,7 +18,7 @@ export default function FinishScreen() {
       <Button
         title="Kembali ke Beranda"
         onPress={() => {
-          router.push("/home");
+          router.push("/");
         }}
         style={styles.button}
       />

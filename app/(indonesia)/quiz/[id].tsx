@@ -3,6 +3,7 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 
 import Container from "@/components/container";
+import { ExitButton } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { quizData } from "@/data/indo";
@@ -137,6 +138,7 @@ export default function QuizScreen() {
 
   return (
     <Container style={[styles.container, { backgroundColor }]}>
+      <ExitButton />
       <Text style={styles.title}>Quiz {currentId}</Text>
 
       <View style={styles.contentContainer}>
@@ -150,7 +152,7 @@ export default function QuizScreen() {
               disabled={showResult}
             >
               <Text style={getOptionTextStyle(option.id)}>
-                {option.id.toUpperCase()}. {option.text}
+                {option.text}
               </Text>
             </TouchableOpacity>
           ))}
@@ -238,7 +240,7 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
     fontSize: Sizes.xSmall,
-    textAlign: "left",
+    textAlign: "center",
   },
   correctAnswerText: {
     color: Colors.White,

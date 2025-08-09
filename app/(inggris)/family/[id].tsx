@@ -3,7 +3,7 @@ import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { family } from "@/data/family";
@@ -63,6 +63,7 @@ export default function FamilyDetailScreen() {
 
   return (
     <Container style={[styles.container, { backgroundColor }]}>
+      <ExitButton />
       <View style={styles.imageContainer}>
         <Image source={currentFamily.image} style={styles.image} />
       </View>

@@ -2,6 +2,7 @@ import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 
+import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
@@ -10,6 +11,7 @@ export default function IndonesiaScreen() {
   const router = useRouter();
   return (
     <Container style={styles.container}>
+      <ExitButton />
       <View style={styles.buttonContainer}>
         <TouchableOpacity
           style={[styles.button, styles.buttonMateri]}
@@ -26,7 +28,7 @@ export default function IndonesiaScreen() {
         <TouchableOpacity
           style={[styles.button, styles.buttonVideo]}
           onPress={() => {
-            router.push("/(inggris)/colors");
+            router.push("/(indonesia)/video");
           }}
         >
           <Image
@@ -38,7 +40,7 @@ export default function IndonesiaScreen() {
         <TouchableOpacity
           style={[styles.button, styles.buttonLatihan]}
           onPress={() => {
-            router.push("/(inggris)/family/1");
+            router.push("/(indonesia)/latihan/1");
           }}
         >
           <Image
@@ -50,7 +52,7 @@ export default function IndonesiaScreen() {
                 <TouchableOpacity
           style={[styles.button, styles.buttonQuiz]}
           onPress={() => {
-            router.push("/(inggris)/family/1");
+            router.push("/(indonesia)/quiz/1");
           }}
         >
           <Image

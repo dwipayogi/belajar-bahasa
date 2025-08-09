@@ -1,6 +1,8 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
+import { useState } from "react";
 
+import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
@@ -9,6 +11,10 @@ import { latihanData } from "@/data/indo";
 export default function LatihanScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [showResult, setShowResult] = useState(false);
+  const [arrangedWords, setArrangedWords] = useState<string[]>([]);
+  const [availableWords, setAvailableWords] = useState<string[]>([]);
 
   const currentId = parseInt(id as string);
   const currentLatihan = latihanData.find(
@@ -47,11 +53,14 @@ export default function LatihanScreen() {
       : Colors.Black;
 
   const handleNext = () => {
-    if (!isLast) {
-      router.push(`/(indonesia)/latihan/${currentId + 1}` as any);
+    if (showResult) {
+      if (!isLast) {
+        router.push(`/(indonesia)/latihan/${currentId + 1}` as any);
+      } else {
+        router.push("/(indonesia)/quiz" as any);
+      }
     } else {
-      // Go back to materi when finished
-      router.push("/(indonesia)/quiz" as any);
+      handleSubmit();
     }
   };
 
@@ -61,6 +70,80 @@ export default function LatihanScreen() {
     }
   };
 
+  const handleAnswerSelect = (optionId: string) => {
+    if (!showResult) {
+      setSelectedAnswer(optionId);
+    }
+  };
+
+  const handleSubmit = () => {
+    if (!selectedAnswer) {
+      Alert.alert("Peringatan", "Silakan pilih jawaban terlebih dahulu!");
+      return;
+    }
+
+    setShowResult(true);
+    const isCorrect = selectedAnswer === currentLatihan.answer;
+
+    setTimeout(() => {
+      Alert.alert(
+        isCorrect ? "Benar!" : "Salah!",
+        isCorrect
+          ? "Jawaban Anda benar!"
+          : `Jawaban yang benar adalah: ${
+              currentLatihan.options?.find(
+                (opt) => opt.id === currentLatihan.answer
+              )?.text
+            }`,
+        [
+          {
+            text: "OK",
+            onPress: () => {
+              // Auto proceed to next question or finish
+              if (!isLast) {
+                router.push(`/(indonesia)/latihan/${currentId + 1}` as any);
+              } else {
+                router.push("/(indonesia)/quiz" as any);
+              }
+            },
+          },
+        ]
+      );
+    }, 500);
+  };
+
+  const getOptionStyle = (optionId: string) => {
+    if (!showResult) {
+      return selectedAnswer === optionId
+        ? [styles.answerButton, styles.selectedAnswer]
+        : styles.answerButton;
+    }
+
+    // Show results
+    if (optionId === currentLatihan.answer) {
+      return [styles.answerButton, styles.correctAnswer];
+    } else if (
+      optionId === selectedAnswer &&
+      optionId !== currentLatihan.answer
+    ) {
+      return [styles.answerButton, styles.wrongAnswer];
+    }
+    return [styles.answerButton, styles.disabledAnswer];
+  };
+
+  const getOptionTextStyle = (optionId: string) => {
+    if (showResult && optionId === currentLatihan.answer) {
+      return [styles.answerButtonText, styles.correctAnswerText];
+    } else if (
+      showResult &&
+      optionId === selectedAnswer &&
+      optionId !== currentLatihan.answer
+    ) {
+      return [styles.answerButtonText, styles.wrongAnswerText];
+    }
+    return styles.answerButtonText;
+  };
+
   const renderContent = () => {
     if (currentLatihan.type === "pilihan") {
       return (
@@ -68,8 +151,15 @@ export default function LatihanScreen() {
           <Text style={styles.question}>{currentLatihan.question}</Text>
           <View style={styles.optionsContainer}>
             {currentLatihan.options?.map((option) => (
-              <TouchableOpacity key={option.id} style={styles.answerButton}>
-                <Text style={styles.answerButtonText}>{option.text}</Text>
+              <TouchableOpacity
+                key={option.id}
+                style={getOptionStyle(option.id)}
+                onPress={() => handleAnswerSelect(option.id)}
+                disabled={showResult}
+              >
+                <Text style={getOptionTextStyle(option.id)}>
+                  {option.text}
+                </Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -99,6 +189,7 @@ export default function LatihanScreen() {
 
   return (
     <Container style={[styles.container, { backgroundColor }]}>
+      <ExitButton />
       <Text style={styles.title}>Latihan {currentId}</Text>
 
       {renderContent()}
@@ -116,7 +207,9 @@ export default function LatihanScreen() {
           style={[styles.button, { backgroundColor: nextPageColor }]}
           onPress={handleNext}
         >
-          <Text style={styles.buttonText}>{isLast ? "Selesai" : "Next"}</Text>
+          <Text style={styles.buttonText}>
+            {showResult ? (isLast ? "Selesai" : "Next") : "Submit"}
+          </Text>
         </TouchableOpacity>
       </View>
     </Container>
@@ -164,11 +257,33 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.fixLarge,
     width: "100%",
   },
+  selectedAnswer: {
+    backgroundColor: "rgba(255, 255, 255, 0.3)",
+  },
+  correctAnswer: {
+    backgroundColor: "rgba(76, 175, 80, 0.8)",
+    borderColor: "#4CAF50",
+  },
+  wrongAnswer: {
+    backgroundColor: "rgba(244, 67, 54, 0.8)",
+    borderColor: "#F44336",
+  },
+  disabledAnswer: {
+    opacity: 0.5,
+  },
   answerButtonText: {
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
     fontSize: Sizes.xSmall,
     textAlign: "center",
+  },
+  correctAnswerText: {
+    color: Colors.White,
+    fontWeight: "bold",
+  },
+  wrongAnswerText: {
+    color: Colors.White,
+    fontWeight: "bold",
   },
   wordsContainer: {
     width: "100%",

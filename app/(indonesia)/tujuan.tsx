@@ -1,8 +1,8 @@
-import { View, Text, StyleSheet } from "react-native";
+import { Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
@@ -11,12 +11,17 @@ export default function TujuanScreen() {
 
   return (
     <Container style={styles.container}>
+      <ExitButton />
       <Text style={styles.title}>
         “Tujuan: Mengenal dan membuat kalimat sederhana.”
       </Text>
-      <Button title="Mulai Belajar" onPress={() => {
-        router.push("/(indonesia)/video" as any);
-      }} style={styles.button} />
+      <Button
+        title="Mulai Belajar"
+        onPress={() => {
+          router.push("/(indonesia)/video" as any);
+        }}
+        style={styles.button}
+      />
     </Container>
   );
 }

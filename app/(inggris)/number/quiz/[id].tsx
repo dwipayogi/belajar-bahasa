@@ -4,7 +4,7 @@ import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { numbersQuiz } from "@/data/number";
@@ -13,7 +13,7 @@ export default function NumberQuizScreen() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [isAnswered, setIsAnswered] = useState(false);
+  const [showResult, setShowResult] = useState(false);
 
   const currentId = parseInt(id as string);
   const currentQuiz = numbersQuiz.find((quiz) => quiz.id === currentId);
@@ -50,27 +50,54 @@ export default function NumberQuizScreen() {
       : Colors.Black;
 
   const handleAnswerSelect = (answer: number) => {
-    if (isAnswered) return;
-
-    setSelectedAnswer(answer);
-    setIsAnswered(true);
-
-    if (answer === currentQuiz.answer) {
-      Alert.alert("Correct!", "Well done! You got it right.", [{ text: "OK" }]);
-    } else {
-      Alert.alert("Wrong!", `The correct answer is ${currentQuiz.answer}.`, [
-        { text: "OK" },
-      ]);
+    if (!showResult) {
+      setSelectedAnswer(answer);
     }
   };
 
   const handleNext = () => {
-    if (!isLast) {
-      router.push(`/(inggris)/number/quiz/${currentId + 1}` as any);
+    if (showResult) {
+      if (!isLast) {
+        router.push(`/(inggris)/number/quiz/${currentId + 1}` as any);
+      } else {
+        // Go back to home when quiz is finished
+        router.push("/(inggris)/english" as any);
+      }
     } else {
-      // Go back to home when quiz is finished
-      router.push("/(inggris)/english" as any);
+      handleSubmit();
     }
+  };
+
+  const handleSubmit = () => {
+    if (!selectedAnswer) {
+      Alert.alert("Warning", "Please select an answer first!");
+      return;
+    }
+
+    setShowResult(true);
+    const isCorrect = selectedAnswer === currentQuiz.answer;
+
+    setTimeout(() => {
+      Alert.alert(
+        isCorrect ? "Correct!" : "Wrong!",
+        isCorrect
+          ? "Well done! You got it right."
+          : `The correct answer is ${currentQuiz.answer}.`,
+        [
+          {
+            text: "OK",
+            onPress: () => {
+              // Auto proceed to next question or finish
+              if (!isLast) {
+                router.push(`/(inggris)/number/quiz/${currentId + 1}` as any);
+              } else {
+                router.push("/(inggris)/english" as any);
+              }
+            },
+          },
+        ]
+      );
+    }, 500);
   };
 
   const handlePrevious = () => {
@@ -82,16 +109,23 @@ export default function NumberQuizScreen() {
   const renderImageOption = (count: number, index: number) => {
     const isCorrect = count === currentQuiz.answer;
     const isSelected = selectedAnswer === count;
-    const showResult = isAnswered;
 
     let borderColor = Colors.White;
-    if (showResult) {
-      if (isSelected && isCorrect) {
-        borderColor = Colors.Green;
+    let backgroundColor = "rgba(255, 255, 255, 0.2)";
+
+    if (!showResult) {
+      if (isSelected) {
+        backgroundColor = "rgba(255, 255, 255, 0.3)";
+      }
+    } else {
+      if (isCorrect) {
+        backgroundColor = "rgba(76, 175, 80, 0.8)";
+        borderColor = "#4CAF50";
       } else if (isSelected && !isCorrect) {
-        borderColor = Colors.Red;
-      } else if (isCorrect) {
-        borderColor = Colors.Green;
+        backgroundColor = "rgba(244, 67, 54, 0.8)";
+        borderColor = "#F44336";
+      } else {
+        backgroundColor = "rgba(255, 255, 255, 0.1)";
       }
     }
 
@@ -100,10 +134,15 @@ export default function NumberQuizScreen() {
         key={index}
         style={[
           styles.optionContainer,
-          { borderColor, borderWidth: showResult ? 3 : 1 },
+          {
+            borderColor,
+            backgroundColor,
+            borderWidth:
+              showResult && (isCorrect || (isSelected && !isCorrect)) ? 5 : 2,
+          },
         ]}
         onPress={() => handleAnswerSelect(count)}
-        disabled={isAnswered}
+        disabled={showResult}
       >
         <Text style={styles.optionNumber}>{count}</Text>
         <View style={styles.optionImageContainer}>
@@ -121,6 +160,7 @@ export default function NumberQuizScreen() {
 
   return (
     <Container style={[styles.container, { backgroundColor }]}>
+      <ExitButton />
       <View style={styles.questionContainer}>
         <Text style={styles.questionTitle}>How many is</Text>
         <Text style={styles.title}>{currentQuiz.title}?</Text>
@@ -141,16 +181,9 @@ export default function NumberQuizScreen() {
           />
         )}
         <Button
-          title={isLast ? "Finish Quiz" : "Next"}
-          style={[
-            styles.button,
-            {
-              backgroundColor: nextPageColor,
-              opacity: isAnswered ? 1 : 0.5,
-            },
-          ]}
+          title={showResult ? (isLast ? "Finish Quiz" : "Next") : "Submit"}
+          style={[styles.button, { backgroundColor: nextPageColor }]}
           onPress={handleNext}
-          disabled={!isAnswered}
         />
       </View>
     </Container>

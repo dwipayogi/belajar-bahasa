@@ -1,11 +1,11 @@
-import { View, Text, StyleSheet, Alert, ScrollView } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import TextInputComponent from "@/components/ui/textInput";
 import { colorsQuiz, AnswerQuestion } from "@/data/color";
 import { Colors } from "@/constants/Colors";
@@ -98,6 +98,7 @@ export default function QuizPage() {
 
   return (
     <Container style={styles.container}>
+      <ExitButton />
       <Text style={styles.title}>Quiz</Text>
       <Image source={currentQuestion.image} style={styles.image} />
       <TextInputComponent

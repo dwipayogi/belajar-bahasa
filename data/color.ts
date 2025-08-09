@@ -1,4 +1,3 @@
-import { Colors } from "@/constants/Colors";
 
 // Add TypeScript interfaces for our quiz data
 export interface FillBlankQuestion {
@@ -24,22 +23,22 @@ export const colors = [
   {
     id: 1,
     title: "Red",
-    image: require("@/assets/images/icon/numbers.svg"),
+    image: require("@/assets/images/icon/backpack.svg"),
   },
   {
     id: 2,
     title: "Blue",
-    image: require("@/assets/images/icon/pencil.svg"),
+    image: require("@/assets/images/icon/eraser.svg"),
   },
   {
     id: 3,
     title: "Green",
-    image: require("@/assets/images/icon/eraser.svg"),
+    image: require("@/assets/images/icon/book.svg"),
   },
   {
     id: 4,
     title: "Yellow",
-    image: require("@/assets/images/icon/book.svg"),
+    image: require("@/assets/images/icon/ruler.svg"),
   },
 ];
 
@@ -60,22 +59,22 @@ export const colorsQuiz: Quiz[] = [
     questions: [
       {
         id: 1,
-        image: require("@/assets/images/icon/numbers.svg"),
+        image: require("@/assets/images/icon/backpack.svg"),
         answer: "red",
       },
       {
         id: 2,
-        image: require("@/assets/images/icon/pencil.svg"),
+        image: require("@/assets/images/icon/eraser.svg"),
         answer: "blue",
       },
       {
         id: 3,
-        image: require("@/assets/images/icon/eraser.svg"),
+        image: require("@/assets/images/icon/book.svg"),
         answer: "green",
       },
       {
         id: 4,
-        image: require("@/assets/images/icon/book.svg"),
+        image: require("@/assets/images/icon/ruler.svg"),
         answer: "yellow",
       },
     ] as AnswerQuestion[],

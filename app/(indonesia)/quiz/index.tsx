@@ -2,7 +2,7 @@ import { View, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
@@ -15,6 +15,7 @@ export default function QuizScreen() {
 
   return (
     <Container style={styles.container}>
+      <ExitButton />
       <View></View>
       <View>
         <Text style={styles.title}>Quiz</Text>
@@ -52,6 +53,6 @@ const styles = StyleSheet.create({
   startButton: {
     backgroundColor: Colors.Purple,
     paddingVertical: Sizes.fixSmall,
-    paddingHorizontal: Sizes.fixLarge,
+    width: "100%",
   },
 });

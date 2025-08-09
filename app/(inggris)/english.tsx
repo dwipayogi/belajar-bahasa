@@ -3,13 +3,18 @@ import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 
 import Container from "@/components/container";
+import { ExitButton } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
 export default function EnglishScreen() {
   const router = useRouter();
+
   return (
     <Container style={styles.container}>
+      {/* X Button in top right corner */}
+      <ExitButton />
+
       <Text style={styles.title}>Hello, How Are You?</Text>
       <View style={styles.buttonContainer}>
         <TouchableOpacity

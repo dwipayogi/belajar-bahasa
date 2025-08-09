@@ -40,5 +40,29 @@ export const family = [
     pronounced: "(gren-madher)",
     translation: "Nenek",
     image: require("@/assets/images/person/nenek.svg"),
+  },
+];
+
+export const familyQuiz = [
+  {
+    id: 1,
+    type: "match",
+    name: ["Grandfather", "Mother", "Sister", "Father"],
+    image: [
+      require("@/assets/images/person/nenek.svg"),
+      require("@/assets/images/person/ibu.svg"),
+      require("@/assets/images/person/anak-perempuan.svg"),
+      require("@/assets/images/person/ayah.svg"),
+    ],
+  },
+  {
+    id: 2,
+    type: "listening",
+    // audio: require("@/assets/audio/family/brother.mp3"),
+  },
+  {
+    id: 3,
+    type: "listening",
+    // audio: require("@/assets/audio/family/grandmother.mp3"),
   }
-]
+];

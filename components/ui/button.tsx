@@ -9,6 +9,7 @@ import { Image } from "expo-image";
 
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { useModal } from "@/hooks/useModal";
 
 const FONT_FAMILY = "Sniglet-ExtraBold";
 
@@ -17,6 +18,8 @@ interface ButtonProps extends TouchableOpacityProps {
   title: string;
   image?: string;
 }
+
+interface ExitButtonProps extends TouchableOpacityProps {}
 
 function ButtonWithImage({
   subtitle,
@@ -51,6 +54,28 @@ function Button({ title, onPress, style, ...props }: ButtonProps) {
       {...props}
     >
       <Text style={styles.text}>{title}</Text>
+    </TouchableOpacity>
+  );
+}
+
+function ExitButton({ onPress, style, ...props }: ExitButtonProps) {
+  const { showModal, setModalContent } = useModal();
+
+  const handlePress = () => {
+    setModalContent(
+      "Konfirmasi Keluar",
+      "Apakah Anda yakin ingin keluar dari pembelajaran?"
+    );
+    showModal();
+  };
+
+  return (
+    <TouchableOpacity
+      onPress={handlePress}
+      style={[styles.exitButton, style]}
+      {...props}
+    >
+      <Text style={styles.exitButtonText}>×</Text>
     </TouchableOpacity>
   );
 }
@@ -91,6 +116,24 @@ const styles = StyleSheet.create({
     height: Sizes.large,
     resizeMode: "contain",
   },
+  exitButton: {
+    position: "absolute",
+    top: 50,
+    right: 20,
+    width: 40,
+    height: 40,
+    backgroundColor: Colors.White,
+    borderWidth: 1,
+    borderColor: Colors.Red,
+    borderRadius: 20,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  exitButtonText: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: Colors.Red,
+  },
 });
 
-export { ButtonWithImage, Button };
+export { ButtonWithImage, Button, ExitButton };

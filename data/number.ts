@@ -11,7 +11,7 @@ export const numbers = [
     title: "One",
     pronounced: "(wan)",
     subtitle: "1",
-    image: require("@/assets/images/icon/pencil.svg"),
+    image: require("@/assets/images/icon/backpack.svg"),
   },
   {
     id: 2,
@@ -32,7 +32,7 @@ export const numbers = [
     title: "Four",
     pronounced: "(for)",
     subtitle: "4",
-    image: require("@/assets/images/icon/pencil.svg"),
+    image: require("@/assets/images/icon/backpack.svg"),
   },
   {
     id: 5,
@@ -53,7 +53,7 @@ export const numbers = [
     title: "Seven",
     pronounced: "(seven)",
     subtitle: "7",
-    image: require("@/assets/images/icon/pencil.svg"),
+    image: require("@/assets/images/icon/backpack.svg"),
   },
   {
     id: 8,
@@ -74,7 +74,7 @@ export const numbers = [
     title: "Ten",
     pronounced: "(ten)",
     subtitle: "10",
-    image: require("@/assets/images/icon/pencil.svg"),
+    image: require("@/assets/images/icon/backpack.svg"),
   },
 ];
 
@@ -91,7 +91,7 @@ export const numbersQuiz = [
     title: "Seven",
     question: [6, 7, 8, 9],
     answer: 7,
-    image: [require("@/assets/images/icon/pencil.svg")],
+    image: [require("@/assets/images/icon/backpack.svg")],
   },
   {
     id: 3,
