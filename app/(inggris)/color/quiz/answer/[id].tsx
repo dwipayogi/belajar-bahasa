@@ -33,6 +33,8 @@ export default function QuizPage() {
 
   // State untuk menyimpan jawaban pengguna untuk pertanyaan ini saja
   const [userAnswer, setUserAnswer] = useState<string>("");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
 
   // Fungsi untuk mengupdate jawaban pengguna
   const handleAnswerChange = (text: string) => {
@@ -46,8 +48,15 @@ export default function QuizPage() {
 
   // Proses submit jawaban
   const handleSubmit = async () => {
-    const isCorrect = userAnswer === currentQuestion.answer.toLowerCase();
+    if (!isSubmitted) {
+      // Check answer first
+      const correct = userAnswer === currentQuestion.answer.toLowerCase();
+      setIsCorrect(correct);
+      setIsSubmitted(true);
+      return;
+    }
 
+    // Save and navigate to next question
     try {
       // Simpan jawaban ke AsyncStorage
       const existingAnswers = await AsyncStorage.getItem(
@@ -62,7 +71,7 @@ export default function QuizPage() {
         question: `Question ${currentQuestion.id}`,
         userAnswer,
         correctAnswer: currentQuestion.answer.toLowerCase(),
-        isCorrect,
+        isCorrect: isCorrect!,
       };
 
       // Cek apakah jawaban untuk pertanyaan ini sudah ada
@@ -102,16 +111,32 @@ export default function QuizPage() {
       <Text style={styles.title}>Quiz</Text>
       <Image source={currentQuestion.image} style={styles.image} />
       <TextInputComponent
-        style={styles.textInput}
+        style={[
+          styles.textInput,
+          isSubmitted && {
+            borderColor: isCorrect ? Colors.Green : Colors.Red,
+            borderWidth: 3,
+          },
+        ]}
         placeholder="Type your answer"
         value={userAnswer}
         onChangeText={handleAnswerChange}
         autoCapitalize="none"
+        editable={!isSubmitted}
       />
+
+      {isSubmitted && !isCorrect && (
+        <View style={styles.correctAnswerContainer}>
+          <Text style={styles.correctAnswerLabel}>Correct answer:</Text>
+          <Text style={styles.correctAnswerText}>
+            {currentQuestion.answer.toUpperCase()}
+          </Text>
+        </View>
+      )}
 
       <View style={styles.buttonContainer}>
         <Button
-          title="Next"
+          title={isSubmitted ? "Next" : "Check Answer"}
           onPress={handleSubmit}
           style={[styles.button, { opacity: isQuestionAnswered() ? 1 : 0.5 }]}
           disabled={!isQuestionAnswered()}
@@ -172,5 +197,23 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: Colors.Black,
     paddingVertical: Sizes.fixMedium,
+  },
+  correctAnswerContainer: {
+    marginTop: Sizes.fixSmall,
+    padding: Sizes.fixSmall,
+    backgroundColor: "rgba(255, 0, 0, 0.1)",
+    borderRadius: Sizes.fixSmall,
+    alignItems: "center",
+  },
+  correctAnswerLabel: {
+    fontSize: Sizes.xSmall,
+    fontFamily: "Sniglet-Regular",
+    color: Colors.Red,
+    marginBottom: Sizes.fixXSmall,
+  },
+  correctAnswerText: {
+    fontSize: Sizes.xSmall,
+    fontFamily: "Sniglet-ExtraBold",
+    color: Colors.Red,
   },
 });

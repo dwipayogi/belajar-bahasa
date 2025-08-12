@@ -13,6 +13,8 @@ import { colorsQuiz, FillBlankQuestion } from "@/data/color";
 export default function ColorQuizScreen() {
   const router = useRouter();
   const [userInputs, setUserInputs] = useState<string[][]>([]);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [answers, setAnswers] = useState<any[]>([]);
   const inputRefs = useRef<any[][]>([]);
 
   const quizId = 1; // Currently we only have one quiz type
@@ -104,16 +106,11 @@ export default function ColorQuizScreen() {
     );
   };
 
-  const checkAllAnswers = async () => {
-    let correctCount = 0;
-
-    // Prepare answers to save
+  const checkAnswers = () => {
     const answersToSave = questions.map((question, index) => {
       const userAnswer = (userInputs[index] || []).join("");
       const correctAnswer = question.word.toLowerCase();
       const isCorrect = userAnswer === correctAnswer;
-
-      if (isCorrect) correctCount++;
 
       return {
         questionId: question.id,
@@ -124,7 +121,22 @@ export default function ColorQuizScreen() {
       };
     });
 
-    // Save to AsyncStorage
+    setAnswers(answersToSave);
+    setIsSubmitted(true);
+  };
+
+  const handleNext = async () => {
+    if (!isSubmitted) {
+      checkAnswers();
+      return;
+    }
+
+    // Save to AsyncStorage and navigate
+    let correctCount = 0;
+    answers.forEach((answer) => {
+      if (answer.isCorrect) correctCount++;
+    });
+
     try {
       const existingAnswers = await AsyncStorage.getItem("colorQuizAnswers");
       const allAnswers = existingAnswers ? JSON.parse(existingAnswers) : [];
@@ -134,7 +146,7 @@ export default function ColorQuizScreen() {
         timestamp: new Date().toISOString(),
         score: correctCount,
         totalQuestions: questions.length,
-        answers: answersToSave,
+        answers: answers,
       };
 
       allAnswers.push(newQuizResult);
@@ -147,23 +159,15 @@ export default function ColorQuizScreen() {
     }
 
     router.push("/(inggris)/color/quiz/answer/1" as any);
-
-    // Show results alert
-    // Alert.alert(
-    //   "Quiz Results",
-    //   `You got ${correctCount} out of ${questions.length} correct!`,
-    //   [{ text: "OK", onPress: () => router.push("/(inggris)/colors") }]
-    // );
   };
 
-  const getQuestionColor = (index: number) => {
-    const backgroundColors = [
-      Colors.Red,
-      Colors.Blue,
-      Colors.Green,
-      Colors.Yellow,
-    ];
-    return backgroundColors[index % backgroundColors.length];
+  const getInputBorderColor = (questionIndex: number, letterIndex: number) => {
+    if (!isSubmitted) return Colors.Black;
+
+    const answer = answers[questionIndex];
+    if (!answer) return Colors.Black;
+
+    return answer.isCorrect ? Colors.Green : Colors.Red;
   };
 
   return (
@@ -172,13 +176,7 @@ export default function ColorQuizScreen() {
       <Text style={styles.pageTitle}>Quiz</Text>
 
       {questions.map((question, questionIndex) => (
-        <View
-          key={question.id}
-          style={[
-            styles.questionBox,
-            { backgroundColor: getQuestionColor(questionIndex) },
-          ]}
-        >
+        <View key={question.id} style={styles.questionBox}>
           <View style={styles.inputWrapper}>
             <View style={styles.inputContainer}>
               {Array.from({ length: question.word.length }).map(
@@ -196,6 +194,13 @@ export default function ColorQuizScreen() {
                       question.prefilledIndex === letterIndex
                         ? styles.prefilledInput
                         : {},
+                      {
+                        borderColor: getInputBorderColor(
+                          questionIndex,
+                          letterIndex
+                        ),
+                        borderWidth: isSubmitted ? 3 : 1,
+                      },
                     ]}
                     maxLength={1}
                     value={userInputs[questionIndex]?.[letterIndex] || ""}
@@ -203,18 +208,30 @@ export default function ColorQuizScreen() {
                       handleInputChange(text, questionIndex, letterIndex)
                     }
                     autoCapitalize="none"
-                    editable={question.prefilledIndex !== letterIndex}
+                    editable={
+                      question.prefilledIndex !== letterIndex && !isSubmitted
+                    }
                   />
                 )
               )}
             </View>
+            {isSubmitted &&
+              answers[questionIndex] &&
+              !answers[questionIndex].isCorrect && (
+                <View style={styles.correctAnswerContainer}>
+                  <Text style={styles.correctAnswerLabel}>Correct answer:</Text>
+                  <Text style={styles.correctAnswerText}>
+                    {question.word.toUpperCase()}
+                  </Text>
+                </View>
+              )}
           </View>
         </View>
       ))}
 
       <View style={styles.buttonContainer}>
         <Button
-          title="Next"
+          title={isSubmitted ? "Next" : "Check Answers"}
           style={[
             styles.button,
             {
@@ -222,7 +239,7 @@ export default function ColorQuizScreen() {
               opacity: isAllInputsFilled() ? 1 : 0.5,
             },
           ]}
-          onPress={checkAllAnswers}
+          onPress={handleNext}
           disabled={!isAllInputsFilled()}
         />
       </View>
@@ -266,8 +283,8 @@ const styles = StyleSheet.create({
     margin: Sizes.fixXSmall,
     fontSize: Sizes.xSmall,
     backgroundColor: "rgba(255, 255, 255, 0.2)",
-    borderColor: Colors.White,
-    color: Colors.White,
+    borderColor: Colors.Black,
+    color: Colors.Black,
   },
   prefilledInput: {
     backgroundColor: "rgba(255, 255, 255, 0.5)",
@@ -281,5 +298,21 @@ const styles = StyleSheet.create({
   button: {
     paddingVertical: Sizes.fixMedium,
     borderRadius: Sizes.fixLarge,
+  },
+  correctAnswerContainer: {
+    backgroundColor: "rgba(255, 0, 0, 0.1)",
+    borderRadius: Sizes.fixSmall,
+    alignItems: "center",
+  },
+  correctAnswerLabel: {
+    fontSize: Sizes.xSmall / 1.4,
+    fontFamily: "Sniglet-Regular",
+    color: Colors.Red,
+  },
+  correctAnswerText: {
+    fontSize: Sizes.xSmall / 1.2,
+    fontFamily: "Sniglet-Regular",
+    fontWeight: "bold",
+    color: Colors.Red,
   },
 });
