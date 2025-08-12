@@ -51,7 +51,7 @@ export default function FamilyDetailScreen() {
       router.push(`/(inggris)/family/${currentId + 1}` as any);
     } else {
       // Go to quiz when finished
-      router.push("/(inggris)/family/quiz/1" as any);
+      router.push("/(inggris)/family/quiz/drag" as any);
     }
   };
 
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "Sniglet-ExtraBold",
-    fontSize: Sizes.medium,
+    fontSize: Sizes.small,
     color: Colors.White,
     fontWeight: "bold",
   },
@@ -120,14 +120,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   pronunciation: {
-    fontSize: Sizes.medium,
+    fontSize: Sizes.small,
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
     fontStyle: "italic",
     marginBottom: 10,
   },
   translation: {
-    fontSize: Sizes.small,
+    fontSize: Sizes.xSmall,
     fontFamily: "Sniglet-Regular",
 
     color: Colors.White,

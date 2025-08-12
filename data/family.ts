@@ -64,5 +64,28 @@ export const familyQuiz = [
     id: 3,
     type: "listening",
     // audio: require("@/assets/audio/family/grandmother.mp3"),
-  }
+  },
+];
+
+export const familyDragQuiz = [
+  {
+    id: "mother",
+    name: "MOTHER",
+    image: require("@/assets/images/person/ibu.svg"),
+  },
+  {
+    id: "father",
+    name: "FATHER",
+    image: require("@/assets/images/person/ayah.svg"),
+  },
+  {
+    id: "sister",
+    name: "SISTER",
+    image: require("@/assets/images/person/anak-perempuan.svg"),
+  },
+  {
+    id: "grandfather",
+    name: "GRANDFATHER",
+    image: require("@/assets/images/person/kakek.svg"),
+  },
 ];

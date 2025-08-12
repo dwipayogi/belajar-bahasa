@@ -1,3 +1,26 @@
+export const videoMateri = [
+  {
+    id: 1,
+    title: "Kalimat Ajakan",
+    source: ""
+  },
+  {
+    id: 2,
+    title: "Kalimat Perintah",
+    source: ""
+  },
+  {
+    id: 3,
+    title: "Kalimat Tanya",
+    source: ""
+  },
+  {
+    id: 4,
+    title: "Kalimat Aktif dan Pasif",
+    source: ""
+  }
+]
+
 export const latihanData = [
   {
     id: 1,

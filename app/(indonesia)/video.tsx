@@ -70,6 +70,7 @@ const styles = StyleSheet.create({
   video: {
     width: "100%",
     height: "auto",
+    aspectRatio: 16 / 9,
     marginBottom: Sizes.fixMedium,
   },
   description: {

@@ -1,4 +1,3 @@
-
 // Add TypeScript interfaces for our quiz data
 export interface FillBlankQuestion {
   id: number;
@@ -11,6 +10,14 @@ export interface AnswerQuestion {
   id: number;
   image: any;
   answer: string;
+}
+
+// Add interface for color matching game
+export interface ColorItem {
+  id: string;
+  color: string;
+  name: string;
+  backgroundColor: string;
 }
 
 export interface Quiz {
@@ -40,6 +47,19 @@ export const colors = [
     title: "Yellow",
     image: require("@/assets/images/icon/ruler.svg"),
   },
+];
+
+// Color matching game data
+export const matchingColors: ColorItem[] = [
+  { id: "red", color: "#FF0000", name: "RED", backgroundColor: "#FF0000" },
+  {
+    id: "yellow",
+    color: "#FFFF00",
+    name: "YELLOW",
+    backgroundColor: "#FFFF00",
+  },
+  { id: "green", color: "#00FF00", name: "GREEN", backgroundColor: "#00FF00" },
+  { id: "blue", color: "#0000FF", name: "BLUE", backgroundColor: "#0000FF" },
 ];
 
 export const colorsQuiz: Quiz[] = [

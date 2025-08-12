@@ -1,4 +1,4 @@
-import { Text, StyleSheet, View, TouchableOpacity, Alert } from "react-native";
+import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
@@ -70,34 +70,10 @@ export default function NumberQuizScreen() {
 
   const handleSubmit = () => {
     if (!selectedAnswer) {
-      Alert.alert("Warning", "Please select an answer first!");
       return;
     }
 
     setShowResult(true);
-    const isCorrect = selectedAnswer === currentQuiz.answer;
-
-    setTimeout(() => {
-      Alert.alert(
-        isCorrect ? "Correct!" : "Wrong!",
-        isCorrect
-          ? "Well done! You got it right."
-          : `The correct answer is ${currentQuiz.answer}.`,
-        [
-          {
-            text: "OK",
-            onPress: () => {
-              // Auto proceed to next question or finish
-              if (!isLast) {
-                router.push(`/(inggris)/number/quiz/${currentId + 1}` as any);
-              } else {
-                router.push("/(inggris)/english" as any);
-              }
-            },
-          },
-        ]
-      );
-    }, 500);
   };
 
   const handlePrevious = () => {
@@ -182,8 +158,15 @@ export default function NumberQuizScreen() {
         )}
         <Button
           title={showResult ? (isLast ? "Finish Quiz" : "Next") : "Submit"}
-          style={[styles.button, { backgroundColor: nextPageColor }]}
+          style={[
+            styles.button,
+            {
+              backgroundColor: nextPageColor,
+              opacity: !showResult && !selectedAnswer ? 0.5 : 1,
+            },
+          ]}
           onPress={handleNext}
+          disabled={!showResult && !selectedAnswer}
         />
       </View>
     </Container>

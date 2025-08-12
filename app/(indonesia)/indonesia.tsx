@@ -52,7 +52,7 @@ export default function IndonesiaScreen() {
                 <TouchableOpacity
           style={[styles.button, styles.buttonQuiz]}
           onPress={() => {
-            router.push("/(indonesia)/quiz/1");
+            router.push("/(indonesia)/quiz");
           }}
         >
           <Image

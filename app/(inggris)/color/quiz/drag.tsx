@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
   Draggable,
@@ -12,20 +12,14 @@ import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-
-interface ColorItem {
-  id: string;
-  color: string;
-  name: string;
-  backgroundColor: string;
-}
+import { ColorItem, matchingColors } from "@/data/color";
 
 interface MatchedPairs {
   [key: string]: string;
 }
 
 interface DroppedPairs {
-  [key: string]: string; // targetId -> droppedColorId
+  [key: string]: string;
 }
 
 export default function ColorMatchingGame() {
@@ -34,32 +28,26 @@ export default function ColorMatchingGame() {
   const [validatedPairs, setValidatedPairs] = useState<MatchedPairs>({});
   const [score, setScore] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [usedItems, setUsedItems] = useState<Set<string>>(new Set()); // Track used items
+  const [usedItems, setUsedItems] = useState<Set<string>>(new Set());
 
-  const colors: ColorItem[] = [
-    { id: "red", color: "#FF0000", name: "RED", backgroundColor: "#FF0000" },
-    {
-      id: "yellow",
-      color: "#FFFF00",
-      name: "YELLOW",
-      backgroundColor: "#FFFF00",
-    },
-    {
-      id: "green",
-      color: "#00FF00",
-      name: "GREEN",
-      backgroundColor: "#00FF00",
-    },
-    { id: "blue", color: "#0000FF", name: "BLUE", backgroundColor: "#0000FF" },
-  ];
+  // Shuffle function
+  const shuffleArray = (array: ColorItem[]) => {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  };
+
+  const [colors] = useState(() => shuffleArray(matchingColors));
+  const [dropTargets] = useState(() => shuffleArray([...matchingColors]));
 
   const handleDrop = (data: ColorItem, targetId: string) => {
-    // Check if this item is already used elsewhere
     const previousTarget = Object.keys(droppedPairs).find(
       (key) => droppedPairs[key] === data.id
     );
 
-    // If target already has an item, remove it from used items
     if (droppedPairs[targetId]) {
       setUsedItems((prev) => {
         const newSet = new Set(prev);
@@ -68,7 +56,6 @@ export default function ColorMatchingGame() {
       });
     }
 
-    // If this item was used elsewhere, remove it from that location
     if (previousTarget) {
       setDroppedPairs((prev) => {
         const newPairs = { ...prev };
@@ -77,17 +64,14 @@ export default function ColorMatchingGame() {
       });
     }
 
-    // Add the item to new location
     setDroppedPairs((prev) => ({ ...prev, [targetId]: data.id }));
     setUsedItems((prev) => new Set(prev).add(data.id));
   };
   const handleSubmit = () => {
     if (!isSubmitted) {
-      // First click - check answers
       let correctCount = 0;
       const newValidatedPairs: MatchedPairs = {};
 
-      // Check each dropped pair
       Object.entries(droppedPairs).forEach(([targetId, droppedColorId]) => {
         if (targetId === droppedColorId) {
           correctCount++;
@@ -99,25 +83,14 @@ export default function ColorMatchingGame() {
       setScore(correctCount);
       setIsSubmitted(true);
     } else {
-      // Second click - finish and go to home
       router.push("/english" as any);
     }
   };
 
-  const resetGame = () => {
-    setDroppedPairs({});
-    setValidatedPairs({});
-    setUsedItems(new Set());
-    setScore(0);
-    setIsSubmitted(false);
-  };
-
-  // Check if all colors are dropped
   const isAllColorsDropped = () => {
     return Object.keys(droppedPairs).length === colors.length;
   };
 
-  // Function to get wrong color by ID
   const getWrongColor = (colorId: string) => {
     return colors.find((color) => color.id === colorId);
   };
@@ -131,11 +104,10 @@ export default function ColorMatchingGame() {
           <Text style={styles.subtitle}>Cocokkan warna dengan teks</Text>
 
           <View style={styles.gameContainer}>
-            {/* Draggable Colors - Left Side */}
             <View style={styles.draggableSection}>
               <Text style={styles.sectionTitle}>Seret Warna</Text>
               {colors
-                .filter((colorItem) => !usedItems.has(colorItem.id)) // Hide used items
+                .filter((colorItem) => !usedItems.has(colorItem.id))
                 .map((colorItem) => (
                   <Draggable key={colorItem.id} data={colorItem}>
                     <View
@@ -147,7 +119,6 @@ export default function ColorMatchingGame() {
                   </Draggable>
                 ))}
 
-              {/* Show empty message when all items are used */}
               {usedItems.size === colors.length && (
                 <Text style={styles.emptyMessage}>
                   Semua warna telah diletakkan!
@@ -155,10 +126,9 @@ export default function ColorMatchingGame() {
               )}
             </View>
 
-            {/* Droppable Text Zones - Right Side */}
             <View style={styles.droppableSection}>
               <Text style={styles.sectionTitle}>Letakkan Disini</Text>
-              {colors.map((colorItem) => (
+              {dropTargets.map((colorItem) => (
                 <Droppable
                   key={`drop-${colorItem.id}`}
                   onDrop={(data) => handleDrop(data as ColorItem, colorItem.id)}
