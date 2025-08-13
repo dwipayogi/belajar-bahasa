@@ -13,6 +13,11 @@ export default function LanguageScreen() {
   const [name, setName] = useState("");
   const router = useRouter();
 
+  async function handleLanguageSelect(language: "indonesia" | "english") {
+    await AsyncStorage.setItem("language", language);
+    router.push(`/${language}`);
+  }
+
   useEffect(() => {
     const fetchData = async () => {
       const username = await AsyncStorage.getItem("name");
@@ -31,14 +36,14 @@ export default function LanguageScreen() {
         title="Indonesia"
         style={[styles.buttonBase, styles.buttonSiswa]}
         onPress={() => {
-          router.push("/(indonesia)/indonesia");
+          handleLanguageSelect("indonesia");
         }}
       />
       <Button
         title="Inggris"
         style={[styles.buttonBase, styles.buttonGuru]}
         onPress={() => {
-          router.push("/(inggris)/english");
+          handleLanguageSelect("english");
         }}
       />
     </Container>

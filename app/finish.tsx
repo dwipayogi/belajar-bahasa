@@ -1,6 +1,7 @@
-import { Text, StyleSheet } from "react-native";
+import { useState, useEffect } from "react";
+import { Text, View, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
@@ -8,18 +9,58 @@ import Sizes from "@/constants/Sizes";
 
 export default function FinishScreen() {
   const router = useRouter();
+  const [benar, setBenar] = useState(0);
+  const [salah, setSalah] = useState(0);
+  const [language, setLanguage] = useState<any>();
+
+  const handleBackToHome = () => {
+    if (language) {
+      router.push("/english");
+    } else {
+      router.push("/indonesia");
+    }
+  };
+
+  const getScore = () => {
+    const total = benar + salah;
+    const percentage = total > 0 ? (benar / total) * 100 : 0;
+    return Math.round(percentage);
+  };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const benarScore = await AsyncStorage.getItem("benar");
+      const salahScore = await AsyncStorage.getItem("salah");
+      const languageValue = await AsyncStorage.getItem("language");
+
+      if (benarScore) setBenar(parseInt(benarScore));
+      if (salahScore) setSalah(parseInt(salahScore));
+      if (languageValue) setLanguage(languageValue);
+    };
+
+    fetchData();
+  }, []);
 
   return (
     <Container style={styles.container}>
-      <Text style={styles.title}>Selamat!</Text>
-      <Text style={styles.subtitle}>
-        Kamu telah menyelesaikan semua pelajaran.
-      </Text>
+      <View>
+        <Text style={styles.title}>Selamat!</Text>
+        <Text style={styles.subtitle}>Kamu telah menyelesaikan kuis</Text>
+      </View>
+
+      <View style={styles.scoreContainer}>
+        <Text style={styles.scoreTextSubtitle}>Skor Anda:</Text>
+        <Text style={styles.scoreTextTitle}>{getScore()}</Text>
+      </View>
+
+      <View style={styles.pointContainer}>
+        <Text style={styles.pointText}>
+          Benar: {benar} | Salah: {salah}
+        </Text>
+      </View>
       <Button
         title="Kembali ke Beranda"
-        onPress={() => {
-          router.push("/");
-        }}
+        onPress={handleBackToHome}
         style={styles.button}
       />
     </Container>
@@ -29,18 +70,54 @@ export default function FinishScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
+    justifyContent: "space-around",
+    backgroundColor: Colors.LightBlue,
     alignItems: "center",
   },
   title: {
-    fontSize: Sizes.fixLarge,
-    fontWeight: "bold",
+    fontSize: Sizes.small,
+    color: Colors.White,
+    fontFamily: "Sniglet-ExtraBold",
+    textAlign: "center",
     marginBottom: Sizes.fixSmall,
   },
   subtitle: {
-    fontSize: Sizes.fixMedium,
+    fontSize: Sizes.xSmall,
+    color: Colors.White,
+    fontFamily: "Sniglet-Regular",
     textAlign: "center",
-    marginBottom: Sizes.fixSmall,
+  },
+  scoreContainer: {
+    borderWidth: 6,
+    borderColor: "#ffae00ff",
+    borderRadius: Sizes.fixSmall,
+    paddingVertical: Sizes.fixSmall,
+    paddingHorizontal: Sizes.small,
+  },
+  scoreTextSubtitle: {
+    fontSize: Sizes.xSmall,
+    fontFamily: "Sniglet-Regular",
+    textAlign: "center",
+    color: Colors.White,
+  },
+  scoreTextTitle: {
+    fontSize: Sizes.medium,
+    fontFamily: "Sniglet-ExtraBold",
+    textAlign: "center",
+    color: "#ffae00ff",
+  },
+  pointContainer: {
+    backgroundColor: "rgba(0, 0, 0, 0.05)",
+    borderRadius: Sizes.fixMedium,
+    paddingVertical: Sizes.fixMedium,
+    paddingHorizontal: Sizes.fixLarge,
+    marginVertical: Sizes.fixMedium,
+  },
+  pointText: {
+    color: Colors.White,
+    fontSize: Sizes.xSmall / 1.1,
+    fontFamily: "Sniglet-ExtraBold",
+    textAlign: "center",
   },
   button: {
     width: "100%",

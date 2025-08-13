@@ -17,7 +17,6 @@ export default function QuizScreen() {
   const currentId = parseInt(id as string);
   const currentQuiz = quizData.find((quiz) => quiz.id === currentId);
 
-  // If quiz not found, redirect to first quiz
   if (!currentQuiz) {
     router.replace("/(indonesia)/quiz/1" as any);
     return null;
@@ -26,7 +25,6 @@ export default function QuizScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === quizData.length;
 
-  // Background colors that cycle through
   const backgroundColors = [
     Colors.LightBlue,
     Colors.Purple,
@@ -38,7 +36,6 @@ export default function QuizScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  // Get previous and next page colors
   const previousPageColor =
     currentId > 1
       ? backgroundColors[(currentId - 2) % backgroundColors.length]
@@ -61,32 +58,6 @@ export default function QuizScreen() {
     }
 
     setShowResult(true);
-    const isCorrect = selectedAnswer === currentQuiz.answer;
-
-    setTimeout(() => {
-      Alert.alert(
-        isCorrect ? "Benar!" : "Salah!",
-        isCorrect
-          ? "Jawaban Anda benar!"
-          : `Jawaban yang benar adalah: ${
-              currentQuiz.options.find((opt) => opt.id === currentQuiz.answer)
-                ?.text
-            }`,
-        [
-          {
-            text: "OK",
-            onPress: () => {
-              // Auto proceed to next question or finish
-              if (!isLast) {
-                router.push(`/(indonesia)/quiz/${currentId + 1}` as any);
-              } else {
-                router.push("/(indonesia)" as any);
-              }
-            },
-          },
-        ]
-      );
-    }, 500);
   };
 
   const handleNext = () => {
@@ -114,7 +85,6 @@ export default function QuizScreen() {
         : styles.answerButton;
     }
 
-    // Show results
     if (optionId === currentQuiz.answer) {
       return [styles.answerButton, styles.correctAnswer];
     } else if (optionId === selectedAnswer && optionId !== currentQuiz.answer) {

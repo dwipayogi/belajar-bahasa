@@ -101,6 +101,42 @@ export default function QuizPage() {
       // Pindah ke pertanyaan berikutnya
       router.push(`/(inggris)/color/quiz/answer/${nextQuestionId}`);
     } else {
+      // This is the last question, calculate total scores and navigate to final quiz
+      try {
+        // Get all answer quiz results
+        const answerQuizResults = await AsyncStorage.getItem(
+          "colorAnswerQuizResults"
+        );
+        const answerResults = answerQuizResults
+          ? JSON.parse(answerQuizResults)
+          : [];
+
+        // Calculate scores from answer quiz
+        const answerCorrect = answerResults.filter(
+          (result: any) => result.isCorrect
+        ).length;
+        const answerIncorrect = answerResults.filter(
+          (result: any) => !result.isCorrect
+        ).length;
+
+        // Get scores from previous quizzes (fill quiz)
+        const previousCorrect = await AsyncStorage.getItem("benar");
+        const previousIncorrect = await AsyncStorage.getItem("salah");
+
+        const totalCorrect =
+          answerCorrect + (previousCorrect ? parseInt(previousCorrect) : 0);
+        const totalIncorrect =
+          answerIncorrect +
+          (previousIncorrect ? parseInt(previousIncorrect) : 0);
+
+        // Update total scores
+        await AsyncStorage.setItem("benar", totalCorrect.toString());
+        await AsyncStorage.setItem("salah", totalIncorrect.toString());
+        await AsyncStorage.setItem("language", "english");
+      } catch (error) {
+        console.error("Error calculating total scores:", error);
+      }
+
       router.push("/(inggris)/color/quiz/drag");
     }
   };

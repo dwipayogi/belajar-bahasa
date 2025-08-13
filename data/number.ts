@@ -5,6 +5,7 @@ export const numbers = [
     pronounced: "(zero)",
     subtitle: "0",
     image: require("@/assets/images/icon/numbers.svg"),
+    audio: require("@/assets/audios/Zero.m4a"),
   },
   {
     id: 1,
@@ -12,6 +13,7 @@ export const numbers = [
     pronounced: "(wan)",
     subtitle: "1",
     image: require("@/assets/images/icon/backpack.svg"),
+    audio: require("@/assets/audios/One.m4a"),
   },
   {
     id: 2,
@@ -19,6 +21,7 @@ export const numbers = [
     pronounced: "(tu)",
     subtitle: "2",
     image: require("@/assets/images/icon/eraser.svg"),
+    audio: require("@/assets/audios/Two.m4a"),
   },
   {
     id: 3,
@@ -26,6 +29,7 @@ export const numbers = [
     pronounced: "(tri)",
     subtitle: "3",
     image: require("@/assets/images/icon/book.svg"),
+    audio: require("@/assets/audios/Three.m4a"),
   },
   {
     id: 4,
@@ -33,6 +37,7 @@ export const numbers = [
     pronounced: "(for)",
     subtitle: "4",
     image: require("@/assets/images/icon/backpack.svg"),
+    audio: require("@/assets/audios/Four.m4a"),
   },
   {
     id: 5,
@@ -40,6 +45,7 @@ export const numbers = [
     pronounced: "(faiv)",
     subtitle: "5",
     image: require("@/assets/images/icon/eraser.svg"),
+    audio: require("@/assets/audios/Five.m4a"),
   },
   {
     id: 6,
@@ -47,6 +53,7 @@ export const numbers = [
     pronounced: "(siks)",
     subtitle: "6",
     image: require("@/assets/images/icon/book.svg"),
+    audio: require("@/assets/audios/Six.m4a"),
   },
   {
     id: 7,
@@ -54,6 +61,7 @@ export const numbers = [
     pronounced: "(seven)",
     subtitle: "7",
     image: require("@/assets/images/icon/backpack.svg"),
+    audio: require("@/assets/audios/Seven.m4a"),
   },
   {
     id: 8,
@@ -61,21 +69,24 @@ export const numbers = [
     pronounced: "(eit)",
     subtitle: "8",
     image: require("@/assets/images/icon/eraser.svg"),
+    audio: require("@/assets/audios/Eight.m4a"),
   },
-  {
-    id: 9,
-    title: "Nine",
-    pronounced: "(nain)",
-    subtitle: "9",
-    image: require("@/assets/images/icon/book.svg"),
-  },
-  {
-    id: 10,
-    title: "Ten",
-    pronounced: "(ten)",
-    subtitle: "10",
-    image: require("@/assets/images/icon/backpack.svg"),
-  },
+  // {
+  //   id: 9,
+  //   title: "Nine",
+  //   pronounced: "(nain)",
+  //   subtitle: "9",
+  //   image: require("@/assets/images/icon/book.svg"),
+  //   audio: require("@/assets/audios/Nine.m4a"),
+  // },
+  // {
+  //   id: 10,
+  //   title: "Ten",
+  //   pronounced: "(ten)",
+  //   subtitle: "10",
+  //   image: require("@/assets/images/icon/backpack.svg"),
+  //   audio: require("@/assets/audios/Ten.m4a"),
+  // },
 ];
 
 export const numbersQuiz = [

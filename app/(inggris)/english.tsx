@@ -1,6 +1,9 @@
 import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
+import { useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton } from "@/components/ui/button";
@@ -9,10 +12,21 @@ import Sizes from "@/constants/Sizes";
 
 export default function EnglishScreen() {
   const router = useRouter();
+  const audioSource = require("@/assets/audios/Hello.m4a");
+  const player = useAudioPlayer(audioSource);
+
+  useEffect(() => {
+    // Reset scores when entering English screen
+    const resetScores = async () => {
+      await AsyncStorage.setItem("benar", "0");
+      await AsyncStorage.setItem("salah", "0");
+    };
+    player.play();
+    resetScores();
+  }, []);
 
   return (
     <Container style={styles.container}>
-      {/* X Button in top right corner */}
       <ExitButton />
 
       <Text style={styles.title}>Hello, How Are You?</Text>

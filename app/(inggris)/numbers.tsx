@@ -5,7 +5,6 @@ export default function NumbersScreen() {
   const router = useRouter();
 
   useEffect(() => {
-    // Redirect to the first number (0)
     router.replace("/(inggris)/number/0" as any);
   }, []);
 

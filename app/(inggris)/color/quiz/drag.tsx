@@ -7,6 +7,7 @@ import {
   DropProvider,
 } from "react-native-reanimated-dnd";
 import { useRouter } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -67,7 +68,7 @@ export default function ColorMatchingGame() {
     setDroppedPairs((prev) => ({ ...prev, [targetId]: data.id }));
     setUsedItems((prev) => new Set(prev).add(data.id));
   };
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!isSubmitted) {
       let correctCount = 0;
       const newValidatedPairs: MatchedPairs = {};
@@ -83,7 +84,28 @@ export default function ColorMatchingGame() {
       setScore(correctCount);
       setIsSubmitted(true);
     } else {
-      router.push("/english" as any);
+      // Save final scores to AsyncStorage
+      try {
+        // Get scores from previous quizzes
+        const previousCorrect = await AsyncStorage.getItem("benar");
+        const previousIncorrect = await AsyncStorage.getItem("salah");
+
+        const totalCorrect =
+          score + (previousCorrect ? parseInt(previousCorrect) : 0);
+        const totalIncorrect =
+          colors.length -
+          score +
+          (previousIncorrect ? parseInt(previousIncorrect) : 0);
+
+        // Save final total scores
+        await AsyncStorage.setItem("benar", totalCorrect.toString());
+        await AsyncStorage.setItem("salah", totalIncorrect.toString());
+        await AsyncStorage.setItem("language", "english");
+      } catch (error) {
+        console.error("Error saving final scores:", error);
+      }
+
+      router.push("/finish" as any);
     }
   };
 

@@ -1,4 +1,3 @@
-// Add TypeScript interfaces for our quiz data
 export interface FillBlankQuestion {
   id: number;
   word: string;
@@ -12,7 +11,6 @@ export interface AnswerQuestion {
   answer: string;
 }
 
-// Add interface for color matching game
 export interface ColorItem {
   id: string;
   color: string;
@@ -31,25 +29,58 @@ export const colors = [
     id: 1,
     title: "Red",
     image: require("@/assets/images/icon/backpack.svg"),
+    audio: require("@/assets/audios/Red.m4a")
   },
   {
     id: 2,
     title: "Blue",
     image: require("@/assets/images/icon/eraser.svg"),
+    audio: require("@/assets/audios/Blue.m4a")
   },
   {
     id: 3,
     title: "Green",
     image: require("@/assets/images/icon/book.svg"),
+    audio: require("@/assets/audios/Green.m4a")
   },
   {
     id: 4,
     title: "Yellow",
     image: require("@/assets/images/icon/ruler.svg"),
+    audio: require("@/assets/audios/Yellow.m4a")
   },
+  {
+    id: 5,
+    title: "Purple",
+    image: require("@/assets/images/icon/ruler.svg"),
+    audio: require("@/assets/audios/Purple.m4a")
+  },
+  {
+    id: 6,
+    title: "Pink",
+    image: require("@/assets/images/icon/ruler.svg"),
+    audio: require("@/assets/audios/Pink.m4a")
+  },
+  {
+    id: 7,
+    title: "Orange",
+    image: require("@/assets/images/icon/ruler.svg"),
+    audio: require("@/assets/audios/Orange.m4a")
+  },
+  {
+    id: 8,
+    title: "Black",
+    image: require("@/assets/images/icon/ruler.svg"),
+    audio: require("@/assets/audios/Black.m4a")
+  },
+  {
+    id: 9,
+    title: "White",
+    image: require("@/assets/images/icon/ruler.svg"),
+    audio: require("@/assets/audios/White.m4a")
+  }
 ];
 
-// Color matching game data
 export const matchingColors: ColorItem[] = [
   { id: "red", color: "#FF0000", name: "RED", backgroundColor: "#FF0000" },
   {

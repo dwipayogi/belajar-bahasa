@@ -1,6 +1,8 @@
 import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
+import { useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
@@ -9,6 +11,17 @@ import Sizes from "@/constants/Sizes";
 
 export default function IndonesiaScreen() {
   const router = useRouter();
+
+  useEffect(() => {
+    // Reset scores when entering Indonesia screen
+    const resetScores = async () => {
+      await AsyncStorage.setItem("benar", "0");
+      await AsyncStorage.setItem("salah", "0");
+    };
+
+    resetScores();
+  }, []);
+
   return (
     <Container style={styles.container}>
       <ExitButton />
@@ -49,7 +62,7 @@ export default function IndonesiaScreen() {
           />
           <Text style={[styles.textBase, styles.buttonTitle]}>Latihan</Text>
         </TouchableOpacity>
-                <TouchableOpacity
+        <TouchableOpacity
           style={[styles.button, styles.buttonQuiz]}
           onPress={() => {
             router.push("/(indonesia)/quiz");

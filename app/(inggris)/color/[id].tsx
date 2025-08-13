@@ -1,6 +1,8 @@
-import { Text, StyleSheet, View } from "react-native";
+import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
+import AntDesign from "@expo/vector-icons/AntDesign";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -14,17 +16,17 @@ export default function ColorDetailScreen() {
 
   const currentId = parseInt(id as string);
   const currentColor = colors.find((color) => color.id === currentId);
+  const currentAudio = colors.find((color) => color.id === currentId)?.audio;
+  const player = useAudioPlayer(currentAudio);
 
-  // If color not found, redirect to colors list
   if (!currentColor) {
     router.replace("/(inggris)/colors");
     return null;
   }
 
-  const isFirst = currentId === 1; // colors start from id 1
+  const isFirst = currentId === 1;
   const isLast = currentId === colors.length;
 
-  // Background colors that correspond to actual colors
   const getBackgroundColor = (colorName: string) => {
     switch (colorName.toLowerCase()) {
       case "red":
@@ -35,6 +37,16 @@ export default function ColorDetailScreen() {
         return Colors.Green;
       case "yellow":
         return Colors.Yellow;
+      case "purple":
+        return Colors.Purple;
+      case "pink":
+        return Colors.Pink;
+      case "orange":
+        return Colors.Orange;
+      case "black":
+        return Colors.Black;
+      case "white":
+        return Colors.White;
       default:
         return Colors.LightBlue;
     }
@@ -42,7 +54,6 @@ export default function ColorDetailScreen() {
 
   const backgroundColor = getBackgroundColor(currentColor.title);
 
-  // Get previous and next page colors
   const previousColor = colors.find((c) => c.id === currentId - 1);
   const nextColor = colors.find((c) => c.id === currentId + 1);
 
@@ -77,22 +88,49 @@ export default function ColorDetailScreen() {
       </View>
 
       <View style={styles.colorDisplay}>
-        <Text style={styles.colorName}>{currentColor.title}</Text>
+        <Text
+          style={[
+            styles.colorName,
+            {
+              color:
+                currentColor.title.toLowerCase() === "white"
+                  ? Colors.Black
+                  : Colors.White,
+            },
+          ]}
+        >
+          {currentColor.title}
+        </Text>
       </View>
 
-      <View style={styles.buttonContainer}>
-        {!isFirst && (
+      <View style={styles.multiButtonContainer}>
+        <TouchableOpacity
+          style={styles.playButton}
+          onPress={() => {
+            player.seekTo(0);
+            player.play();
+          }}
+        >
+          <AntDesign name="sound" size={Sizes.xSmall} color="black" />
+        </TouchableOpacity>
+
+        <View style={styles.buttonContainer}>
+          {!isFirst && (
+            <Button
+              title="Previous"
+              style={[styles.button, { backgroundColor: previousPageColor }]}
+              onPress={handlePrevious}
+            />
+          )}
           <Button
-            title="Previous"
-            style={[styles.button, { backgroundColor: previousPageColor }]}
-            onPress={handlePrevious}
+            title={isLast ? "Finish" : "Next"}
+            style={[styles.button, { backgroundColor: nextPageColor }]}
+            textColor={
+              nextPageColor === Colors.White ? Colors.Black : Colors.White
+            }
+            onPress={handleNext}
           />
-        )}
-        <Button
-          title={isLast ? "Finish" : "Next"}
-          style={[styles.button, { backgroundColor: nextPageColor }]}
-          onPress={handleNext}
-        />
+        </View>
       </View>
     </Container>
   );
@@ -132,6 +170,17 @@ const styles = StyleSheet.create({
     textShadowColor: "rgba(0, 0, 0, 0.5)",
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 2,
+  },
+  multiButtonContainer: {
+    flexDirection: "column",
+    alignItems: "flex-end",
+    gap: Sizes.fixSmall,
+    width: "100%",
+  },
+  playButton: {
+    backgroundColor: Colors.White,
+    padding: Sizes.fixSmall,
+    borderRadius: Sizes.fixLarge,
   },
   buttonContainer: {
     flexDirection: "row",

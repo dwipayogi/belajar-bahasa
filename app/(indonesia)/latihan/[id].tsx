@@ -17,7 +17,6 @@ export default function LatihanRouter() {
       return;
     }
 
-    // Redirect to appropriate screen based on type
     if (currentLatihan.type === "pilihan") {
       router.replace(`/(indonesia)/latihan/pilihan?id=${currentId}` as any);
     } else if (currentLatihan.type === "susun") {
@@ -25,6 +24,5 @@ export default function LatihanRouter() {
     }
   }, [id, router]);
 
-  // Return null while redirecting
   return null;
 }

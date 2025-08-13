@@ -1,7 +1,8 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -15,10 +16,14 @@ export default function NumberQuizScreen() {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
 
+  useEffect(() => {
+    // Initialize language setting for finish page
+    AsyncStorage.setItem("language", "true");
+  }, []);
+
   const currentId = parseInt(id as string);
   const currentQuiz = numbersQuiz.find((quiz) => quiz.id === currentId);
 
-  // If quiz not found, redirect to quiz list
   if (!currentQuiz) {
     router.replace("/(inggris)/numbers");
     return null;
@@ -27,7 +32,6 @@ export default function NumberQuizScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === numbersQuiz.length;
 
-  // Background colors that cycle through
   const backgroundColors = [
     Colors.LightBlue,
     Colors.Purple,
@@ -39,7 +43,6 @@ export default function NumberQuizScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  // Get previous and next page colors
   const previousPageColor =
     currentId > 1
       ? backgroundColors[(currentId - 2) % backgroundColors.length]
@@ -60,17 +63,35 @@ export default function NumberQuizScreen() {
       if (!isLast) {
         router.push(`/(inggris)/number/quiz/${currentId + 1}` as any);
       } else {
-        // Go back to home when quiz is finished
-        router.push("/(inggris)/english" as any);
+        router.push("/finish" as any);
       }
     } else {
       handleSubmit();
     }
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!selectedAnswer) {
       return;
+    }
+
+    // Check if answer is correct
+    const isCorrect = selectedAnswer === currentQuiz.answer;
+
+    // Get current scores from AsyncStorage
+    const currentBenar = await AsyncStorage.getItem("benar");
+    const currentSalah = await AsyncStorage.getItem("salah");
+
+    let benarCount = currentBenar ? parseInt(currentBenar) : 0;
+    let salahCount = currentSalah ? parseInt(currentSalah) : 0;
+
+    // Update scores
+    if (isCorrect) {
+      benarCount += 1;
+      await AsyncStorage.setItem("benar", benarCount.toString());
+    } else {
+      salahCount += 1;
+      await AsyncStorage.setItem("salah", salahCount.toString());
     }
 
     setShowResult(true);

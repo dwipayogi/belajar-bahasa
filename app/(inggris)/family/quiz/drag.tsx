@@ -8,6 +8,7 @@ import {
   DropProvider,
 } from "react-native-reanimated-dnd";
 import { useRouter } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -37,7 +38,6 @@ export default function PersonMatchingGame() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [usedItems, setUsedItems] = useState<Set<string>>(new Set());
 
-  // Shuffle function
   const shuffleArray = (array: PersonItem[]) => {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -74,7 +74,7 @@ export default function PersonMatchingGame() {
     setDroppedPairs((prev) => ({ ...prev, [targetId]: data.id }));
     setUsedItems((prev) => new Set(prev).add(data.id));
   };
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!isSubmitted) {
       let correctCount = 0;
       const newValidatedPairs: MatchedPairs = {};
@@ -90,7 +90,17 @@ export default function PersonMatchingGame() {
       setScore(correctCount);
       setIsSubmitted(true);
     } else {
-      router.push("/english" as any);
+      // Save scores to AsyncStorage before navigating
+      try {
+        const incorrectCount = people.length - score;
+        await AsyncStorage.setItem("benar", score.toString());
+        await AsyncStorage.setItem("salah", incorrectCount.toString());
+        await AsyncStorage.setItem("language", "english");
+      } catch (error) {
+        console.error("Error saving family drag quiz scores:", error);
+      }
+
+      router.push("/(inggris)/family/quiz/listening" as any);
     }
   };
 
@@ -152,14 +162,12 @@ export default function PersonMatchingGame() {
                   <View
                     style={[
                       styles.dropZone,
-                      // Show dropped person background (not validated yet)
                       droppedPairs[personItem.id] &&
                         !isSubmitted && {
                           backgroundColor: "rgba(34, 197, 94, 0.2)",
                           borderColor: "#22C55E",
                           borderStyle: "solid",
                         },
-                      // Show validation results after submission
                       isSubmitted &&
                         droppedPairs[personItem.id] && {
                           backgroundColor: validatedPairs[personItem.id]

@@ -154,6 +154,12 @@ export default function ColorQuizScreen() {
         "colorQuizAnswers",
         JSON.stringify(allAnswers)
       );
+
+      // Save answer counts for finish page
+      const incorrectCount = questions.length - correctCount;
+      await AsyncStorage.setItem("benar", correctCount.toString());
+      await AsyncStorage.setItem("salah", incorrectCount.toString());
+      await AsyncStorage.setItem("language", "english");
     } catch (error) {
       console.error("Error saving quiz answers:", error);
     }

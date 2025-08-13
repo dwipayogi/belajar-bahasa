@@ -17,6 +17,8 @@ interface ButtonProps extends TouchableOpacityProps {
   subtitle?: string;
   title: string;
   image?: string;
+  bgColor?: string;
+  textColor?: string;
 }
 
 interface ExitButtonProps extends TouchableOpacityProps {}
@@ -46,14 +48,14 @@ function ButtonWithImage({
   );
 }
 
-function Button({ title, onPress, style, ...props }: ButtonProps) {
+function Button({ title, bgColor, textColor, onPress, style, ...props }: ButtonProps) {
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={[styles.buttonNoImage, style]}
+      style={[styles.buttonNoImage, { backgroundColor: bgColor }, style]}
       {...props}
     >
-      <Text style={styles.text}>{title}</Text>
+      <Text style={[styles.text, { color: textColor }]}>{title}</Text>
     </TouchableOpacity>
   );
 }

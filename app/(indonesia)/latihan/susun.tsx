@@ -21,7 +21,6 @@ export default function SusunScreen() {
     (latihan) => latihan.id === currentId
   );
 
-  // If latihan not found, redirect to first latihan
   if (!currentLatihan || currentLatihan.type !== "susun") {
     router.replace("/(indonesia)/latihan/1" as any);
     return null;
@@ -30,7 +29,6 @@ export default function SusunScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === latihanData.length;
 
-  // Background colors that cycle through
   const backgroundColors = [
     Colors.LightBlue,
     Colors.Yellow,
@@ -38,7 +36,6 @@ export default function SusunScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  // Get previous and next page colors
   const previousPageColor =
     currentId > 1
       ? backgroundColors[(currentId - 2) % backgroundColors.length]
@@ -48,11 +45,10 @@ export default function SusunScreen() {
       ? backgroundColors[currentId % backgroundColors.length]
       : Colors.Black;
 
-  // Initialize words for current word set
   useEffect(() => {
     if (currentLatihan.words && currentLatihan.words[currentWordSetIndex]) {
       const words = [...currentLatihan.words[currentWordSetIndex].word];
-      setAvailableWords(words.sort(() => Math.random() - 0.5)); // Shuffle words
+      setAvailableWords(words.sort(() => Math.random() - 0.5));
       setArrangedWords([]);
       setShowResult(false);
     }
@@ -62,11 +58,9 @@ export default function SusunScreen() {
     if (showResult) return;
 
     if (fromArranged) {
-      // Move word back to available
       setArrangedWords((prev) => prev.filter((w) => w !== word));
       setAvailableWords((prev) => [...prev, word]);
     } else {
-      // Move word to arranged
       setAvailableWords((prev) => prev.filter((w) => w !== word));
       setArrangedWords((prev) => [...prev, word]);
     }
@@ -84,13 +78,10 @@ export default function SusunScreen() {
   const handleNext = () => {
     if (showResult) {
       if (currentWordSetIndex < (currentLatihan.words?.length || 0) - 1) {
-        // Move to next word set
         setCurrentWordSetIndex((prev) => prev + 1);
       } else if (!isLast) {
-        // Move to next exercise
         router.push(`/(indonesia)/latihan/${currentId + 1}` as any);
       } else {
-        // Go to quiz
         router.push("/(indonesia)/quiz" as any);
       }
     } else {
@@ -100,10 +91,8 @@ export default function SusunScreen() {
 
   const handlePrevious = () => {
     if (currentWordSetIndex > 0) {
-      // Move to previous word set
       setCurrentWordSetIndex((prev) => prev - 1);
     } else if (!isFirst) {
-      // Move to previous exercise
       router.push(`/(indonesia)/latihan/${currentId - 1}` as any);
     }
   };
@@ -141,7 +130,6 @@ export default function SusunScreen() {
               Soal {currentWordSetIndex + 1} dari {currentLatihan.words?.length}
             </Text>
 
-            {/* Arranged words area */}
             <View style={styles.arrangedWordsContainer}>
               <Text style={styles.arrangedWordsLabel}>Susunan Kalimat:</Text>
               <View style={styles.arrangedWordsArea}>
@@ -164,7 +152,6 @@ export default function SusunScreen() {
               </View>
             </View>
 
-            {/* Available words */}
             <View style={styles.availableWordsContainer}>
               <Text style={styles.availableWordsLabel}>
                 Kata-kata yang tersedia:
@@ -183,7 +170,6 @@ export default function SusunScreen() {
               </View>
             </View>
 
-            {/* Show result */}
             {showResult && (
               <View style={styles.resultContainer}>
                 <Text
@@ -211,7 +197,7 @@ export default function SusunScreen() {
             style={[styles.button, { backgroundColor: previousPageColor }]}
             onPress={handlePrevious}
           >
-            <Text style={styles.buttonText}>Previous</Text>
+            <Text style={styles.buttonText}>Kembali</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity
@@ -221,11 +207,11 @@ export default function SusunScreen() {
           <Text style={styles.buttonText}>
             {showResult
               ? currentWordSetIndex < (currentLatihan.words?.length || 0) - 1
-                ? "Soal Berikutnya"
+                ? "Lanjut"
                 : isLast
                 ? "Selesai"
                 : "Lanjut"
-              : "Submit"}
+              : "Kirim"}
           </Text>
         </TouchableOpacity>
       </View>

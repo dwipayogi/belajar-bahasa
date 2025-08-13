@@ -19,7 +19,6 @@ export default function PilihanScreen() {
     (latihan) => latihan.id === currentId
   );
 
-  // If latihan not found, redirect to first latihan
   if (!currentLatihan || currentLatihan.type !== "pilihan") {
     router.replace("/(indonesia)/latihan/1" as any);
     return null;
@@ -28,7 +27,6 @@ export default function PilihanScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === latihanData.length;
 
-  // Background colors that cycle through
   const backgroundColors = [
     Colors.LightBlue,
     Colors.Purple,
@@ -40,7 +38,6 @@ export default function PilihanScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  // Get previous and next page colors
   const previousPageColor =
     currentId > 1
       ? backgroundColors[(currentId - 2) % backgroundColors.length]
@@ -90,7 +87,6 @@ export default function PilihanScreen() {
         : styles.answerButton;
     }
 
-    // Show results
     if (optionId === currentLatihan.answer) {
       return [styles.answerButton, styles.correctAnswer];
     } else if (
@@ -148,7 +144,7 @@ export default function PilihanScreen() {
             style={[styles.button, { backgroundColor: previousPageColor }]}
             onPress={handlePrevious}
           >
-            <Text style={styles.buttonText}>Previous</Text>
+            <Text style={styles.buttonText}>Kembali</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity
@@ -156,7 +152,7 @@ export default function PilihanScreen() {
           onPress={handleNext}
         >
           <Text style={styles.buttonText}>
-            {showResult ? (isLast ? "Selesai" : "Lanjut") : "Submit"}
+            {showResult ? (isLast ? "Selesai" : "Lanjut") : "Kirim"}
           </Text>
         </TouchableOpacity>
       </View>

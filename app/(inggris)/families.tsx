@@ -5,7 +5,6 @@ export default function FamiliesScreen() {
   const router = useRouter();
 
   useEffect(() => {
-    // Redirect to the first family member
     router.replace("/(inggris)/family/1" as any);
   }, []);
 

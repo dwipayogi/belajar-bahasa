@@ -5,6 +5,7 @@ export const family = [
     pronounced: "(fadher)",
     translation: "Ayah",
     image: require("@/assets/images/person/ayah.svg"),
+    audio: require("@/assets/audios/Father.m4a"),
   },
   {
     id: 2,
@@ -12,6 +13,7 @@ export const family = [
     pronounced: "(madher)",
     translation: "Ibu",
     image: require("@/assets/images/person/ibu.svg"),
+    audio: require("@/assets/audios/Mother.m4a"),
   },
   {
     id: 3,
@@ -19,6 +21,7 @@ export const family = [
     pronounced: "(bradher)",
     translation: "Saudara laki-laki",
     image: require("@/assets/images/person/anak-laki.svg"),
+    audio: require("@/assets/audios/Brother.m4a"),
   },
   {
     id: 4,
@@ -26,6 +29,7 @@ export const family = [
     pronounced: "(sister)",
     translation: "Saudara perempuan",
     image: require("@/assets/images/person/anak-perempuan.svg"),
+    audio: require("@/assets/audios/Sister.m4a"),
   },
   {
     id: 5,
@@ -33,6 +37,7 @@ export const family = [
     pronounced: "(gren-fadher)",
     translation: "Kakek",
     image: require("@/assets/images/person/kakek.svg"),
+    audio: require("@/assets/audios/Grandfather.m4a"),
   },
   {
     id: 6,
@@ -40,6 +45,7 @@ export const family = [
     pronounced: "(gren-madher)",
     translation: "Nenek",
     image: require("@/assets/images/person/nenek.svg"),
+    audio: require("@/assets/audios/Grandmother.m4a"),
   },
 ];
 
@@ -58,12 +64,32 @@ export const familyQuiz = [
   {
     id: 2,
     type: "listening",
-    // audio: require("@/assets/audio/family/brother.mp3"),
+    audio: require("@/assets/audios/Father.m4a"),
   },
   {
     id: 3,
     type: "listening",
-    // audio: require("@/assets/audio/family/grandmother.mp3"),
+    audio: require("@/assets/audios/Mother.m4a"),
+  },
+  {
+    id: 4,
+    type: "listening",
+    audio: require("@/assets/audios/Brother.m4a"),
+  },
+  {
+    id: 5,
+    type: "listening",
+    audio: require("@/assets/audios/Sister.m4a"),
+  },
+  {
+    id: 6,
+    type: "listening",
+    audio: require("@/assets/audios/Grandfather.m4a"),
+  },
+  {
+    id: 7,
+    type: "listening",
+    audio: require("@/assets/audios/Grandmother.m4a"),
   },
 ];
 

@@ -1,6 +1,8 @@
-import { Text, StyleSheet, View } from "react-native";
+import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
+import AntDesign from "@expo/vector-icons/AntDesign";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -14,8 +16,9 @@ export default function FamilyDetailScreen() {
 
   const currentId = parseInt(id as string);
   const currentFamily = family.find((member) => member.id === currentId);
+  const currentAudio = family.find((member) => member.id === currentId)?.audio;
+  const player = useAudioPlayer(currentAudio);
 
-  // If family member not found, redirect to family list
   if (!currentFamily) {
     router.replace("/(inggris)/english");
     return null;
@@ -24,7 +27,6 @@ export default function FamilyDetailScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === family.length;
 
-  // Background colors that cycle through
   const backgroundColors = [
     Colors.LightBlue,
     Colors.Purple,
@@ -36,7 +38,6 @@ export default function FamilyDetailScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  // Get previous and next page colors
   const previousPageColor =
     currentId > 1
       ? backgroundColors[(currentId - 2) % backgroundColors.length]
@@ -50,7 +51,6 @@ export default function FamilyDetailScreen() {
     if (!isLast) {
       router.push(`/(inggris)/family/${currentId + 1}` as any);
     } else {
-      // Go to quiz when finished
       router.push("/(inggris)/family/quiz/drag" as any);
     }
   };
@@ -74,19 +74,31 @@ export default function FamilyDetailScreen() {
 
       <Text style={styles.translation}>{currentFamily.translation}</Text>
 
-      <View style={styles.buttonContainer}>
-        {!isFirst && (
+      <View style={styles.multiButtonContainer}>
+        <TouchableOpacity
+          style={styles.playButton}
+          onPress={() => {
+            player.seekTo(0);
+            player.play();
+          }}
+        >
+          <AntDesign name="sound" size={Sizes.xSmall} color="black" />
+        </TouchableOpacity>
+
+        <View style={styles.buttonContainer}>
+          {!isFirst && (
+            <Button
+              title="Previous"
+              style={[styles.button, { backgroundColor: previousPageColor }]}
+              onPress={handlePrevious}
+            />
+          )}
           <Button
-            title="Previous"
-            style={[styles.button, { backgroundColor: previousPageColor }]}
-            onPress={handlePrevious}
+            title={isLast ? "Finish" : "Next"}
+            style={[styles.button, { backgroundColor: nextPageColor }]}
+            onPress={handleNext}
           />
-        )}
-        <Button
-          title={isLast ? "Finish" : "Next"}
-          style={[styles.button, { backgroundColor: nextPageColor }]}
-          onPress={handleNext}
-        />
+        </View>
       </View>
     </Container>
   );
@@ -131,6 +143,17 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-Regular",
 
     color: Colors.White,
+  },
+  multiButtonContainer: {
+    flexDirection: "column",
+    alignItems: "flex-end",
+    gap: Sizes.fixSmall,
+    width: "100%",
+  },
+  playButton: {
+    backgroundColor: Colors.White,
+    padding: Sizes.fixSmall,
+    borderRadius: Sizes.fixLarge,
   },
   buttonContainer: {
     flexDirection: "row",

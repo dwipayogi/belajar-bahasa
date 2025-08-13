@@ -1,6 +1,8 @@
-import { Text, StyleSheet, View } from "react-native";
+import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
+import AntDesign from "@expo/vector-icons/AntDesign";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { Button, ExitButton } from "@/components/ui/button";
@@ -14,8 +16,9 @@ export default function NumberDetailScreen() {
 
   const currentId = parseInt(id as string);
   const currentNumber = numbers.find((num) => num.id === currentId);
+  const currentAudio = numbers.find((num) => num.id === currentId)?.audio;
+  const player = useAudioPlayer(currentAudio);
 
-  // If number not found, redirect to first number
   if (!currentNumber) {
     router.replace("/(inggris)/numbers");
     return null;
@@ -24,7 +27,6 @@ export default function NumberDetailScreen() {
   const isFirst = currentId === 0;
   const isLast = currentId === numbers.length - 1;
 
-  // Background colors that cycle through
   const backgroundColors = [
     Colors.LightBlue,
     Colors.Purple,
@@ -35,7 +37,6 @@ export default function NumberDetailScreen() {
   ];
   const backgroundColor = backgroundColors[currentId % backgroundColors.length];
 
-  // Get previous and next page colors
   const previousPageColor =
     currentId > 0
       ? backgroundColors[(currentId - 1) % backgroundColors.length]
@@ -49,7 +50,6 @@ export default function NumberDetailScreen() {
     if (!isLast) {
       router.push(`/(inggris)/number/${currentId + 1}` as any);
     } else {
-      // Go back to home or numbers list when finished
       router.push("/(inggris)/number/quiz/1" as any);
     }
   };
@@ -83,19 +83,31 @@ export default function NumberDetailScreen() {
         <Text style={styles.pronunciation}>{currentNumber.pronounced}</Text>
       </View>
 
-      <View style={styles.buttonContainer}>
-        {!isFirst && (
+      <View style={styles.multiButtonContainer}>
+        <TouchableOpacity
+          style={styles.playButton}
+          onPress={() => {
+            player.seekTo(0);
+            player.play();
+          }}
+        >
+          <AntDesign name="sound" size={Sizes.xSmall} color="black" />
+        </TouchableOpacity>
+
+        <View style={styles.buttonContainer}>
+          {!isFirst && (
+            <Button
+              title="Previous"
+              style={[styles.button, { backgroundColor: previousPageColor }]}
+              onPress={handlePrevious}
+            />
+          )}
           <Button
-            title="Previous"
-            style={[styles.button, { backgroundColor: previousPageColor }]}
-            onPress={handlePrevious}
+            title={isLast ? "Finish" : "Next"}
+            style={[styles.button, { backgroundColor: nextPageColor }]}
+            onPress={handleNext}
           />
-        )}
-        <Button
-          title={isLast ? "Finish" : "Next"}
-          style={[styles.button, { backgroundColor: nextPageColor }]}
-          onPress={handleNext}
-        />
+        </View>
       </View>
     </Container>
   );
@@ -158,6 +170,17 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
     fontStyle: "italic",
+  },
+  multiButtonContainer: {
+    flexDirection: "column",
+    alignItems: "flex-end",
+    gap: Sizes.fixSmall,
+    width: "100%",
+  },
+  playButton: {
+    backgroundColor: Colors.White,
+    padding: Sizes.fixSmall,
+    borderRadius: Sizes.fixLarge,
   },
   buttonContainer: {
     flexDirection: "row",
