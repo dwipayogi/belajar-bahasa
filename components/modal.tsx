@@ -42,12 +42,14 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = () => {
           <View style={styles.buttonContainer}>
             <Button
               title="Tidak"
+              textColor={Colors.White}
               onPress={handleCancel}
               style={[styles.button, styles.cancelButton]}
             />
 
             <Button
               title="Ya"
+              textColor={Colors.White}
               onPress={handleExit}
               style={[styles.button, styles.confirmButton]}
             />

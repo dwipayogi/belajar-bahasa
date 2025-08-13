@@ -16,7 +16,6 @@ export default function EnglishScreen() {
   const player = useAudioPlayer(audioSource);
 
   useEffect(() => {
-    // Reset scores when entering English screen
     const resetScores = async () => {
       await AsyncStorage.setItem("benar", "0");
       await AsyncStorage.setItem("salah", "0");
@@ -83,9 +82,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   title: {
-    fontSize: Sizes.xSmall,
-    fontWeight: "bold",
+    fontSize: Sizes.small,
     marginBottom: Sizes.fixMedium,
+    fontFamily: "Sniglet-ExtraBold",
   },
   buttonContainer: {
     flexDirection: "column",

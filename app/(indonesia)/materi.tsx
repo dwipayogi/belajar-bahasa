@@ -16,6 +16,7 @@ export default function MateriScreen() {
       <Button
         style={styles.button}
         title="contoh lain"
+        textColor={Colors.White}
         onPress={() => router.push("/contoh")}
       />
       <Image
@@ -36,7 +37,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.xSmall,
     fontFamily: "Sniglet-ExtraBold",
     textAlign: "center",
-    fontWeight: "bold",
     marginBottom: Sizes.fixMedium,
   },
   image: {

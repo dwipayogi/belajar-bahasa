@@ -43,10 +43,11 @@ export default function ColorDetailScreen() {
         return Colors.Pink;
       case "orange":
         return Colors.Orange;
-      case "black":
-        return Colors.Black;
       case "white":
+        return Colors.Black;
+      case "black":
         return Colors.White;
+
       default:
         return Colors.LightBlue;
     }
@@ -93,7 +94,7 @@ export default function ColorDetailScreen() {
             styles.colorName,
             {
               color:
-                currentColor.title.toLowerCase() === "white"
+                currentColor.title.toLowerCase() === "black"
                   ? Colors.Black
                   : Colors.White,
             },
@@ -118,6 +119,9 @@ export default function ColorDetailScreen() {
           {!isFirst && (
             <Button
               title="Previous"
+              textColor={
+                nextPageColor === Colors.White ? Colors.White : Colors.Black
+              }
               style={[styles.button, { backgroundColor: previousPageColor }]}
               onPress={handlePrevious}
             />

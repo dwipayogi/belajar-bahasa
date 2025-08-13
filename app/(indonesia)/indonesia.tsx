@@ -13,7 +13,6 @@ export default function IndonesiaScreen() {
   const router = useRouter();
 
   useEffect(() => {
-    // Reset scores when entering Indonesia screen
     const resetScores = async () => {
       await AsyncStorage.setItem("benar", "0");
       await AsyncStorage.setItem("salah", "0");
@@ -25,6 +24,8 @@ export default function IndonesiaScreen() {
   return (
     <Container style={styles.container}>
       <ExitButton />
+
+      <Text style={styles.title}>Halo, Apa Kabar?</Text>
       <View style={styles.buttonContainer}>
         <TouchableOpacity
           style={[styles.button, styles.buttonMateri]}
@@ -90,9 +91,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   title: {
-    fontSize: Sizes.xSmall,
-    fontWeight: "bold",
+    fontSize: Sizes.small,
     marginBottom: Sizes.fixMedium,
+    fontFamily: "Sniglet-ExtraBold",
   },
   buttonContainer: {
     flexDirection: "column",

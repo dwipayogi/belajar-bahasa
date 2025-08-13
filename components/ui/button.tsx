@@ -100,7 +100,6 @@ const styles = StyleSheet.create({
   },
   text: {
     fontFamily: FONT_FAMILY,
-    color: Colors.White,
     fontSize: Sizes.xSmall,
   },
   textBase: {

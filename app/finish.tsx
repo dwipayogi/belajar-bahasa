@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Text, View, StyleSheet } from "react-native";
+import { Text, View, StyleSheet, Vibration } from "react-native";
 import { useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Container from "@/components/container";
@@ -14,7 +14,7 @@ export default function FinishScreen() {
   const [language, setLanguage] = useState<any>();
 
   const handleBackToHome = () => {
-    if (language) {
+    if (language === "english") {
       router.push("/english");
     } else {
       router.push("/indonesia");
@@ -37,7 +37,7 @@ export default function FinishScreen() {
       if (salahScore) setSalah(parseInt(salahScore));
       if (languageValue) setLanguage(languageValue);
     };
-
+    Vibration.vibrate(100);
     fetchData();
   }, []);
 
@@ -60,6 +60,7 @@ export default function FinishScreen() {
       </View>
       <Button
         title="Kembali ke Beranda"
+        textColor={Colors.White}
         onPress={handleBackToHome}
         style={styles.button}
       />
@@ -121,7 +122,8 @@ const styles = StyleSheet.create({
   },
   button: {
     width: "100%",
-    paddingVertical: Sizes.fixXSmall,
-    backgroundColor: Colors.Black,
+    backgroundColor: "#ffae00ff",
+    paddingVertical: Sizes.fixMedium,
+    borderRadius: Sizes.fixLarge,
   },
 });

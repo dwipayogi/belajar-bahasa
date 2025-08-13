@@ -36,7 +36,7 @@ export const numbers = [
     title: "Four",
     pronounced: "(for)",
     subtitle: "4",
-    image: require("@/assets/images/icon/backpack.svg"),
+    image: require("@/assets/images/icon/ball.svg"),
     audio: require("@/assets/audios/Four.m4a"),
   },
   {
@@ -44,7 +44,7 @@ export const numbers = [
     title: "Five",
     pronounced: "(faiv)",
     subtitle: "5",
-    image: require("@/assets/images/icon/eraser.svg"),
+    image: require("@/assets/images/icon/ruler.svg"),
     audio: require("@/assets/audios/Five.m4a"),
   },
   {
@@ -52,7 +52,7 @@ export const numbers = [
     title: "Six",
     pronounced: "(siks)",
     subtitle: "6",
-    image: require("@/assets/images/icon/book.svg"),
+    image: require("@/assets/images/icon/moon.svg"),
     audio: require("@/assets/audios/Six.m4a"),
   },
   {
@@ -60,7 +60,7 @@ export const numbers = [
     title: "Seven",
     pronounced: "(seven)",
     subtitle: "7",
-    image: require("@/assets/images/icon/backpack.svg"),
+    image: require("@/assets/images/icon/balon.svg"),
     audio: require("@/assets/audios/Seven.m4a"),
   },
   {
@@ -68,7 +68,7 @@ export const numbers = [
     title: "Eight",
     pronounced: "(eit)",
     subtitle: "8",
-    image: require("@/assets/images/icon/eraser.svg"),
+    image: require("@/assets/images/icon/book.svg"),
     audio: require("@/assets/audios/Eight.m4a"),
   },
   // {

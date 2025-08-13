@@ -10,7 +10,7 @@ export default function IndonesiaLayout() {
       <Stack.Screen name="contoh" options={{ headerShown: false }} />
       <Stack.Screen name="latihan/pilihan" options={{ headerShown: false }} />
       <Stack.Screen name="latihan/susun" options={{ headerShown: false }} />
-      <Stack.Screen name="quiz" options={{ headerShown: false }} />
+      <Stack.Screen name="quiz/index" options={{ headerShown: false }} />
       <Stack.Screen name="quiz/[id]" options={{ headerShown: false }} />
     </Stack>
   );

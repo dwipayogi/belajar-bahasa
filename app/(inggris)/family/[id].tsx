@@ -89,12 +89,14 @@ export default function FamilyDetailScreen() {
           {!isFirst && (
             <Button
               title="Previous"
+              textColor={Colors.White}
               style={[styles.button, { backgroundColor: previousPageColor }]}
               onPress={handlePrevious}
             />
           )}
           <Button
             title={isLast ? "Finish" : "Next"}
+            textColor={Colors.White}
             style={[styles.button, { backgroundColor: nextPageColor }]}
             onPress={handleNext}
           />
@@ -115,7 +117,6 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     fontSize: Sizes.small,
     color: Colors.White,
-    fontWeight: "bold",
   },
   imageContainer: {
     justifyContent: "center",
@@ -135,7 +136,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.small,
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
-    fontStyle: "italic",
     marginBottom: 10,
   },
   translation: {

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Text, StyleSheet, View, Alert } from "react-native";
+import { Text, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -17,13 +17,10 @@ export default function ColorQuizScreen() {
   const [answers, setAnswers] = useState<any[]>([]);
   const inputRefs = useRef<any[][]>([]);
 
-  const quizId = 1; // Currently we only have one quiz type
-  // Use type assertion to tell TypeScript we know this is a FillBlankQuestion[]
+  const quizId = 1;
   const questions = colorsQuiz[quizId - 1].questions as FillBlankQuestion[];
 
-  // Initialize refs and inputs for all questions
   useEffect(() => {
-    // Initialize input refs and inputs simultaneously
     inputRefs.current = questions.map(() => []);
 
     const initialInputs = questions.map((question) => {
@@ -36,7 +33,6 @@ export default function ColorQuizScreen() {
     });
     setUserInputs(initialInputs);
 
-    // Set initial focus after render
     setTimeout(() => {
       const firstEmptyIndex = questions[0]?.prefilledIndex === 0 ? 1 : 0;
       inputRefs.current[0]?.[firstEmptyIndex]?.focus();
@@ -58,12 +54,9 @@ export default function ColorQuizScreen() {
     newInputs[questionIndex][letterIndex] = text.toLowerCase();
     setUserInputs(newInputs);
 
-    // Auto-focus next input if this one is filled
     if (text && letterIndex < questions[questionIndex].word.length - 1) {
-      // Cari indeks input berikutnya yang bisa diisi (tidak prefilled)
       let nextIndex = letterIndex + 1;
 
-      // Jika input berikutnya adalah prefilled, lewati ke berikutnya lagi
       while (
         nextIndex < questions[questionIndex].word.length &&
         questions[questionIndex].prefilledIndex === nextIndex
@@ -71,12 +64,9 @@ export default function ColorQuizScreen() {
         nextIndex++;
       }
 
-      // Jika masih dalam batas kata, fokuskan
       if (nextIndex < questions[questionIndex].word.length) {
         inputRefs.current[questionIndex][nextIndex]?.focus();
       } else if (questionIndex < questions.length - 1) {
-        // Jika sudah di akhir kata, pindah ke pertanyaan berikutnya
-        // Cari input pertama di pertanyaan berikutnya yang tidak prefilled
         const nextQuestion = questions[questionIndex + 1];
         const firstEmptyIndex = nextQuestion.prefilledIndex === 0 ? 1 : 0;
         inputRefs.current[questionIndex + 1][firstEmptyIndex]?.focus();
@@ -85,9 +75,7 @@ export default function ColorQuizScreen() {
       text &&
       letterIndex === questions[questionIndex].word.length - 1
     ) {
-      // Pindah ke pertanyaan berikutnya jika ada
       if (questionIndex < questions.length - 1) {
-        // Cari input pertama yang tidak prefilled di pertanyaan berikutnya
         const nextQuestion = questions[questionIndex + 1];
         const firstEmptyIndex = nextQuestion.prefilledIndex === 0 ? 1 : 0;
         inputRefs.current[questionIndex + 1][firstEmptyIndex]?.focus();
@@ -95,7 +83,6 @@ export default function ColorQuizScreen() {
     }
   };
 
-  // Check if all inputs across all questions are filled
   const isAllInputsFilled = () => {
     if (userInputs.length === 0) return false;
 
@@ -131,7 +118,6 @@ export default function ColorQuizScreen() {
       return;
     }
 
-    // Save to AsyncStorage and navigate
     let correctCount = 0;
     answers.forEach((answer) => {
       if (answer.isCorrect) correctCount++;
@@ -155,7 +141,6 @@ export default function ColorQuizScreen() {
         JSON.stringify(allAnswers)
       );
 
-      // Save answer counts for finish page
       const incorrectCount = questions.length - correctCount;
       await AsyncStorage.setItem("benar", correctCount.toString());
       await AsyncStorage.setItem("salah", incorrectCount.toString());
@@ -238,6 +223,7 @@ export default function ColorQuizScreen() {
       <View style={styles.buttonContainer}>
         <Button
           title={isSubmitted ? "Next" : "Check Answers"}
+          textColor={Colors.White}
           style={[
             styles.button,
             {

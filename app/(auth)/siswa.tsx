@@ -34,6 +34,7 @@ export default function SiswaScreen() {
       <Button
         title="Login"
         style={styles.button}
+        textColor={Colors.White}
         onPress={handleLogin}
       />
     </Container>
@@ -48,7 +49,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: Sizes.xSmall,
-    fontWeight: "bold",
     fontFamily: "Sniglet-ExtraBold",
     marginBottom: Sizes.fixMedium,
   },

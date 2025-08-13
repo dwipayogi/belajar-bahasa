@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import { ExitButton } from "@/components/ui/button";
@@ -60,15 +61,67 @@ export default function QuizScreen() {
     setShowResult(true);
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (showResult) {
+      // Save answer result when moving to next question
+      const isCorrect = selectedAnswer === currentQuiz.answer;
+      await saveQuizAnswer(currentId, isCorrect);
+
       if (!isLast) {
         router.push(`/(indonesia)/quiz/${currentId + 1}` as any);
       } else {
-        router.push("/(indonesia)" as any);
+        // Calculate and save final scores
+        await calculateAndSaveFinalScores();
+        router.push("/finish" as any);
       }
     } else {
       handleSubmit();
+    }
+  };
+
+  const saveQuizAnswer = async (questionId: number, isCorrect: boolean) => {
+    try {
+      const existingAnswers = await AsyncStorage.getItem(
+        "indonesiaQuizAnswers"
+      );
+      const allAnswers = existingAnswers ? JSON.parse(existingAnswers) : [];
+
+      // Remove existing answer for this question if any
+      const filteredAnswers = allAnswers.filter(
+        (answer: any) => answer.questionId !== questionId
+      );
+
+      // Add new answer
+      filteredAnswers.push({
+        questionId,
+        isCorrect,
+        timestamp: new Date().toISOString(),
+      });
+
+      await AsyncStorage.setItem(
+        "indonesiaQuizAnswers",
+        JSON.stringify(filteredAnswers)
+      );
+    } catch (error) {
+      console.error("Error saving quiz answer:", error);
+    }
+  };
+
+  const calculateAndSaveFinalScores = async () => {
+    try {
+      const answersData = await AsyncStorage.getItem("indonesiaQuizAnswers");
+      const answers = answersData ? JSON.parse(answersData) : [];
+
+      const correctCount = answers.filter(
+        (answer: any) => answer.isCorrect
+      ).length;
+      const incorrectCount = answers.length - correctCount;
+
+      await AsyncStorage.setItem("benar", correctCount.toString());
+      await AsyncStorage.setItem("salah", incorrectCount.toString());
+      await AsyncStorage.setItem("language", "indonesia");
+    } catch (error) {
+      console.error("Error calculating final scores:", error);
     }
   };
 
@@ -121,9 +174,7 @@ export default function QuizScreen() {
               onPress={() => handleAnswerSelect(option.id)}
               disabled={showResult}
             >
-              <Text style={getOptionTextStyle(option.id)}>
-                {option.text}
-              </Text>
+              <Text style={getOptionTextStyle(option.id)}>{option.text}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -162,7 +213,6 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     fontSize: Sizes.small,
     color: Colors.White,
-    fontWeight: "bold",
     marginBottom: Sizes.fixMedium,
   },
   contentContainer: {

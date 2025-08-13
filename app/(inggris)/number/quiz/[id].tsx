@@ -75,17 +75,14 @@ export default function NumberQuizScreen() {
       return;
     }
 
-    // Check if answer is correct
     const isCorrect = selectedAnswer === currentQuiz.answer;
 
-    // Get current scores from AsyncStorage
     const currentBenar = await AsyncStorage.getItem("benar");
     const currentSalah = await AsyncStorage.getItem("salah");
 
     let benarCount = currentBenar ? parseInt(currentBenar) : 0;
     let salahCount = currentSalah ? parseInt(currentSalah) : 0;
 
-    // Update scores
     if (isCorrect) {
       benarCount += 1;
       await AsyncStorage.setItem("benar", benarCount.toString());
@@ -173,12 +170,14 @@ export default function NumberQuizScreen() {
         {!isFirst && (
           <Button
             title="Previous"
+            textColor={Colors.White}
             style={[styles.button, { backgroundColor: previousPageColor }]}
             onPress={handlePrevious}
           />
         )}
         <Button
           title={showResult ? (isLast ? "Finish Quiz" : "Next") : "Submit"}
+          textColor={Colors.White}
           style={[
             styles.button,
             {
@@ -215,7 +214,6 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     fontSize: Sizes.small,
     color: Colors.White,
-    fontWeight: "bold",
   },
   optionsContainer: {
     flexDirection: "column",

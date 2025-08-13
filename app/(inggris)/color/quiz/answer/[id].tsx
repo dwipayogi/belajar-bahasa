@@ -173,6 +173,7 @@ export default function QuizPage() {
       <View style={styles.buttonContainer}>
         <Button
           title={isSubmitted ? "Next" : "Check Answer"}
+          textColor={Colors.White}
           onPress={handleSubmit}
           style={[styles.button, { opacity: isQuestionAnswered() ? 1 : 0.5 }]}
           disabled={!isQuestionAnswered()}

@@ -90,7 +90,6 @@ export default function PersonMatchingGame() {
       setScore(correctCount);
       setIsSubmitted(true);
     } else {
-      // Save scores to AsyncStorage before navigating
       try {
         const incorrectCount = people.length - score;
         await AsyncStorage.setItem("benar", score.toString());
@@ -106,10 +105,6 @@ export default function PersonMatchingGame() {
 
   const isAllPersonDropped = () => {
     return Object.keys(droppedPairs).length === people.length;
-  };
-
-  const getWrongPerson = (personId: string) => {
-    return people.find((person) => person.id === personId);
   };
 
   const getPersonById = (personId: string) => {
@@ -221,6 +216,7 @@ export default function PersonMatchingGame() {
           <View style={styles.buttonContainer}>
             <Button
               title={isSubmitted ? "Finish" : "Check Answers"}
+              textColor={Colors.White}
               style={[
                 styles.button,
                 {

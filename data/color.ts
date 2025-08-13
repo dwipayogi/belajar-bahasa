@@ -52,31 +52,31 @@ export const colors = [
   {
     id: 5,
     title: "Purple",
-    image: require("@/assets/images/icon/ruler.svg"),
+    image: require("@/assets/images/icon/balon.svg"),
     audio: require("@/assets/audios/Purple.m4a")
   },
   {
     id: 6,
     title: "Pink",
-    image: require("@/assets/images/icon/ruler.svg"),
+    image: require("@/assets/images/icon/flower.svg"),
     audio: require("@/assets/audios/Pink.m4a")
   },
   {
     id: 7,
     title: "Orange",
-    image: require("@/assets/images/icon/ruler.svg"),
+    image: require("@/assets/images/icon/ball.svg"),
     audio: require("@/assets/audios/Orange.m4a")
   },
   {
     id: 8,
     title: "Black",
-    image: require("@/assets/images/icon/ruler.svg"),
+    image: require("@/assets/images/icon/star.svg"),
     audio: require("@/assets/audios/Black.m4a")
   },
   {
     id: 9,
     title: "White",
-    image: require("@/assets/images/icon/ruler.svg"),
+    image: require("@/assets/images/icon/moon.svg"),
     audio: require("@/assets/audios/White.m4a")
   }
 ];

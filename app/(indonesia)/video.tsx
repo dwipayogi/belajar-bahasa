@@ -42,6 +42,7 @@ export default function VideoScreen() {
       <View style={styles.buttonContainer}>
         <Button
           title={isPlaying ? "Pause" : "Play"}
+          textColor={Colors.White}
           style={styles.buttonPlayer}
           onPress={() => {
             if (isPlaying) {
@@ -53,6 +54,7 @@ export default function VideoScreen() {
         />
         <Button
           title="lanjut"
+          textColor={Colors.White}
           onPress={() => router.push("/materi" as any)}
           style={styles.buttonNext}
         />

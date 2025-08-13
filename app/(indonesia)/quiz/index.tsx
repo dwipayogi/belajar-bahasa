@@ -26,6 +26,7 @@ export default function QuizScreen() {
 
       <Button
         title="Mulai Kuis"
+        textColor={Colors.White}
         onPress={handleStartQuiz}
         style={styles.startButton}
       />

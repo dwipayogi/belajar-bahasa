@@ -17,6 +17,7 @@ export default function TujuanScreen() {
       </Text>
       <Button
         title="Mulai Belajar"
+        textColor={Colors.White}
         onPress={() => {
           router.push("/(indonesia)/video" as any);
         }}
@@ -37,7 +38,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.small,
     fontFamily: "Sniglet-ExtraBold",
     textAlign: "center",
-    fontWeight: "bold",
     marginBottom: Sizes.fixMedium,
   },
   button: {

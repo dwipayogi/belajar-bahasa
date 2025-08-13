@@ -98,11 +98,13 @@ export default function NumberDetailScreen() {
           {!isFirst && (
             <Button
               title="Previous"
+              textColor={Colors.White}
               style={[styles.button, { backgroundColor: previousPageColor }]}
               onPress={handlePrevious}
             />
           )}
           <Button
+            textColor={Colors.White}
             title={isLast ? "Finish" : "Next"}
             style={[styles.button, { backgroundColor: nextPageColor }]}
             onPress={handleNext}
@@ -124,7 +126,6 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     fontSize: 80,
     color: Colors.White,
-    fontWeight: "bold",
     marginBottom: Sizes.fixMedium,
   },
   image: {
@@ -169,7 +170,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.small,
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
-    fontStyle: "italic",
   },
   multiButtonContainer: {
     flexDirection: "column",

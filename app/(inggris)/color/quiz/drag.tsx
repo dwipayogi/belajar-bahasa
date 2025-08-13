@@ -212,6 +212,7 @@ export default function ColorMatchingGame() {
           <View style={styles.buttonContainer}>
             <Button
               title={isSubmitted ? "Finish" : "Check Answers"}
+              textColor={Colors.White}
               style={[
                 styles.button,
                 {

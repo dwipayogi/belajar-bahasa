@@ -49,6 +49,7 @@ export default function ContohScreen() {
       ))}
       <Button
         style={styles.button}
+        textColor={Colors.White}
         title="Selesai"
         onPress={() => router.push("/(indonesia)/latihan/1")}
       />

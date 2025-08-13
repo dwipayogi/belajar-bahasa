@@ -35,6 +35,7 @@ export default function LanguageScreen() {
       <Button
         title="Indonesia"
         style={[styles.buttonBase, styles.buttonSiswa]}
+        textColor={Colors.White}
         onPress={() => {
           handleLanguageSelect("indonesia");
         }}
@@ -42,6 +43,7 @@ export default function LanguageScreen() {
       <Button
         title="Inggris"
         style={[styles.buttonBase, styles.buttonGuru]}
+        textColor={Colors.White}
         onPress={() => {
           handleLanguageSelect("english");
         }}
@@ -59,7 +61,6 @@ const styles = StyleSheet.create({
   title: {
     fontSize: Sizes.xSmall,
     textAlign: "center",
-    fontWeight: "bold",
     fontFamily: "Sniglet-ExtraBold",
   },
   nameText: {

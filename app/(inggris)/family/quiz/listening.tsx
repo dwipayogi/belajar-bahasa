@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
   StyleSheet,
   TouchableOpacity,
   Alert,
-  Vibration,
 } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -27,26 +26,21 @@ export default function FamilyListeningQuiz() {
   const [showResult, setShowResult] = useState(false);
   const [hasAnswered, setHasAnswered] = useState(false);
 
-  // Filter only listening type questions
   const listeningQuestions = familyQuiz.filter((q) => q.type === "listening");
   const currentQuestion = listeningQuestions[currentQuestionIndex];
   const player = useAudioPlayer(currentQuestion?.audio);
 
-  // Get quiz options for current question
   const getQuizOptions = (question: any) => {
     if (!question?.audio) return { options: [], correctAnswer: null };
 
-    // Find the correct answer based on audio
     const correctFamily = family.find((f) => f.audio === question.audio);
     if (!correctFamily) return { options: [], correctAnswer: null };
 
-    // Get 3 random wrong answers
     const wrongAnswers = family
       .filter((f) => f.id !== correctFamily.id)
       .sort(() => Math.random() - 0.5)
       .slice(0, 3);
 
-    // Combine correct answer with wrong answers and shuffle
     const allOptions = [correctFamily, ...wrongAnswers].sort(
       () => Math.random() - 0.5
     );
@@ -54,7 +48,6 @@ export default function FamilyListeningQuiz() {
     return { options: allOptions, correctAnswer: correctFamily };
   };
 
-  // Generate options when question changes
   const currentQuizData = React.useMemo(() => {
     return getQuizOptions(currentQuestion);
   }, [currentQuestionIndex]);
@@ -78,9 +71,6 @@ export default function FamilyListeningQuiz() {
 
     if (selectedAnswer === correctAnswer?.id.toString()) {
       setScore(score + 1);
-      Vibration.vibrate(100);
-    } else {
-      Vibration.vibrate([100, 100, 100]);
     }
 
     setShowResult(true);
@@ -94,13 +84,10 @@ export default function FamilyListeningQuiz() {
         setShowResult(false);
         setHasAnswered(false);
       } else {
-        // This is the last question, save final scores and navigate to finish
         try {
-          // Get scores from previous quiz (drag quiz)
           const previousCorrect = await AsyncStorage.getItem("benar");
           const previousIncorrect = await AsyncStorage.getItem("salah");
 
-          // Calculate total scores from all quizzes
           const totalCorrect =
             score + (previousCorrect ? parseInt(previousCorrect) : 0);
           const totalIncorrect =
@@ -108,7 +95,6 @@ export default function FamilyListeningQuiz() {
             score +
             (previousIncorrect ? parseInt(previousIncorrect) : 0);
 
-          // Save final total scores
           await AsyncStorage.setItem("benar", totalCorrect.toString());
           await AsyncStorage.setItem("salah", totalIncorrect.toString());
           await AsyncStorage.setItem("language", "english");

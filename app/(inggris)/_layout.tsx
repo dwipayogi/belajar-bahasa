@@ -14,7 +14,6 @@ export default function InggrisLayout() {
       <Stack.Screen name="color/quiz/drag" options={{ headerShown: false }} />
       <Stack.Screen name="families" options={{ headerShown: false }} />
       <Stack.Screen name="family/[id]" options={{ headerShown: false }} />
-      <Stack.Screen name="family/quiz/answer/drag" options={{ headerShown: false }} />
     </Stack>
   );
 }
