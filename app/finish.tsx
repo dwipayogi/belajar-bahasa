@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Text, View, StyleSheet, Vibration } from "react-native";
 import { useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAudioPlayer } from "expo-audio";
+
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
@@ -11,9 +13,17 @@ export default function FinishScreen() {
   const router = useRouter();
   const [benar, setBenar] = useState(0);
   const [salah, setSalah] = useState(0);
-  const [language, setLanguage] = useState<any>();
+  const [language, setLanguage] = useState<"english" | "indonesia" | null>(
+    null
+  );
+
+  const audioSource = require("@/assets/audios/finish-quiz.mp3");
+  const player = useAudioPlayer(audioSource);
 
   const handleBackToHome = () => {
+    // Tambahkan console.log untuk debugging
+    console.log("Current language:", language);
+
     if (language === "english") {
       router.push("/english");
     } else {
@@ -32,12 +42,12 @@ export default function FinishScreen() {
       const benarScore = await AsyncStorage.getItem("benar");
       const salahScore = await AsyncStorage.getItem("salah");
       const languageValue = await AsyncStorage.getItem("language");
-
       if (benarScore) setBenar(parseInt(benarScore));
       if (salahScore) setSalah(parseInt(salahScore));
-      if (languageValue) setLanguage(languageValue);
+      setLanguage(languageValue as "english" | "indonesia");
     };
     Vibration.vibrate(100);
+    player.play();
     fetchData();
   }, []);
 

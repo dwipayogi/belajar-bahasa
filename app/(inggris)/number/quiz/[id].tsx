@@ -1,8 +1,9 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -16,13 +17,16 @@ export default function NumberQuizScreen() {
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [showResult, setShowResult] = useState(false);
 
-  useEffect(() => {
-    // Initialize language setting for finish page
-    AsyncStorage.setItem("language", "true");
-  }, []);
-
   const currentId = parseInt(id as string);
   const currentQuiz = numbersQuiz.find((quiz) => quiz.id === currentId);
+
+  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
+  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
+  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
+
+  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
+  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
 
   if (!currentQuiz) {
     router.replace("/(inggris)/numbers");
@@ -61,6 +65,7 @@ export default function NumberQuizScreen() {
   const handleNext = () => {
     if (showResult) {
       if (!isLast) {
+        nextQuestionPlayer.play();
         router.push(`/(inggris)/number/quiz/${currentId + 1}` as any);
       } else {
         router.push("/finish" as any);
@@ -85,9 +90,11 @@ export default function NumberQuizScreen() {
 
     if (isCorrect) {
       benarCount += 1;
+      trueAnswerPlayer.play();
       await AsyncStorage.setItem("benar", benarCount.toString());
     } else {
       salahCount += 1;
+      wrongAnswerPlayer.play();
       await AsyncStorage.setItem("salah", salahCount.toString());
     }
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
@@ -8,6 +8,7 @@ import {
 } from "react-native-reanimated-dnd";
 import { useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -31,7 +32,9 @@ export default function ColorMatchingGame() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [usedItems, setUsedItems] = useState<Set<string>>(new Set());
 
-  // Shuffle function
+  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
+  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
+
   const shuffleArray = (array: ColorItem[]) => {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
@@ -84,9 +87,7 @@ export default function ColorMatchingGame() {
       setScore(correctCount);
       setIsSubmitted(true);
     } else {
-      // Save final scores to AsyncStorage
       try {
-        // Get scores from previous quizzes
         const previousCorrect = await AsyncStorage.getItem("benar");
         const previousIncorrect = await AsyncStorage.getItem("salah");
 
@@ -97,7 +98,6 @@ export default function ColorMatchingGame() {
           score +
           (previousIncorrect ? parseInt(previousIncorrect) : 0);
 
-        // Save final total scores
         await AsyncStorage.setItem("benar", totalCorrect.toString());
         await AsyncStorage.setItem("salah", totalIncorrect.toString());
         await AsyncStorage.setItem("language", "english");
@@ -108,6 +108,10 @@ export default function ColorMatchingGame() {
       router.push("/finish" as any);
     }
   };
+
+  useEffect(() => {
+    nextQuestionPlayer.play();
+  }, []);
 
   const isAllColorsDropped = () => {
     return Object.keys(droppedPairs).length === colors.length;
@@ -160,17 +164,15 @@ export default function ColorMatchingGame() {
                   <View
                     style={[
                       styles.dropZone,
-                      // Show dropped color background (not validated yet)
                       droppedPairs[colorItem.id] &&
                         !isSubmitted && {
                           backgroundColor:
                             getWrongColor(droppedPairs[colorItem.id])
-                              ?.backgroundColor + "60", // Light transparency
+                              ?.backgroundColor + "60",
                           borderColor: getWrongColor(droppedPairs[colorItem.id])
                             ?.backgroundColor,
                           borderStyle: "solid",
                         },
-                      // Show validation results after submission
                       isSubmitted &&
                         droppedPairs[colorItem.id] && {
                           backgroundColor:

@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton } from "@/components/ui/button";
@@ -17,6 +18,14 @@ export default function QuizScreen() {
 
   const currentId = parseInt(id as string);
   const currentQuiz = quizData.find((quiz) => quiz.id === currentId);
+
+  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
+  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
+  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
+
+  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
+  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
 
   if (!currentQuiz) {
     router.replace("/(indonesia)/quiz/1" as any);
@@ -59,6 +68,12 @@ export default function QuizScreen() {
     }
 
     setShowResult(true);
+
+    if (selectedAnswer === currentQuiz.answer) {
+      trueAnswerPlayer.play();
+    } else {
+      wrongAnswerPlayer.play();
+    }
   };
 
   const handleNext = async () => {
@@ -68,6 +83,7 @@ export default function QuizScreen() {
       await saveQuizAnswer(currentId, isCorrect);
 
       if (!isLast) {
+        nextQuestionPlayer.play();
         router.push(`/(indonesia)/quiz/${currentId + 1}` as any);
       } else {
         // Calculate and save final scores

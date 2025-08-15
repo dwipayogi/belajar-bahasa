@@ -48,7 +48,14 @@ function ButtonWithImage({
   );
 }
 
-function Button({ title, bgColor, textColor, onPress, style, ...props }: ButtonProps) {
+function Button({
+  title,
+  bgColor,
+  textColor,
+  onPress,
+  style,
+  ...props
+}: ButtonProps) {
   return (
     <TouchableOpacity
       onPress={onPress}
@@ -119,6 +126,7 @@ const styles = StyleSheet.create({
   },
   exitButton: {
     position: "absolute",
+    zIndex: 10,
     top: 50,
     right: 20,
     width: 40,

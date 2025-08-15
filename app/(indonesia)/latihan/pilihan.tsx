@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
+import { useAudioPlayer } from "expo-audio";
 
 import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
@@ -18,6 +19,12 @@ export default function PilihanScreen() {
   const currentLatihan = latihanData.find(
     (latihan) => latihan.id === currentId
   );
+
+  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
+  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
+
+  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
+  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
 
   if (!currentLatihan || currentLatihan.type !== "pilihan") {
     router.replace("/(indonesia)/latihan/1" as any);
@@ -78,6 +85,12 @@ export default function PilihanScreen() {
     }
 
     setShowResult(true);
+
+    if (selectedAnswer === currentLatihan.answer) {
+      trueAnswerPlayer.play();
+    } else {
+      wrongAnswerPlayer.play();
+    }
   };
 
   const getOptionStyle = (optionId: string) => {

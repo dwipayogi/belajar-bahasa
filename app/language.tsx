@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
-
 export default function LanguageScreen() {
   const [name, setName] = useState("");
   const router = useRouter();

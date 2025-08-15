@@ -9,7 +9,10 @@ export default function InggrisLayout() {
       <Stack.Screen name="number/quiz/[id]" options={{ headerShown: false }} />
       <Stack.Screen name="colors" options={{ headerShown: false }} />
       <Stack.Screen name="color/[id]" options={{ headerShown: false }} />
-      <Stack.Screen name="color/quiz/answer/[id]" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="color/quiz/answer/[id]"
+        options={{ headerShown: false }}
+      />
       <Stack.Screen name="color/quiz/fill" options={{ headerShown: false }} />
       <Stack.Screen name="color/quiz/drag" options={{ headerShown: false }} />
       <Stack.Screen name="families" options={{ headerShown: false }} />

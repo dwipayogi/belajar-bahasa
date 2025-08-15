@@ -2,24 +2,24 @@ export const videoMateri = [
   {
     id: 1,
     title: "Kalimat Ajakan",
-    source: ""
+    source: require("@/assets/videos/kalimat-ajakan.mp4"),
   },
   {
     id: 2,
     title: "Kalimat Perintah",
-    source: ""
+    source: require("@/assets/videos/kalimat-perintah.mp4"),
   },
   {
     id: 3,
     title: "Kalimat Tanya",
-    source: ""
+    source: require("@/assets/videos/kalimat-tanya.mp4"),
   },
   {
     id: 4,
     title: "Kalimat Aktif dan Pasif",
-    source: ""
-  }
-]
+    source: require("@/assets/videos/kalimat-aktif-pasif.mp4"),
+  },
+];
 
 export const latihanData = [
   {
@@ -112,5 +112,23 @@ export const quizData = [
       { id: "d", text: "S + P + O + K" },
     ],
     answer: "b",
+  },
+];
+
+export const contohData = [
+  {
+    id: 1,
+    text: "Aku bermain bola",
+    image: require("@/assets/images/person/main-bola.svg"),
+  },
+  {
+    id: 2,
+    text: "Ayah membaca koran",
+    image: require("@/assets/images/person/baca-koran.svg"),
+  },
+  {
+    id: 3,
+    text: "Ibu mencuci piring",
+    image: require("@/assets/images/person/cuci-piring.svg"),
   },
 ];

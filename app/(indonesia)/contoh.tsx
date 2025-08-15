@@ -7,32 +7,18 @@ import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { contohData } from "@/data/indo";
 
 export default function ContohScreen() {
   const router = useRouter();
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
 
-  const examples = [
-    {
-      text: "Aku bermain bola",
-      image: require("@/assets/images/person/guru-2.svg"),
-    },
-    {
-      text: "Ayah membaca koran",
-      image: require("@/assets/images/person/guru-2.svg"),
-    },
-    {
-      text: "Ibu mencuci piring",
-      image: require("@/assets/images/person/guru-2.svg"),
-    },
-  ];
-
   return (
     <Container style={styles.container}>
       <ExitButton />
-      {examples.map((example, index) => (
+      {contohData.map((example, index) => (
         <View
-          key={index}
+          key={example.id}
           style={{ alignItems: "center", marginBottom: Sizes.fixLarge }}
         >
           <TouchableOpacity

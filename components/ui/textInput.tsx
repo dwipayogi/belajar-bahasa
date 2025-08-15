@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import { TextInput, TextInputProps, StyleSheet} from "react-native";
+import { TextInput, TextInputProps, StyleSheet } from "react-native";
 
 import Sizes from "@/constants/Sizes";
 

@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState, useEffect } from "react";
+import { useAudioPlayer } from "expo-audio";
 
 import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
@@ -16,6 +17,9 @@ export default function SusunScreen() {
   const [showResult, setShowResult] = useState(false);
   const [currentWordSetIndex, setCurrentWordSetIndex] = useState(0);
 
+  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
+  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
+
   const currentId = parseInt(id as string);
   const currentLatihan = latihanData.find(
     (latihan) => latihan.id === currentId
@@ -29,10 +33,7 @@ export default function SusunScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === latihanData.length;
 
-  const backgroundColors = [
-    Colors.LightBlue,
-    Colors.Yellow,
-  ];
+  const backgroundColors = [Colors.LightBlue, Colors.Yellow];
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
@@ -51,6 +52,7 @@ export default function SusunScreen() {
       setAvailableWords(words.sort(() => Math.random() - 0.5));
       setArrangedWords([]);
       setShowResult(false);
+      nextQuestionPlayer.play();
     }
   }, [currentWordSetIndex, currentLatihan]);
 

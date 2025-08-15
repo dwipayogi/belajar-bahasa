@@ -1,8 +1,9 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -16,12 +17,18 @@ export default function QuizPage() {
   const { id } = useLocalSearchParams();
 
   const currentId = parseInt(id as string);
-  // Gunakan quiz tipe "answer" (index 1)
   const quiz = colorsQuiz[1];
   const questions = quiz.questions as AnswerQuestion[];
 
-  // Get current question based on ID
   const currentQuestion = questions.find((q) => q.id === currentId);
+
+  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
+  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
+  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
+
+  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
+  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
 
   if (!currentQuestion) {
     return (
@@ -31,41 +38,41 @@ export default function QuizPage() {
     );
   }
 
-  // State untuk menyimpan jawaban pengguna untuk pertanyaan ini saja
   const [userAnswer, setUserAnswer] = useState<string>("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
 
-  // Fungsi untuk mengupdate jawaban pengguna
   const handleAnswerChange = (text: string) => {
     setUserAnswer(text.toLowerCase());
   };
 
-  // Cek apakah pertanyaan sudah dijawab
   const isQuestionAnswered = () => {
     return userAnswer.trim() !== "";
   };
 
-  // Proses submit jawaban
   const handleSubmit = async () => {
     if (!isSubmitted) {
-      // Check answer first
       const correct = userAnswer === currentQuestion.answer.toLowerCase();
       setIsCorrect(correct);
       setIsSubmitted(true);
+
+      if (correct) {
+        trueAnswerPlayer.play();
+      } else {
+        wrongAnswerPlayer.play();
+      }
+
       return;
     }
 
-    // Save and navigate to next question
     try {
-      // Simpan jawaban ke AsyncStorage
       const existingAnswers = await AsyncStorage.getItem(
         "colorAnswerQuizResults"
       );
       const allAnswers = existingAnswers ? JSON.parse(existingAnswers) : [];
 
       const answerResult = {
-        quizId: 2, // ID untuk quiz answer
+        quizId: 2,
         questionId: currentQuestion.id,
         timestamp: new Date().toISOString(),
         question: `Question ${currentQuestion.id}`,
@@ -74,7 +81,6 @@ export default function QuizPage() {
         isCorrect: isCorrect!,
       };
 
-      // Cek apakah jawaban untuk pertanyaan ini sudah ada
       const existingIndex = allAnswers.findIndex(
         (answer: any) => answer.questionId === currentQuestion.id
       );
@@ -93,17 +99,14 @@ export default function QuizPage() {
       console.error("Error saving answer:", error);
     }
 
-    // Tentukan tindakan berikutnya
     const nextQuestionId = currentId + 1;
     const hasNextQuestion = questions.find((q) => q.id === nextQuestionId);
 
     if (hasNextQuestion) {
-      // Pindah ke pertanyaan berikutnya
+      nextQuestionPlayer.play();
       router.push(`/(inggris)/color/quiz/answer/${nextQuestionId}`);
     } else {
-      // This is the last question, calculate total scores and navigate to final quiz
       try {
-        // Get all answer quiz results
         const answerQuizResults = await AsyncStorage.getItem(
           "colorAnswerQuizResults"
         );
@@ -111,7 +114,6 @@ export default function QuizPage() {
           ? JSON.parse(answerQuizResults)
           : [];
 
-        // Calculate scores from answer quiz
         const answerCorrect = answerResults.filter(
           (result: any) => result.isCorrect
         ).length;
@@ -119,7 +121,6 @@ export default function QuizPage() {
           (result: any) => !result.isCorrect
         ).length;
 
-        // Get scores from previous quizzes (fill quiz)
         const previousCorrect = await AsyncStorage.getItem("benar");
         const previousIncorrect = await AsyncStorage.getItem("salah");
 
@@ -129,7 +130,6 @@ export default function QuizPage() {
           answerIncorrect +
           (previousIncorrect ? parseInt(previousIncorrect) : 0);
 
-        // Update total scores
         await AsyncStorage.setItem("benar", totalCorrect.toString());
         await AsyncStorage.setItem("salah", totalIncorrect.toString());
         await AsyncStorage.setItem("language", "english");
@@ -141,10 +141,18 @@ export default function QuizPage() {
     }
   };
 
+  useEffect(() => {
+    nextQuestionPlayer.play();
+  }, []);
+
   return (
     <Container style={styles.container}>
       <ExitButton />
-      <Text style={styles.title}>Quiz</Text>
+      <View>
+        <Text style={styles.title}>Quiz</Text>
+        <Text style={styles.subtitle}>Tulis nama warna benda</Text>
+      </View>
+
       <Image source={currentQuestion.image} style={styles.image} />
       <TextInputComponent
         style={[
@@ -194,9 +202,14 @@ const styles = StyleSheet.create({
   title: {
     fontSize: Sizes.small,
     fontFamily: "Sniglet-ExtraBold",
-    color: Colors.Black,
     textAlign: "center",
-    marginBottom: Sizes.fixLarge,
+  },
+  subtitle: {
+    fontFamily: "Sniglet-Regular",
+    fontSize: Sizes.xSmall / 1.2,
+    textAlign: "center",
+    color: Colors.Black,
+    opacity: 0.8,
   },
   questionNumber: {
     fontSize: Sizes.xSmall,

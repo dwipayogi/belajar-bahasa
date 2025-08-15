@@ -1,11 +1,5 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  Alert,
-} from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useAudioPlayer } from "expo-audio";
@@ -29,6 +23,14 @@ export default function FamilyListeningQuiz() {
   const listeningQuestions = familyQuiz.filter((q) => q.type === "listening");
   const currentQuestion = listeningQuestions[currentQuestionIndex];
   const player = useAudioPlayer(currentQuestion?.audio);
+
+  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
+  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
+  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
+
+  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
+  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
 
   const getQuizOptions = (question: any) => {
     if (!question?.audio) return { options: [], correctAnswer: null };
@@ -71,6 +73,9 @@ export default function FamilyListeningQuiz() {
 
     if (selectedAnswer === correctAnswer?.id.toString()) {
       setScore(score + 1);
+      trueAnswerPlayer.play();
+    } else {
+      wrongAnswerPlayer.play();
     }
 
     setShowResult(true);
@@ -128,6 +133,10 @@ export default function FamilyListeningQuiz() {
     );
   }
 
+  useEffect(() => {
+    nextQuestionPlayer.play();
+  }, []);
+
   return (
     <Container style={styles.container}>
       <ExitButton />
@@ -141,7 +150,7 @@ export default function FamilyListeningQuiz() {
 
       <View style={styles.audioSection}>
         <Text style={styles.instruction}>
-          Listen to the audio and select the correct image
+          Dengarkan audio dan pilih gambar yang sesuai
         </Text>
 
         <TouchableOpacity style={styles.playButton} onPress={playAudio}>

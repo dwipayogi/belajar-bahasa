@@ -4,11 +4,15 @@ import { StyleSheet } from "react-native";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
-const Container = ({ children, style }: { children: React.ReactNode, style?: object }) => {
+const Container = ({
+  children,
+  style,
+}: {
+  children: React.ReactNode;
+  style?: object;
+}) => {
   return (
-    <SafeAreaView style={[styles.container, style]}>
-      {children}
-    </SafeAreaView>
+    <SafeAreaView style={[styles.container, style]}>{children}</SafeAreaView>
   );
 };
 

@@ -164,7 +164,12 @@ export default function ColorQuizScreen() {
   return (
     <Container style={styles.container}>
       <ExitButton />
-      <Text style={styles.pageTitle}>Quiz</Text>
+      <View>
+        <Text style={styles.pageTitle}>Quiz</Text>
+        <Text style={styles.subtitle}>
+          Isilah kotak kosong supaya menjadi nama warna
+        </Text>
+      </View>
 
       {questions.map((question, questionIndex) => (
         <View key={question.id} style={styles.questionBox}>
@@ -251,6 +256,13 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     fontSize: Sizes.small,
     textAlign: "center",
+  },
+  subtitle: {
+    fontFamily: "Sniglet-Regular",
+    fontSize: Sizes.xSmall / 1.2,
+    textAlign: "center",
+    color: Colors.Black,
+    opacity: 0.8,
   },
   questionBox: {
     width: "100%",

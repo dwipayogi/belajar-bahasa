@@ -19,7 +19,7 @@ export default function TujuanScreen() {
         title="Mulai Belajar"
         textColor={Colors.White}
         onPress={() => {
-          router.push("/(indonesia)/video" as any);
+          router.push("/(indonesia)/video/1" as any);
         }}
         style={styles.button}
       />
