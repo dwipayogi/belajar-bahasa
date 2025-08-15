@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Alert, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
@@ -18,7 +18,7 @@ export default function SiswaScreen() {
       Alert.alert("Nama tidak boleh kosong");
       return;
     }
-    await AsyncStorage.setItem('name', name);
+    await AsyncStorage.setItem("name", name);
     router.push("/language");
   }
 

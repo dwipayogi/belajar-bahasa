@@ -48,7 +48,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: Sizes.small,
-    fontWeight: "bold",
     fontFamily: "Sniglet-ExtraBold",
     marginBottom: Sizes.fixMedium,
   },

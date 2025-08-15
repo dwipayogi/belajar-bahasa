@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
   },
   prefilledInput: {
     backgroundColor: "rgba(255, 255, 255, 0.5)",
-    fontWeight: "bold",
+    fontFamily: "Sniglet-ExtraBold",
   },
   buttonContainer: {
     width: "100%",
@@ -315,8 +315,7 @@ const styles = StyleSheet.create({
   },
   correctAnswerText: {
     fontSize: Sizes.xSmall / 1.2,
-    fontFamily: "Sniglet-Regular",
-    fontWeight: "bold",
+    fontFamily: "Sniglet-ExtraBold",
     color: Colors.Red,
   },
 });

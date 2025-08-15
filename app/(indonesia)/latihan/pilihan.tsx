@@ -235,11 +235,11 @@ const styles = StyleSheet.create({
   },
   correctAnswerText: {
     color: Colors.White,
-    fontWeight: "bold",
+    fontFamily: "Sniglet-ExtraBold",
   },
   wrongAnswerText: {
     color: Colors.White,
-    fontWeight: "bold",
+    fontFamily: "Sniglet-ExtraBold",
   },
   buttonContainer: {
     flexDirection: "row",

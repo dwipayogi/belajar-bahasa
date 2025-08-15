@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -50,7 +50,7 @@ export default function FamilyListeningQuiz() {
     return { options: allOptions, correctAnswer: correctFamily };
   };
 
-  const currentQuizData = React.useMemo(() => {
+  const currentQuizData = useMemo(() => {
     return getQuizOptions(currentQuestion);
   }, [currentQuestionIndex]);
 

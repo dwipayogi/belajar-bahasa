@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode, FC } from "react";
 
 interface ModalContextType {
   modalVisible: boolean;
@@ -15,7 +15,7 @@ interface ModalProviderProps {
   children: ReactNode;
 }
 
-export const ModalProvider: React.FC<ModalProviderProps> = ({ children }) => {
+export const ModalProvider: FC<ModalProviderProps> = ({ children }) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [modalTitle, setModalTitle] = useState("Konfirmasi Keluar");
   const [modalMessage, setModalMessage] = useState(

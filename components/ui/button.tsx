@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   },
   exitButtonText: {
     fontSize: 24,
-    fontWeight: "bold",
+    fontFamily: "Sniglet-ExtraBold",
     color: Colors.Red,
   },
 });

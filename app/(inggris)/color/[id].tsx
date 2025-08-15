@@ -151,7 +151,6 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     fontSize: 80,
     color: Colors.White,
-    fontWeight: "bold",
     marginBottom: Sizes.fixMedium,
   },
   image: {
