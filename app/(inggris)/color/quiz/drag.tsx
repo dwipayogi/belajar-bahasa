@@ -13,7 +13,7 @@ import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import { UserSessionManager } from "@/utils/userSession";
+import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
 import { ColorItem, matchingColors } from "@/data/color";
 
 interface MatchedPairs {
@@ -94,19 +94,14 @@ export default function ColorMatchingGame() {
           const [targetId, droppedColorId] = entries[i];
           const isCorrect = targetId === droppedColorId;
 
-          await UserSessionManager.saveQuizResult({
-            questionId: i + 1,
-            questionType: "color",
-            language: "English",
-            isCorrect,
-            timestamp: new Date().toISOString(),
-            userAnswer: droppedColorId,
-            correctAnswer: targetId,
-          });
+          await QuizResultHelper.saveAndSyncQuizResult(
+            "English",
+            "Color",
+            "Drag_n_Drop",
+            i + 1, // nomor pertanyaan
+            isCorrect
+          );
         }
-
-        // Update question type untuk menandai color drag quiz selesai
-        await UserSessionManager.updateQuestionType("color");
       } catch (error) {
         console.error("Error saving final scores:", error);
       }

@@ -9,7 +9,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { numbersQuiz } from "@/data/number";
-import { UserSessionManager } from "@/utils/userSession";
+import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
 
 export default function NumberQuizScreen() {
   const router = useRouter();
@@ -82,16 +82,14 @@ export default function NumberQuizScreen() {
 
     const isCorrect = selectedAnswer === currentQuiz.answer;
 
-    // Simpan hasil quiz menggunakan UserSessionManager
-    await UserSessionManager.saveQuizResult({
-      questionId: currentId,
-      questionType: "number",
-      language: "English",
-      isCorrect,
-      timestamp: new Date().toISOString(),
-      userAnswer: selectedAnswer.toString(),
-      correctAnswer: currentQuiz.answer.toString(),
-    });
+    // Simpan hasil quiz menggunakan QuizResultHelper
+    await QuizResultHelper.saveAndSyncQuizResult(
+      "English",
+      "Number",
+      "Choice",
+      currentId, // nomor pertanyaan
+      isCorrect
+    );
 
     if (isCorrect) {
       trueAnswerPlayer.play();

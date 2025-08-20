@@ -14,7 +14,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { familyDragQuiz } from "@/data/family";
-import { UserSessionManager } from "@/utils/userSession";
+import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
 
 interface PersonItem {
   id: string;
@@ -97,19 +97,14 @@ export default function PersonMatchingGame() {
           const [targetId, droppedPersonId] = entries[i];
           const isCorrect = targetId === droppedPersonId;
 
-          await UserSessionManager.saveQuizResult({
-            questionId: i + 1,
-            questionType: "family",
-            language: "English",
-            isCorrect,
-            timestamp: new Date().toISOString(),
-            userAnswer: droppedPersonId,
-            correctAnswer: targetId,
-          });
+          await QuizResultHelper.saveAndSyncQuizResult(
+            "English",
+            "Family",
+            "Drag_n_Drop",
+            i + 1, // nomor pertanyaan
+            isCorrect
+          );
         }
-
-        // Update question type
-        await UserSessionManager.updateQuestionType("family");
       } catch (error) {
         console.error("Error saving family drag quiz scores:", error);
       }

@@ -41,9 +41,9 @@ export default function FinishScreen() {
     const fetchData = async () => {
       const session = await UserSessionManager.getUserSession();
       if (session) {
-        setBenar(session.trueCount);
-        setSalah(session.falseCount);
-        setLanguage(session.language === "English" ? "english" : "indonesia");
+        setBenar(session.totalTrue);
+        setSalah(session.totalFalse);
+        setLanguage(session.currentLanguage);
       }
     };
     Vibration.vibrate(100);

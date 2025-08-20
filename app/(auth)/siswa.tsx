@@ -12,6 +12,7 @@ import { UserSessionManager } from "@/utils/userSession";
 export default function SiswaScreen() {
   const router = useRouter();
   const [name, setName] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   async function handleLogin() {
     if (!name.trim()) {
@@ -19,13 +20,37 @@ export default function SiswaScreen() {
       return;
     }
 
-    // Jalankan migrasi data lama jika ada
-    await UserSessionManager.migrateOldData();
+    setIsLoading(true);
 
-    // Inisialisasi session baru dengan role siswa
-    await UserSessionManager.initializeSession(name, "siswa");
+    try {
+      // Inisialisasi session baru dengan role siswa
+      await UserSessionManager.initializeSession(name, "siswa");
 
-    router.push("/language");
+      // Coba login ke server (opsional)
+      const connected = await UserSessionManager.loginToServer(name);
+
+      if (connected) {
+        Alert.alert(
+          "Berhasil!",
+          "Login berhasil dan terhubung ke server. Data akan disinkronisasi otomatis.",
+          [{ text: "OK", onPress: () => router.push("/language") }]
+        );
+
+        // Sinkronisasi data yang pending
+        await UserSessionManager.syncPendingResults();
+      } else {
+        Alert.alert(
+          "Login Offline",
+          "Login berhasil dalam mode offline. Data akan disinkronisasi saat server tersedia.",
+          [{ text: "OK", onPress: () => router.push("/language") }]
+        );
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      Alert.alert("Error", "Terjadi kesalahan saat login. Silakan coba lagi.");
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -38,10 +63,11 @@ export default function SiswaScreen() {
         style={styles.input}
       />
       <Button
-        title="Login"
+        title={isLoading ? "Loading..." : "Login"}
         style={styles.button}
         textColor={Colors.White}
         onPress={handleLogin}
+        disabled={isLoading}
       />
     </Container>
   );

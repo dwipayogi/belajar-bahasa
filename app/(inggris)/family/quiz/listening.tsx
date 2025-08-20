@@ -10,7 +10,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { family, familyQuiz } from "@/data/family";
-import { UserSessionManager } from "@/utils/userSession";
+import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
 
 export default function FamilyListeningQuiz() {
   const router = useRouter();
@@ -73,15 +73,13 @@ export default function FamilyListeningQuiz() {
     const isCorrect = selectedAnswer === correctAnswer?.id.toString();
 
     // Simpan hasil quiz untuk pertanyaan ini
-    await UserSessionManager.saveQuizResult({
-      questionId: currentQuestionIndex + 1,
-      questionType: "family",
-      language: "English",
-      isCorrect,
-      timestamp: new Date().toISOString(),
-      userAnswer: selectedAnswer,
-      correctAnswer: correctAnswer?.id.toString() || "",
-    });
+    await QuizResultHelper.saveAndSyncQuizResult(
+      "English",
+      "Family",
+      "Listening",
+      currentQuestionIndex + 1, // nomor pertanyaan
+      isCorrect
+    );
 
     if (isCorrect) {
       setScore(score + 1);
@@ -101,13 +99,7 @@ export default function FamilyListeningQuiz() {
         setShowResult(false);
         setHasAnswered(false);
       } else {
-        try {
-          // Update question type untuk menandai family quiz selesai
-          await UserSessionManager.updateQuestionType("family");
-        } catch (error) {
-          console.error("Error saving final family quiz scores:", error);
-        }
-
+        // Quiz selesai, navigasi ke halaman finish
         router.push("/finish" as any);
       }
     } else {

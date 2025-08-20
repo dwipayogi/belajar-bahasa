@@ -10,7 +10,7 @@ import TextInputComponent from "@/components/ui/textInput";
 import { colorsQuiz, AnswerQuestion } from "@/data/color";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import { UserSessionManager } from "@/utils/userSession";
+import { QuizResultHelper } from "@/utils/userSession";
 
 export default function QuizPage() {
   const router = useRouter();
@@ -56,16 +56,14 @@ export default function QuizPage() {
       setIsCorrect(correct);
       setIsSubmitted(true);
 
-      // Simpan hasil quiz menggunakan UserSessionManager
-      await UserSessionManager.saveQuizResult({
-        questionId: currentQuestion.id,
-        questionType: "color",
-        language: "English",
-        isCorrect: correct,
-        timestamp: new Date().toISOString(),
-        userAnswer,
-        correctAnswer: currentQuestion.answer.toLowerCase(),
-      });
+      // Simpan hasil quiz menggunakan QuizResultHelper
+      await QuizResultHelper.saveAndSyncQuizResult(
+        "English",         // language
+        "Color",          // title
+        "Guess",           // type (Answer quiz = Fill type)
+        currentQuestion.id, // number
+        correct           // answer
+      );
 
       if (correct) {
         trueAnswerPlayer.play();
@@ -83,13 +81,6 @@ export default function QuizPage() {
       nextQuestionPlayer.play();
       router.push(`/(inggris)/color/quiz/answer/${nextQuestionId}`);
     } else {
-      try {
-        // Update question type untuk menandai color quiz selesai
-        await UserSessionManager.updateQuestionType("color");
-      } catch (error) {
-        console.error("Error updating question type:", error);
-      }
-
       router.push("/(inggris)/color/quiz/drag");
     }
   };

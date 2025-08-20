@@ -13,9 +13,8 @@ export default function LanguageScreen() {
   const router = useRouter();
 
   async function handleLanguageSelect(language: "indonesia" | "english") {
-    await UserSessionManager.updateLanguage(
-      language === "english" ? "English" : "Indonesia"
-    );
+    // Update current language di session
+    await UserSessionManager.updateCurrentLanguage(language);
     router.push(`/${language}`);
   }
 
@@ -23,7 +22,7 @@ export default function LanguageScreen() {
     const fetchData = async () => {
       const session = await UserSessionManager.getUserSession();
       if (session) {
-        setName(session.name);
+        setName(session.username);
       }
     };
     fetchData();

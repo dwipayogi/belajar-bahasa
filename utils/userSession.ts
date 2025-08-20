@@ -1,40 +1,52 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-// Tipe data untuk session pengguna
+// Tipe data untuk session pengguna (disesuaikan dengan API)
 export interface UserSession {
-  name: string;
+  id: string; // UUID dari server
+  username: string; // sebelumnya 'name'
   role: "siswa" | "guru";
-  language: "Indonesia" | "English";
+  currentLanguage: "indonesia" | "english"; // bahasa yang sedang dipilih
   session: {
     indo: number;
     english: number;
   };
-  questionType: QuestionType;
-  trueCount: number;
-  falseCount: number;
+  totalTrue: number; // sebelumnya 'trueCount'
+  totalFalse: number; // sebelumnya 'falseCount'
   lastActivity: string; // ISO timestamp
+  isLoggedIn: boolean; // status login ke server
 }
 
-// Tipe untuk questionType berdasarkan bahasa
+// Tipe untuk questionType berdasarkan bahasa (disesuaikan dengan API)
 export type QuestionType =
-  | "number" // English
-  | "color" // English
-  | "family" // English
-  | "latihan" // Indonesia
-  | "kuis"; // Indonesia
+  | "Choice" // English, Indonesia
+  | "Drag_n_Drop" // English (disesuaikan dengan API)
+  | "Fill" // English
+  | "Guess" // English
+  | "Listening"; // English
 
-// Tipe untuk hasil quiz individual
+// Tipe untuk questionTitle (disesuaikan dengan API)
+export type QuestionTitle =
+  | "Number" // English
+  | "Color" // English
+  | "Family" // English
+  | "Quiz"; // English, Indonesia
+
+// Tipe untuk language (disesuaikan dengan API)
+export type Language = "Indonesia" | "English";
+
+// Tipe untuk hasil quiz individual (disesuaikan dengan API)
 export interface QuizResult {
-  questionId: number;
-  questionType: QuestionType;
-  indoSession: number;
-  englishSession: number;
-  language: "Indonesia" | "English";
-  isCorrect: boolean;
-  timestamp: string;
-  userAnswer: string;
-  correctAnswer: string;
+  userId: string; // ID pengguna
+  session: number;
+  language: Language;
+  title: QuestionTitle; // disesuaikan dengan API field name
+  type: QuestionType; // disesuaikan dengan API field name
+  number: number; // Nomor pertanyaan
+  answer: boolean; // true jika jawaban user benar
 }
+
+// Konfigurasi API
+const API_BASE_URL = "http://localhost:3000/api";
 
 // Key utama untuk AsyncStorage
 const USER_SESSION_KEY = "userSession";
@@ -42,55 +54,93 @@ const QUIZ_RESULTS_KEY = "quizResults";
 
 export class UserSessionManager {
   /**
-   * Inisialisasi session pengguna baru
+   * Inisialisasi session pengguna baru (offline)
    */
   static async initializeSession(
-    name: string,
+    username: string,
     role: "siswa" | "guru"
   ): Promise<void> {
     const session: UserSession = {
-      name,
+      id: `temp_${Date.now()}`, // temporary ID sampai login ke server
+      username,
       role,
-      language: "Indonesia", // default
-      questionType: "latihan", // default
+      currentLanguage: "indonesia", // default language
       session: {
         indo: 1,
         english: 1,
       },
-      trueCount: 0,
-      falseCount: 0,
+      totalTrue: 0,
+      totalFalse: 0,
       lastActivity: new Date().toISOString(),
+      isLoggedIn: false,
     };
 
     await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
   }
 
   /**
-   * Update bahasa yang dipilih
+   * Login atau register ke server
    */
-  static async updateLanguage(
-    language: "Indonesia" | "English"
-  ): Promise<void> {
-    const session = await this.getUserSession();
-    if (session) {
-      session.language = language;
-      // Reset questionType berdasarkan bahasa
-      session.questionType = language === "English" ? "number" : "latihan";
-      session.lastActivity = new Date().toISOString();
+  static async loginToServer(
+    username: string,
+    password?: string
+  ): Promise<boolean> {
+    try {
+      // Coba login dulu
+      let response = await fetch(`${API_BASE_URL}/users/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username, password: password || "" }),
+      });
 
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+      // Jika login gagal, coba register
+      if (!response.ok) {
+        response = await fetch(`${API_BASE_URL}/users`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ username, password }),
+        });
+      }
+
+      if (response.ok) {
+        const result = await response.json();
+        const userData = result.data;
+
+        // Update session dengan data dari server
+        const session = await this.getUserSession();
+        if (session) {
+          session.id = userData.id;
+          session.username = userData.username;
+          session.isLoggedIn = true;
+          session.lastActivity = new Date().toISOString();
+
+          await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+        }
+
+        return true;
+      }
+
+      return false;
+    } catch (error) {
+      console.error("Error connecting to server:", error);
+      return false;
     }
   }
 
   /**
-   * Update jenis pertanyaan yang sedang dikerjakan
+   * Update bahasa yang dipilih user
    */
-  static async updateQuestionType(questionType: QuestionType): Promise<void> {
+  static async updateCurrentLanguage(
+    language: "indonesia" | "english"
+  ): Promise<void> {
     const session = await this.getUserSession();
     if (session) {
-      session.questionType = questionType;
+      session.currentLanguage = language;
       session.lastActivity = new Date().toISOString();
-
       await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
     }
   }
@@ -102,9 +152,9 @@ export class UserSessionManager {
     const session = await this.getUserSession();
     if (session) {
       if (isCorrect) {
-        session.trueCount += 1;
+        session.totalTrue += 1;
       } else {
-        session.falseCount += 1;
+        session.totalFalse += 1;
       }
       session.lastActivity = new Date().toISOString();
 
@@ -118,8 +168,8 @@ export class UserSessionManager {
   static async resetScore(): Promise<void> {
     const session = await this.getUserSession();
     if (session) {
-      session.trueCount = 0;
-      session.falseCount = 0;
+      session.totalTrue = 0;
+      session.totalFalse = 0;
       session.lastActivity = new Date().toISOString();
 
       await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
@@ -129,11 +179,11 @@ export class UserSessionManager {
   /**
    * Set skor langsung (untuk kompatibilitas dengan kode lama)
    */
-  static async setScore(trueCount: number, falseCount: number): Promise<void> {
+  static async setScore(totalTrue: number, totalFalse: number): Promise<void> {
     const session = await this.getUserSession();
     if (session) {
-      session.trueCount = trueCount;
-      session.falseCount = falseCount;
+      session.totalTrue = totalTrue;
+      session.totalFalse = totalFalse;
       session.lastActivity = new Date().toISOString();
 
       await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
@@ -154,7 +204,7 @@ export class UserSessionManager {
   }
 
   /**
-   * Simpan hasil quiz individual
+   * Simpan hasil quiz individual dan kirim ke server
    */
   static async saveQuizResult(result: QuizResult): Promise<void> {
     try {
@@ -167,9 +217,11 @@ export class UserSessionManager {
       const filteredResults = results.filter(
         (r) =>
           !(
-            r.questionId === result.questionId &&
-            r.questionType === result.questionType &&
-            r.language === result.language
+            r.userId === result.userId &&
+            r.type === result.type &&
+            r.language === result.language &&
+            r.number === result.number &&
+            r.session === result.session
           )
       );
 
@@ -181,9 +233,71 @@ export class UserSessionManager {
       );
 
       // Update skor di session
-      await this.updateScore(result.isCorrect);
+      await this.updateScore(result.answer);
+
+      // Kirim ke server jika user sudah login
+      await this.sendQuizResultToServer(result);
     } catch (error) {
       console.error("Error saving quiz result:", error);
+    }
+  }
+
+  /**
+   * Kirim hasil quiz ke server
+   */
+  static async sendQuizResultToServer(result: QuizResult): Promise<boolean> {
+    try {
+      const session = await this.getUserSession();
+      if (!session || !session.isLoggedIn) {
+        console.log("User not logged in, skipping server sync");
+        return false;
+      }
+
+      const response = await fetch(`${API_BASE_URL}/answer`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userId: session.id,
+          session: result.session,
+          language: result.language,
+          title: result.title,
+          type: result.type,
+          number: result.number,
+          answer: result.answer,
+        }),
+      });
+
+      if (response.ok) {
+        console.log("Quiz result sent to server successfully");
+        return true;
+      } else {
+        console.error("Failed to send quiz result to server:", response.status);
+        return false;
+      }
+    } catch (error) {
+      console.error("Error sending quiz result to server:", error);
+      return false;
+    }
+  }
+
+  /**
+   * Sinkronisasi semua hasil quiz yang belum terkirim ke server
+   */
+  static async syncPendingResults(): Promise<void> {
+    try {
+      const session = await this.getUserSession();
+      if (!session || !session.isLoggedIn) {
+        return;
+      }
+
+      const results = await this.getQuizResults();
+      for (const result of results) {
+        await this.sendQuizResultToServer(result);
+      }
+    } catch (error) {
+      console.error("Error syncing pending results:", error);
     }
   }
 
@@ -205,12 +319,12 @@ export class UserSessionManager {
    */
   static async getQuizResultsByFilter(
     questionType?: QuestionType,
-    language?: "Indonesia" | "English"
+    language?: Language
   ): Promise<QuizResult[]> {
     const allResults = await this.getQuizResults();
 
     return allResults.filter((result) => {
-      if (questionType && result.questionType !== questionType) return false;
+      if (questionType && result.type !== questionType) return false;
       if (language && result.language !== language) return false;
       return true;
     });
@@ -222,140 +336,63 @@ export class UserSessionManager {
   static async clearAllData(): Promise<void> {
     try {
       await AsyncStorage.multiRemove([USER_SESSION_KEY, QUIZ_RESULTS_KEY]);
-
-      // Hapus juga key lama untuk kompatibilitas
-      await AsyncStorage.multiRemove([
-        "name",
-        "language",
-        "benar",
-        "salah",
-        "indonesiaQuizAnswers",
-        "colorQuizAnswers",
-        "colorAnswerQuizResults",
-      ]);
     } catch (error) {
       console.error("Error clearing data:", error);
     }
   }
-
-  /**
-   * Migrasi data lama ke struktur baru
-   */
-  static async migrateOldData(): Promise<void> {
-    try {
-      // Cek apakah sudah ada session baru
-      const existingSession = await this.getUserSession();
-      if (existingSession) return; // Sudah migrasi
-
-      // Ambil data lama
-      const oldName = await AsyncStorage.getItem("name");
-      const oldLanguage = await AsyncStorage.getItem("language");
-      const oldBenar = await AsyncStorage.getItem("benar");
-      const oldSalah = await AsyncStorage.getItem("salah");
-
-      if (oldName) {
-        // Buat session baru dengan data lama
-        const session: UserSession = {
-          name: oldName,
-          role: "siswa", // default, karena tidak ada data role lama
-          language: oldLanguage === "english" ? "English" : "Indonesia",
-          questionType: oldLanguage === "english" ? "number" : "latihan",
-          trueCount: oldBenar ? parseInt(oldBenar) : 0,
-          falseCount: oldSalah ? parseInt(oldSalah) : 0,
-          session: {
-            indo: 1, // default value
-            english: 1, // default value
-          },
-          lastActivity: new Date().toISOString(),
-        };
-
-        await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
-
-        console.log("Data migration completed");
-      }
-    } catch (error) {
-      console.error("Error during data migration:", error);
-    }
-  }
 }
 
-// Fungsi helper untuk kompatibilitas dengan kode lama
-export const LegacyAsyncStorageHelper = {
+// Utility functions untuk membuat QuizResult
+export const QuizResultHelper = {
   /**
-   * Set nama (kompatibilitas)
+   * Buat QuizResult object untuk disimpan
    */
-  async setName(name: string): Promise<void> {
+  async createQuizResult(
+    language: Language,
+    title: QuestionTitle,
+    type: QuestionType,
+    number: number,
+    answer: boolean,
+    sessionNumber?: number
+  ): Promise<QuizResult> {
     const session = await UserSessionManager.getUserSession();
-    if (session) {
-      session.name = name;
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
-    }
+    const currentSession =
+      sessionNumber ||
+      (language === "Indonesia"
+        ? session?.session.indo || 1
+        : session?.session.english || 1);
+
+    return {
+      userId: session?.id || `temp_${Date.now()}`,
+      session: currentSession,
+      language,
+      title,
+      type,
+      number,
+      answer,
+    };
   },
 
   /**
-   * Get nama (kompatibilitas)
+   * Simpan dan kirim hasil quiz ke server
    */
-  async getName(): Promise<string | null> {
-    const session = await UserSessionManager.getUserSession();
-    return session?.name || null;
-  },
-
-  /**
-   * Set skor benar (kompatibilitas)
-   */
-  async setBenar(count: string): Promise<void> {
-    const session = await UserSessionManager.getUserSession();
-    if (session) {
-      session.trueCount = parseInt(count);
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
-    }
-  },
-
-  /**
-   * Get skor benar (kompatibilitas)
-   */
-  async getBenar(): Promise<string | null> {
-    const session = await UserSessionManager.getUserSession();
-    return session ? session.trueCount.toString() : null;
-  },
-
-  /**
-   * Set skor salah (kompatibilitas)
-   */
-  async setSalah(count: string): Promise<void> {
-    const session = await UserSessionManager.getUserSession();
-    if (session) {
-      session.falseCount = parseInt(count);
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
-    }
-  },
-
-  /**
-   * Get skor salah (kompatibilitas)
-   */
-  async getSalah(): Promise<string | null> {
-    const session = await UserSessionManager.getUserSession();
-    return session ? session.falseCount.toString() : null;
-  },
-
-  /**
-   * Set bahasa (kompatibilitas)
-   */
-  async setLanguage(language: string): Promise<void> {
-    await UserSessionManager.updateLanguage(
-      language === "english" ? "English" : "Indonesia"
+  async saveAndSyncQuizResult(
+    language: Language,
+    title: QuestionTitle,
+    type: QuestionType,
+    number: number,
+    answer: boolean,
+    sessionNumber?: number
+  ): Promise<void> {
+    const quizResult = await this.createQuizResult(
+      language,
+      title,
+      type,
+      number,
+      answer,
+      sessionNumber
     );
-  },
 
-  /**
-   * Get bahasa (kompatibilitas)
-   */
-  async getLanguage(): Promise<string | null> {
-    const session = await UserSessionManager.getUserSession();
-    return session
-      ? session.language === "English"
-        ? "english"
-        : "indonesia"
-      : null;
+    await UserSessionManager.saveQuizResult(quizResult);
   },
 };

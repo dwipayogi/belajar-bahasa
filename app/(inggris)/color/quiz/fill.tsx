@@ -8,7 +8,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { colorsQuiz, FillBlankQuestion } from "@/data/color";
-import { UserSessionManager } from "@/utils/userSession";
+import { QuizResultHelper } from "@/utils/userSession";
 
 export default function ColorQuizScreen() {
   const router = useRouter();
@@ -118,23 +118,18 @@ export default function ColorQuizScreen() {
       return;
     }
 
-    // Simpan hasil setiap pertanyaan menggunakan UserSessionManager
+    // Simpan hasil setiap pertanyaan menggunakan QuizResultHelper
     try {
       for (let i = 0; i < answers.length; i++) {
         const answer = answers[i];
-        await UserSessionManager.saveQuizResult({
-          questionId: questions[i].id,
-          questionType: "color",
-          language: "English",
-          isCorrect: answer.isCorrect,
-          timestamp: new Date().toISOString(),
-          userAnswer: answer.userAnswer,
-          correctAnswer: answer.correctAnswer,
-        });
+        await QuizResultHelper.saveAndSyncQuizResult(
+          "English",
+          "Color",
+          "Fill",
+          i + 1, // nomor pertanyaan
+          answer.isCorrect
+        );
       }
-
-      // Update question type untuk tracking
-      await UserSessionManager.updateQuestionType("color");
     } catch (error) {
       console.error("Error saving quiz answers:", error);
     }

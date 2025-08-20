@@ -13,6 +13,7 @@ export default function GuruScreen() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   async function handleLogin() {
     if (!name.trim()) {
@@ -25,24 +26,36 @@ export default function GuruScreen() {
       return;
     }
 
-    // Simple password validation (bisa diperbaiki dengan authentication yang lebih secure)
-    if (password !== "guru123") {
-      Alert.alert("Error", "Password salah!");
-      return;
-    }
+    setIsLoading(true);
 
     try {
-      // Jalankan migrasi data lama jika ada
-      await UserSessionManager.migrateOldData();
-
       // Inisialisasi session dengan role guru
       await UserSessionManager.initializeSession(name, "guru");
 
-      // Navigate ke language selection atau dashboard guru
-      router.push("/language");
+      // Coba login ke server dengan password
+      const connected = await UserSessionManager.loginToServer(name, password);
+
+      if (connected) {
+        Alert.alert(
+          "Berhasil!",
+          "Login guru berhasil dan terhubung ke server. Data akan disinkronisasi otomatis.",
+          [{ text: "OK", onPress: () => router.push("/language") }]
+        );
+
+        // Sinkronisasi data yang pending
+        await UserSessionManager.syncPendingResults();
+      } else {
+        Alert.alert(
+          "Login Offline",
+          "Login berhasil dalam mode offline. Data akan disinkronisasi saat server tersedia.",
+          [{ text: "OK", onPress: () => router.push("/language") }]
+        );
+      }
     } catch (error) {
       console.error("Login error:", error);
       Alert.alert("Error", "Gagal login. Silakan coba lagi.");
+    } finally {
+      setIsLoading(false);
     }
   }
 
@@ -62,12 +75,11 @@ export default function GuruScreen() {
         style={styles.input}
       />
       <Button
-        title="Login"
+        title={isLoading ? "Loading..." : "Login"}
         style={styles.button}
-        onPress={() => {
-          // Handle login logic here
-          // router.push("/(tabs)/dashboard");
-        }}
+        textColor={Colors.White}
+        onPress={handleLogin}
+        disabled={isLoading}
       />
     </Container>
   );

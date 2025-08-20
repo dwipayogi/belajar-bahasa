@@ -8,7 +8,7 @@ import { ExitButton } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { quizData } from "@/data/indo";
-import { UserSessionManager } from "@/utils/userSession";
+import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
 
 export default function QuizScreen() {
   const router = useRouter();
@@ -78,25 +78,22 @@ export default function QuizScreen() {
 
   const handleNext = async () => {
     if (showResult) {
-      // Simpan hasil quiz menggunakan UserSessionManager
+      // Simpan hasil quiz menggunakan QuizResultHelper
       const isCorrect = selectedAnswer === currentQuiz.answer;
 
-      await UserSessionManager.saveQuizResult({
-        questionId: currentId,
-        questionType: "kuis",
-        language: "Indonesia",
-        isCorrect,
-        timestamp: new Date().toISOString(),
-        userAnswer: selectedAnswer!,
-        correctAnswer: currentQuiz.answer,
-      });
+      await QuizResultHelper.saveAndSyncQuizResult(
+        "Indonesia",
+        "Quiz",
+        "Choice",
+        currentId, // nomor pertanyaan
+        isCorrect
+      );
 
       if (!isLast) {
         nextQuestionPlayer.play();
         router.push(`/(indonesia)/quiz/${currentId + 1}` as any);
       } else {
-        // Update question type untuk menandai quiz selesai
-        await UserSessionManager.updateQuestionType("kuis");
+        // Quiz selesai, navigasi ke finish
         router.push("/finish" as any);
       }
     } else {
