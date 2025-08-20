@@ -4,13 +4,13 @@ import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useAudioPlayer } from "expo-audio";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { family, familyQuiz } from "@/data/family";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function FamilyListeningQuiz() {
   const router = useRouter();
@@ -63,15 +63,27 @@ export default function FamilyListeningQuiz() {
     }
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!selectedAnswer) {
       Alert.alert("Warning", "Please select an answer first!");
       return;
     }
 
     setHasAnswered(true);
+    const isCorrect = selectedAnswer === correctAnswer?.id.toString();
 
-    if (selectedAnswer === correctAnswer?.id.toString()) {
+    // Simpan hasil quiz untuk pertanyaan ini
+    await UserSessionManager.saveQuizResult({
+      questionId: currentQuestionIndex + 1,
+      questionType: "family",
+      language: "English",
+      isCorrect,
+      timestamp: new Date().toISOString(),
+      userAnswer: selectedAnswer,
+      correctAnswer: correctAnswer?.id.toString() || "",
+    });
+
+    if (isCorrect) {
       setScore(score + 1);
       trueAnswerPlayer.play();
     } else {
@@ -90,19 +102,8 @@ export default function FamilyListeningQuiz() {
         setHasAnswered(false);
       } else {
         try {
-          const previousCorrect = await AsyncStorage.getItem("benar");
-          const previousIncorrect = await AsyncStorage.getItem("salah");
-
-          const totalCorrect =
-            score + (previousCorrect ? parseInt(previousCorrect) : 0);
-          const totalIncorrect =
-            listeningQuestions.length -
-            score +
-            (previousIncorrect ? parseInt(previousIncorrect) : 0);
-
-          await AsyncStorage.setItem("benar", totalCorrect.toString());
-          await AsyncStorage.setItem("salah", totalIncorrect.toString());
-          await AsyncStorage.setItem("language", "english");
+          // Update question type untuk menandai family quiz selesai
+          await UserSessionManager.updateQuestionType("family");
         } catch (error) {
           console.error("Error saving final family quiz scores:", error);
         }

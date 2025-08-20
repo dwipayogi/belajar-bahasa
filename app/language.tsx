@@ -1,27 +1,29 @@
 import { useState, useEffect } from "react";
 import { Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function LanguageScreen() {
   const [name, setName] = useState("");
   const router = useRouter();
 
   async function handleLanguageSelect(language: "indonesia" | "english") {
-    await AsyncStorage.setItem("language", language);
+    await UserSessionManager.updateLanguage(
+      language === "english" ? "English" : "Indonesia"
+    );
     router.push(`/${language}`);
   }
 
   useEffect(() => {
     const fetchData = async () => {
-      const username = await AsyncStorage.getItem("name");
-      if (username) {
-        setName(username);
+      const session = await UserSessionManager.getUserSession();
+      if (session) {
+        setName(session.name);
       }
     };
     fetchData();

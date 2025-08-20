@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Text, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
@@ -9,6 +8,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { colorsQuiz, FillBlankQuestion } from "@/data/color";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function ColorQuizScreen() {
   const router = useRouter();
@@ -118,33 +118,23 @@ export default function ColorQuizScreen() {
       return;
     }
 
-    let correctCount = 0;
-    answers.forEach((answer) => {
-      if (answer.isCorrect) correctCount++;
-    });
-
+    // Simpan hasil setiap pertanyaan menggunakan UserSessionManager
     try {
-      const existingAnswers = await AsyncStorage.getItem("colorQuizAnswers");
-      const allAnswers = existingAnswers ? JSON.parse(existingAnswers) : [];
+      for (let i = 0; i < answers.length; i++) {
+        const answer = answers[i];
+        await UserSessionManager.saveQuizResult({
+          questionId: questions[i].id,
+          questionType: "color",
+          language: "English",
+          isCorrect: answer.isCorrect,
+          timestamp: new Date().toISOString(),
+          userAnswer: answer.userAnswer,
+          correctAnswer: answer.correctAnswer,
+        });
+      }
 
-      const newQuizResult = {
-        quizId: quizId,
-        timestamp: new Date().toISOString(),
-        score: correctCount,
-        totalQuestions: questions.length,
-        answers: answers,
-      };
-
-      allAnswers.push(newQuizResult);
-      await AsyncStorage.setItem(
-        "colorQuizAnswers",
-        JSON.stringify(allAnswers)
-      );
-
-      const incorrectCount = questions.length - correctCount;
-      await AsyncStorage.setItem("benar", correctCount.toString());
-      await AsyncStorage.setItem("salah", incorrectCount.toString());
-      await AsyncStorage.setItem("language", "english");
+      // Update question type untuk tracking
+      await UserSessionManager.updateQuestionType("color");
     } catch (error) {
       console.error("Error saving quiz answers:", error);
     }

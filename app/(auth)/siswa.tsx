@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Alert, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function SiswaScreen() {
   const router = useRouter();
@@ -18,7 +18,13 @@ export default function SiswaScreen() {
       Alert.alert("Nama tidak boleh kosong");
       return;
     }
-    await AsyncStorage.setItem("name", name);
+
+    // Jalankan migrasi data lama jika ada
+    await UserSessionManager.migrateOldData();
+
+    // Inisialisasi session baru dengan role siswa
+    await UserSessionManager.initializeSession(name, "siswa");
+
     router.push("/language");
   }
 

@@ -8,13 +8,13 @@ import {
   DropProvider,
 } from "react-native-reanimated-dnd";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { familyDragQuiz } from "@/data/family";
+import { UserSessionManager } from "@/utils/userSession";
 
 interface PersonItem {
   id: string;
@@ -91,10 +91,25 @@ export default function PersonMatchingGame() {
       setIsSubmitted(true);
     } else {
       try {
-        const incorrectCount = people.length - score;
-        await AsyncStorage.setItem("benar", score.toString());
-        await AsyncStorage.setItem("salah", incorrectCount.toString());
-        await AsyncStorage.setItem("language", "english");
+        // Simpan hasil drag quiz untuk setiap item
+        const entries = Object.entries(droppedPairs);
+        for (let i = 0; i < entries.length; i++) {
+          const [targetId, droppedPersonId] = entries[i];
+          const isCorrect = targetId === droppedPersonId;
+
+          await UserSessionManager.saveQuizResult({
+            questionId: i + 1,
+            questionType: "family",
+            language: "English",
+            isCorrect,
+            timestamp: new Date().toISOString(),
+            userAnswer: droppedPersonId,
+            correctAnswer: targetId,
+          });
+        }
+
+        // Update question type
+        await UserSessionManager.updateQuestionType("family");
       } catch (error) {
         console.error("Error saving family drag quiz scores:", error);
       }

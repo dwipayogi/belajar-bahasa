@@ -2,7 +2,6 @@ import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
@@ -10,6 +9,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { numbersQuiz } from "@/data/number";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function NumberQuizScreen() {
   const router = useRouter();
@@ -82,20 +82,21 @@ export default function NumberQuizScreen() {
 
     const isCorrect = selectedAnswer === currentQuiz.answer;
 
-    const currentBenar = await AsyncStorage.getItem("benar");
-    const currentSalah = await AsyncStorage.getItem("salah");
-
-    let benarCount = currentBenar ? parseInt(currentBenar) : 0;
-    let salahCount = currentSalah ? parseInt(currentSalah) : 0;
+    // Simpan hasil quiz menggunakan UserSessionManager
+    await UserSessionManager.saveQuizResult({
+      questionId: currentId,
+      questionType: "number",
+      language: "English",
+      isCorrect,
+      timestamp: new Date().toISOString(),
+      userAnswer: selectedAnswer.toString(),
+      correctAnswer: currentQuiz.answer.toString(),
+    });
 
     if (isCorrect) {
-      benarCount += 1;
       trueAnswerPlayer.play();
-      await AsyncStorage.setItem("benar", benarCount.toString());
     } else {
-      salahCount += 1;
       wrongAnswerPlayer.play();
-      await AsyncStorage.setItem("salah", salahCount.toString());
     }
 
     setShowResult(true);

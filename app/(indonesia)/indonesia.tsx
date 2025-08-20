@@ -2,20 +2,20 @@ import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { useEffect } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function IndonesiaScreen() {
   const router = useRouter();
 
   useEffect(() => {
     const resetScores = async () => {
-      await AsyncStorage.setItem("benar", "0");
-      await AsyncStorage.setItem("salah", "0");
+      // Reset skor untuk quiz Indonesia baru
+      await UserSessionManager.resetScore();
     };
 
     resetScores();

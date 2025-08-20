@@ -2,7 +2,6 @@ import { View, Text, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState, useEffect } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
@@ -11,6 +10,7 @@ import TextInputComponent from "@/components/ui/textInput";
 import { colorsQuiz, AnswerQuestion } from "@/data/color";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function QuizPage() {
   const router = useRouter();
@@ -56,6 +56,17 @@ export default function QuizPage() {
       setIsCorrect(correct);
       setIsSubmitted(true);
 
+      // Simpan hasil quiz menggunakan UserSessionManager
+      await UserSessionManager.saveQuizResult({
+        questionId: currentQuestion.id,
+        questionType: "color",
+        language: "English",
+        isCorrect: correct,
+        timestamp: new Date().toISOString(),
+        userAnswer,
+        correctAnswer: currentQuestion.answer.toLowerCase(),
+      });
+
       if (correct) {
         trueAnswerPlayer.play();
       } else {
@@ -63,40 +74,6 @@ export default function QuizPage() {
       }
 
       return;
-    }
-
-    try {
-      const existingAnswers = await AsyncStorage.getItem(
-        "colorAnswerQuizResults"
-      );
-      const allAnswers = existingAnswers ? JSON.parse(existingAnswers) : [];
-
-      const answerResult = {
-        quizId: 2,
-        questionId: currentQuestion.id,
-        timestamp: new Date().toISOString(),
-        question: `Question ${currentQuestion.id}`,
-        userAnswer,
-        correctAnswer: currentQuestion.answer.toLowerCase(),
-        isCorrect: isCorrect!,
-      };
-
-      const existingIndex = allAnswers.findIndex(
-        (answer: any) => answer.questionId === currentQuestion.id
-      );
-
-      if (existingIndex >= 0) {
-        allAnswers[existingIndex] = answerResult;
-      } else {
-        allAnswers.push(answerResult);
-      }
-
-      await AsyncStorage.setItem(
-        "colorAnswerQuizResults",
-        JSON.stringify(allAnswers)
-      );
-    } catch (error) {
-      console.error("Error saving answer:", error);
     }
 
     const nextQuestionId = currentId + 1;
@@ -107,34 +84,10 @@ export default function QuizPage() {
       router.push(`/(inggris)/color/quiz/answer/${nextQuestionId}`);
     } else {
       try {
-        const answerQuizResults = await AsyncStorage.getItem(
-          "colorAnswerQuizResults"
-        );
-        const answerResults = answerQuizResults
-          ? JSON.parse(answerQuizResults)
-          : [];
-
-        const answerCorrect = answerResults.filter(
-          (result: any) => result.isCorrect
-        ).length;
-        const answerIncorrect = answerResults.filter(
-          (result: any) => !result.isCorrect
-        ).length;
-
-        const previousCorrect = await AsyncStorage.getItem("benar");
-        const previousIncorrect = await AsyncStorage.getItem("salah");
-
-        const totalCorrect =
-          answerCorrect + (previousCorrect ? parseInt(previousCorrect) : 0);
-        const totalIncorrect =
-          answerIncorrect +
-          (previousIncorrect ? parseInt(previousIncorrect) : 0);
-
-        await AsyncStorage.setItem("benar", totalCorrect.toString());
-        await AsyncStorage.setItem("salah", totalIncorrect.toString());
-        await AsyncStorage.setItem("language", "english");
+        // Update question type untuk menandai color quiz selesai
+        await UserSessionManager.updateQuestionType("color");
       } catch (error) {
-        console.error("Error calculating total scores:", error);
+        console.error("Error updating question type:", error);
       }
 
       router.push("/(inggris)/color/quiz/drag");

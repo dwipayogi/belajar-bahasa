@@ -2,13 +2,13 @@ import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { useEffect } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function EnglishScreen() {
   const router = useRouter();
@@ -17,8 +17,8 @@ export default function EnglishScreen() {
 
   useEffect(() => {
     const resetScores = async () => {
-      await AsyncStorage.setItem("benar", "0");
-      await AsyncStorage.setItem("salah", "0");
+      // Reset skor untuk quiz English baru
+      await UserSessionManager.resetScore();
     };
     player.play();
     resetScores();

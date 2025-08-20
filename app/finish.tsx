@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { Text, View, StyleSheet, Vibration } from "react-native";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function FinishScreen() {
   const router = useRouter();
@@ -39,12 +39,12 @@ export default function FinishScreen() {
 
   useEffect(() => {
     const fetchData = async () => {
-      const benarScore = await AsyncStorage.getItem("benar");
-      const salahScore = await AsyncStorage.getItem("salah");
-      const languageValue = await AsyncStorage.getItem("language");
-      if (benarScore) setBenar(parseInt(benarScore));
-      if (salahScore) setSalah(parseInt(salahScore));
-      setLanguage(languageValue as "english" | "indonesia");
+      const session = await UserSessionManager.getUserSession();
+      if (session) {
+        setBenar(session.trueCount);
+        setSalah(session.falseCount);
+        setLanguage(session.language === "English" ? "english" : "indonesia");
+      }
     };
     Vibration.vibrate(100);
     player.play();

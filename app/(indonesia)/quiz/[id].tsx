@@ -1,7 +1,6 @@
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
@@ -9,6 +8,7 @@ import { ExitButton } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { quizData } from "@/data/indo";
+import { UserSessionManager } from "@/utils/userSession";
 
 export default function QuizScreen() {
   const router = useRouter();
@@ -78,66 +78,29 @@ export default function QuizScreen() {
 
   const handleNext = async () => {
     if (showResult) {
-      // Save answer result when moving to next question
+      // Simpan hasil quiz menggunakan UserSessionManager
       const isCorrect = selectedAnswer === currentQuiz.answer;
-      await saveQuizAnswer(currentId, isCorrect);
+
+      await UserSessionManager.saveQuizResult({
+        questionId: currentId,
+        questionType: "kuis",
+        language: "Indonesia",
+        isCorrect,
+        timestamp: new Date().toISOString(),
+        userAnswer: selectedAnswer!,
+        correctAnswer: currentQuiz.answer,
+      });
 
       if (!isLast) {
         nextQuestionPlayer.play();
         router.push(`/(indonesia)/quiz/${currentId + 1}` as any);
       } else {
-        // Calculate and save final scores
-        await calculateAndSaveFinalScores();
+        // Update question type untuk menandai quiz selesai
+        await UserSessionManager.updateQuestionType("kuis");
         router.push("/finish" as any);
       }
     } else {
       handleSubmit();
-    }
-  };
-
-  const saveQuizAnswer = async (questionId: number, isCorrect: boolean) => {
-    try {
-      const existingAnswers = await AsyncStorage.getItem(
-        "indonesiaQuizAnswers"
-      );
-      const allAnswers = existingAnswers ? JSON.parse(existingAnswers) : [];
-
-      // Remove existing answer for this question if any
-      const filteredAnswers = allAnswers.filter(
-        (answer: any) => answer.questionId !== questionId
-      );
-
-      // Add new answer
-      filteredAnswers.push({
-        questionId,
-        isCorrect,
-        timestamp: new Date().toISOString(),
-      });
-
-      await AsyncStorage.setItem(
-        "indonesiaQuizAnswers",
-        JSON.stringify(filteredAnswers)
-      );
-    } catch (error) {
-      console.error("Error saving quiz answer:", error);
-    }
-  };
-
-  const calculateAndSaveFinalScores = async () => {
-    try {
-      const answersData = await AsyncStorage.getItem("indonesiaQuizAnswers");
-      const answers = answersData ? JSON.parse(answersData) : [];
-
-      const correctCount = answers.filter(
-        (answer: any) => answer.isCorrect
-      ).length;
-      const incorrectCount = answers.length - correctCount;
-
-      await AsyncStorage.setItem("benar", correctCount.toString());
-      await AsyncStorage.setItem("salah", incorrectCount.toString());
-      await AsyncStorage.setItem("language", "indonesia");
-    } catch (error) {
-      console.error("Error calculating final scores:", error);
     }
   };
 

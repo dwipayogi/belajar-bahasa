@@ -7,13 +7,13 @@ import {
   DropProvider,
 } from "react-native-reanimated-dnd";
 import { useRouter } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 import { ColorItem, matchingColors } from "@/data/color";
 
 interface MatchedPairs {
@@ -88,19 +88,25 @@ export default function ColorMatchingGame() {
       setIsSubmitted(true);
     } else {
       try {
-        const previousCorrect = await AsyncStorage.getItem("benar");
-        const previousIncorrect = await AsyncStorage.getItem("salah");
+        // Simpan hasil drag quiz untuk setiap color
+        const entries = Object.entries(droppedPairs);
+        for (let i = 0; i < entries.length; i++) {
+          const [targetId, droppedColorId] = entries[i];
+          const isCorrect = targetId === droppedColorId;
 
-        const totalCorrect =
-          score + (previousCorrect ? parseInt(previousCorrect) : 0);
-        const totalIncorrect =
-          colors.length -
-          score +
-          (previousIncorrect ? parseInt(previousIncorrect) : 0);
+          await UserSessionManager.saveQuizResult({
+            questionId: i + 1,
+            questionType: "color",
+            language: "English",
+            isCorrect,
+            timestamp: new Date().toISOString(),
+            userAnswer: droppedColorId,
+            correctAnswer: targetId,
+          });
+        }
 
-        await AsyncStorage.setItem("benar", totalCorrect.toString());
-        await AsyncStorage.setItem("salah", totalIncorrect.toString());
-        await AsyncStorage.setItem("language", "english");
+        // Update question type untuk menandai color drag quiz selesai
+        await UserSessionManager.updateQuestionType("color");
       } catch (error) {
         console.error("Error saving final scores:", error);
       }
