@@ -129,7 +129,15 @@ const Dashboard = () => {
       </ScrollView>
 
       <View style={styles.statsContainer}>
-        <Text style={styles.statsText}>Total Users: {users.length}</Text>
+        <View style={styles.statsRow}>
+          <Text style={styles.statsText}>Total Users: {users.length}</Text>
+          <TouchableOpacity
+            style={styles.exitButton}
+            onPress={() => router.push("/")}
+          >
+            <Text style={styles.exitButtonText}>Exit</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -225,10 +233,27 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
+  statsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
   statsText: {
     fontSize: 16,
     color: "#333",
-    marginBottom: 5,
+    textAlign: "center",
+  },
+  exitButton: {
+    backgroundColor: Colors.Red,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 6,
+    minWidth: 60,
+  },
+  exitButtonText: {
+    color: Colors.White,
+    fontSize: 14,
+    fontWeight: "500",
     textAlign: "center",
   },
   correctText: {
