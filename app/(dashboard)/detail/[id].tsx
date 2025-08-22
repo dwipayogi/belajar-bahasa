@@ -8,6 +8,7 @@ import {
   Alert,
   TouchableOpacity,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocalSearchParams, router } from "expo-router";
 import { Colors } from "../../../constants/Colors";
 
@@ -137,6 +138,7 @@ const UserDetailPage = () => {
   const stats = getStatistics();
 
   return (
+    <SafeAreaView style={styles.container}>
     <ScrollView style={styles.container}>
       <View style={styles.header}>
         <View style={styles.headerButtons}>
@@ -190,6 +192,7 @@ const UserDetailPage = () => {
         {userDetail.answers.map(renderAnswerCard)}
       </View>
     </ScrollView>
+    </SafeAreaView>
   );
 };
 
