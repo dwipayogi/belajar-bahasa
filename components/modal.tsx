@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import { useModal } from "@/hooks/useModal";
 import Sizes from "@/constants/Sizes";
+import { UserSessionManager } from "@/utils/userSession";
 
 interface ConfirmationModalProps {
   visible?: boolean;
@@ -17,9 +18,17 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = () => {
   const router = useRouter();
   const { modalVisible, hideModal, modalTitle, modalMessage } = useModal();
 
-  function handleExit() {
-    hideModal();
-    router.push("/" as any);
+  async function handleExit() {
+    try {
+      // Hapus semua data AsyncStorage
+      await UserSessionManager.clearAllData();
+      hideModal();
+      router.push("/" as any);
+    } catch (error) {
+      // Tetap lanjutkan ke home meskipun ada error
+      hideModal();
+      router.push("/" as any);
+    }
   }
 
   function handleCancel() {

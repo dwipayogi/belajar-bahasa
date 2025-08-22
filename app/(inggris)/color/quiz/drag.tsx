@@ -103,7 +103,7 @@ export default function ColorMatchingGame() {
           );
         }
       } catch (error) {
-        console.error("Error saving final scores:", error);
+        // Error handling - silently continue
       }
 
       router.push("/finish" as any);

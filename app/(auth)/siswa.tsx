@@ -30,23 +30,13 @@ export default function SiswaScreen() {
       const connected = await UserSessionManager.loginToServer(name);
 
       if (connected) {
-        Alert.alert(
-          "Berhasil!",
-          "Login berhasil dan terhubung ke server. Data akan disinkronisasi otomatis.",
-          [{ text: "OK", onPress: () => router.push("/language") }]
-        );
-
         // Sinkronisasi data yang pending
         await UserSessionManager.syncPendingResults();
-      } else {
-        Alert.alert(
-          "Login Offline",
-          "Login berhasil dalam mode offline. Data akan disinkronisasi saat server tersedia.",
-          [{ text: "OK", onPress: () => router.push("/language") }]
-        );
       }
+
+      // Redirect ke language selection
+      router.push("/language");
     } catch (error) {
-      console.error("Login error:", error);
       Alert.alert("Error", "Terjadi kesalahan saat login. Silakan coba lagi.");
     } finally {
       setIsLoading(false);

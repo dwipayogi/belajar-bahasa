@@ -1,0 +1,230 @@
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  ActivityIndicator,
+  Alert,
+  TouchableOpacity,
+} from "react-native";
+import { router } from "expo-router";
+import { Colors } from "../../constants/Colors";
+
+interface User {
+  id: string;
+  username: string;
+  totalTrue: number;
+  totalFalse: number;
+  createdAt: string;
+  lastActivity: string;
+}
+
+interface ApiResponse {
+  success: boolean;
+  data?: User[];
+  error?: string;
+}
+
+const Dashboard = () => {
+  const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  const fetchUsers = async () => {
+    try {
+      const response = await fetch("http://localhost:3000/api/users/");
+      const result: ApiResponse = await response.json();
+
+      if (result.success && result.data) {
+        setUsers(result.data);
+      } else {
+        Alert.alert("Error", result.error || "Failed to fetch users");
+      }
+    } catch (error) {
+      Alert.alert("Error", "Network error occurred");
+      console.error("Fetch error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const renderTableHeader = () => (
+    <View style={styles.tableRow}>
+      <Text style={[styles.tableCell, styles.headerCell]}>No.</Text>
+      <Text style={[styles.tableCell, styles.headerCell]}>Username</Text>
+      <Text style={[styles.tableCell, styles.headerCell]}>Correct</Text>
+      <Text style={[styles.tableCell, styles.headerCell]}>Wrong</Text>
+      <Text style={[styles.tableCell, styles.headerCell]}>Total</Text>
+      <Text style={[styles.tableCell, styles.headerCell]}>Score</Text>
+      <Text style={[styles.tableCell, styles.headerCell]}>Joined</Text>
+      <Text style={[styles.tableCell, styles.headerCell]}>Last Activity</Text>
+    </View>
+  );
+
+  const renderTableRow = (user: User, index: number) => {
+    const totalAnswers = user.totalTrue + user.totalFalse;
+    const scorePercentage =
+      totalAnswers > 0
+        ? ((user.totalTrue / totalAnswers) * 100).toFixed(1)
+        : "0.0";
+
+    return (
+      <TouchableOpacity
+        key={user.id}
+        style={styles.tableRow}
+        onPress={() => router.push(`/detail/${user.id}` as any)}
+      >
+        <Text style={styles.tableCell}>{index + 1}</Text>
+        <Text style={styles.tableCell}>{user.username}</Text>
+        <Text style={[styles.tableCell, styles.correctText]}>
+          {user.totalTrue}
+        </Text>
+        <Text style={[styles.tableCell, styles.wrongText]}>
+          {user.totalFalse}
+        </Text>
+        <Text style={styles.tableCell}>{totalAnswers}</Text>
+        <Text style={styles.tableCell}>{scorePercentage}%</Text>
+        <Text style={styles.tableCell}>
+          {new Date(user.createdAt).toLocaleDateString()}
+        </Text>
+        <Text style={styles.tableCell}>
+          {new Date(user.lastActivity).toLocaleDateString()}
+        </Text>
+      </TouchableOpacity>
+    );
+  };
+
+  if (loading) {
+    return (
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color={Colors.LightBlue} />
+        <Text style={styles.loadingText}>Loading dashboard...</Text>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Teacher Dashboard</Text>
+      <Text style={styles.subtitle}>Users Who Have Answered Questions</Text>
+
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <View style={styles.table}>
+          {renderTableHeader()}
+          {users.length > 0 ? (
+            users.map(renderTableRow)
+          ) : (
+            <View style={styles.noDataContainer}>
+              <Text style={styles.noDataText}>No users found</Text>
+            </View>
+          )}
+        </View>
+      </ScrollView>
+
+      <View style={styles.statsContainer}>
+        <Text style={styles.statsText}>Total Users: {users.length}</Text>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f5f5f5",
+    padding: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#333",
+    marginBottom: 10,
+    textAlign: "center",
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#666",
+    marginBottom: 20,
+    textAlign: "center",
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f5f5f5",
+  },
+  loadingText: {
+    marginTop: 10,
+    fontSize: 16,
+    color: "#666",
+  },
+  table: {
+    backgroundColor: Colors.White,
+    borderRadius: 8,
+    elevation: 2,
+    shadowColor: Colors.Black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  tableRow: {
+    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: "#e0e0e0",
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+  },
+  tableCell: {
+    flex: 1,
+    minWidth: 100,
+    paddingHorizontal: 8,
+    fontSize: 14,
+    color: "#333",
+    textAlign: "center",
+  },
+  headerCell: {
+    fontWeight: "bold",
+    backgroundColor: "#f0f0f0",
+    color: Colors.LightBlue,
+  },
+  noDataContainer: {
+    padding: 40,
+    alignItems: "center",
+  },
+  noDataText: {
+    fontSize: 16,
+    color: "#999",
+    textAlign: "center",
+  },
+  statsContainer: {
+    marginTop: 20,
+    padding: 15,
+    backgroundColor: Colors.White,
+    borderRadius: 8,
+    elevation: 2,
+    shadowColor: Colors.Black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  statsText: {
+    fontSize: 16,
+    color: "#333",
+    marginBottom: 5,
+    textAlign: "center",
+  },
+  correctText: {
+    color: Colors.Green,
+    fontWeight: "bold",
+  },
+  wrongText: {
+    color: Colors.Red,
+    fontWeight: "bold",
+  },
+});
+
+export default Dashboard;

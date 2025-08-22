@@ -58,7 +58,6 @@ export default function VideoScreen() {
       }
     } catch (error) {
       // Silently handle the error if player is already released
-      console.log("Video player already released");
     }
   }, []);
 

@@ -21,9 +21,6 @@ export default function FinishScreen() {
   const player = useAudioPlayer(audioSource);
 
   const handleBackToHome = () => {
-    // Tambahkan console.log untuk debugging
-    console.log("Current language:", language);
-
     if (language === "english") {
       router.push("/english");
     } else {
@@ -44,6 +41,24 @@ export default function FinishScreen() {
         setBenar(session.totalTrue);
         setSalah(session.totalFalse);
         setLanguage(session.currentLanguage);
+
+        const payload = {
+          totalTrue: session.totalTrue,
+          totalFalse: session.totalFalse,
+          lastActivity: new Date(),
+        };
+
+        try {
+          await fetch(`http://localhost:3000/api/users/${session.id}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+        } catch (error) {
+          // silently ignore network errors
+        }
       }
     };
     Vibration.vibrate(100);

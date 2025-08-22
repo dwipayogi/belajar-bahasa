@@ -7,16 +7,15 @@ import TextInputComponent from "@/components/ui/textInput";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import { UserSessionManager } from "@/utils/userSession";
 
 export default function GuruScreen() {
   const router = useRouter();
-  const [name, setName] = useState("");
+  const [username, setName] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   async function handleLogin() {
-    if (!name.trim()) {
+    if (!username.trim()) {
       Alert.alert("Error", "Nama tidak boleh kosong");
       return;
     }
@@ -29,30 +28,21 @@ export default function GuruScreen() {
     setIsLoading(true);
 
     try {
-      // Inisialisasi session dengan role guru
-      await UserSessionManager.initializeSession(name, "guru");
+      let response = await fetch(`http://localhost:3000/api/users/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await response.json();
 
-      // Coba login ke server dengan password
-      const connected = await UserSessionManager.loginToServer(name, password);
-
-      if (connected) {
-        Alert.alert(
-          "Berhasil!",
-          "Login guru berhasil dan terhubung ke server. Data akan disinkronisasi otomatis.",
-          [{ text: "OK", onPress: () => router.push("/language") }]
-        );
-
-        // Sinkronisasi data yang pending
-        await UserSessionManager.syncPendingResults();
+      if (response.ok) {
+        router.push("/dashboard");
       } else {
-        Alert.alert(
-          "Login Offline",
-          "Login berhasil dalam mode offline. Data akan disinkronisasi saat server tersedia.",
-          [{ text: "OK", onPress: () => router.push("/language") }]
-        );
+        Alert.alert("Username atau password salah");
       }
     } catch (error) {
-      console.error("Login error:", error);
       Alert.alert("Error", "Gagal login. Silakan coba lagi.");
     } finally {
       setIsLoading(false);
@@ -64,7 +54,7 @@ export default function GuruScreen() {
       <Text style={styles.title}>Login</Text>
       <TextInputComponent
         placeholder="Nama"
-        value={name}
+        value={username}
         onChangeText={setName}
         style={styles.input}
       />

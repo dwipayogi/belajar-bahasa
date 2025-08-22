@@ -106,7 +106,7 @@ export default function PersonMatchingGame() {
           );
         }
       } catch (error) {
-        console.error("Error saving family drag quiz scores:", error);
+        // Error handling - silently continue
       }
 
       router.push("/(inggris)/family/quiz/listening" as any);

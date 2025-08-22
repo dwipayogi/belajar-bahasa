@@ -126,7 +126,6 @@ export class UserSessionManager {
 
       return false;
     } catch (error) {
-      console.error("Error connecting to server:", error);
       return false;
     }
   }
@@ -198,7 +197,6 @@ export class UserSessionManager {
       const sessionData = await AsyncStorage.getItem(USER_SESSION_KEY);
       return sessionData ? JSON.parse(sessionData) : null;
     } catch (error) {
-      console.error("Error getting user session:", error);
       return null;
     }
   }
@@ -238,7 +236,7 @@ export class UserSessionManager {
       // Kirim ke server jika user sudah login
       await this.sendQuizResultToServer(result);
     } catch (error) {
-      console.error("Error saving quiz result:", error);
+      // Error handling - silently continue
     }
   }
 
@@ -249,7 +247,6 @@ export class UserSessionManager {
     try {
       const session = await this.getUserSession();
       if (!session || !session.isLoggedIn) {
-        console.log("User not logged in, skipping server sync");
         return false;
       }
 
@@ -270,14 +267,11 @@ export class UserSessionManager {
       });
 
       if (response.ok) {
-        console.log("Quiz result sent to server successfully");
         return true;
       } else {
-        console.error("Failed to send quiz result to server:", response.status);
         return false;
       }
     } catch (error) {
-      console.error("Error sending quiz result to server:", error);
       return false;
     }
   }
@@ -297,7 +291,7 @@ export class UserSessionManager {
         await this.sendQuizResultToServer(result);
       }
     } catch (error) {
-      console.error("Error syncing pending results:", error);
+      // Error handling - silently continue
     }
   }
 
@@ -309,7 +303,6 @@ export class UserSessionManager {
       const resultsData = await AsyncStorage.getItem(QUIZ_RESULTS_KEY);
       return resultsData ? JSON.parse(resultsData) : [];
     } catch (error) {
-      console.error("Error getting quiz results:", error);
       return [];
     }
   }
@@ -337,7 +330,7 @@ export class UserSessionManager {
     try {
       await AsyncStorage.multiRemove([USER_SESSION_KEY, QUIZ_RESULTS_KEY]);
     } catch (error) {
-      console.error("Error clearing data:", error);
+      // Error handling - silently continue
     }
   }
 }
