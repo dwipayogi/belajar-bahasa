@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 import { router } from "expo-router";
-import { Colors } from "../../constants/Colors";
+import { Colors } from "@/constants/Colors";
 
 interface User {
   id: string;
@@ -36,7 +36,7 @@ const Dashboard = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch("http://localhost:3000/api/users/");
+      const response = await fetch("http://103.59.160.200:3002/api/users/");
       const result: ApiResponse = await response.json();
 
       if (result.success && result.data) {
@@ -60,8 +60,6 @@ const Dashboard = () => {
       <Text style={[styles.tableCell, styles.headerCell]}>Wrong</Text>
       <Text style={[styles.tableCell, styles.headerCell]}>Total</Text>
       <Text style={[styles.tableCell, styles.headerCell]}>Score</Text>
-      <Text style={[styles.tableCell, styles.headerCell]}>Joined</Text>
-      <Text style={[styles.tableCell, styles.headerCell]}>Last Activity</Text>
     </View>
   );
 
@@ -88,12 +86,6 @@ const Dashboard = () => {
         </Text>
         <Text style={styles.tableCell}>{totalAnswers}</Text>
         <Text style={styles.tableCell}>{scorePercentage}%</Text>
-        <Text style={styles.tableCell}>
-          {new Date(user.createdAt).toLocaleDateString()}
-        </Text>
-        <Text style={styles.tableCell}>
-          {new Date(user.lastActivity).toLocaleDateString()}
-        </Text>
       </TouchableOpacity>
     );
   };
@@ -109,8 +101,18 @@ const Dashboard = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Teacher Dashboard</Text>
-      <Text style={styles.subtitle}>Users Who Have Answered Questions</Text>
+      <View style={styles.headerContainer}>
+        <Text style={styles.title}>Dashboard</Text>
+        <TouchableOpacity
+          style={styles.refreshButton}
+          onPress={fetchUsers}
+          disabled={loading}
+        >
+          <Text style={styles.refreshButtonText}>
+            {loading ? "Loading..." : "Refresh"}
+          </Text>
+        </TouchableOpacity>
+      </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={styles.table}>
@@ -138,17 +140,28 @@ const styles = StyleSheet.create({
     backgroundColor: "#f5f5f5",
     padding: 20,
   },
+  headerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 10,
+  },
   title: {
     fontSize: 24,
-    fontWeight: "bold",
-    color: "#333",
-    marginBottom: 10,
-    textAlign: "center",
+    fontFamily: "Sniglet-ExtraBold",
+    color: Colors.Black,
   },
-  subtitle: {
-    fontSize: 16,
-    color: "#666",
-    marginBottom: 20,
+  refreshButton: {
+    backgroundColor: Colors.LightBlue,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 6,
+    minWidth: 80,
+  },
+  refreshButtonText: {
+    color: Colors.White,
+    fontSize: 14,
+    fontWeight: "500",
     textAlign: "center",
   },
   loadingContainer: {

@@ -46,7 +46,7 @@ export interface QuizResult {
 }
 
 // Konfigurasi API
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "http://103.59.160.200:3002/api";
 
 // Key utama untuk AsyncStorage
 const USER_SESSION_KEY = "userSession";
@@ -139,6 +139,24 @@ export class UserSessionManager {
     const session = await this.getUserSession();
     if (session) {
       session.currentLanguage = language;
+      session.lastActivity = new Date().toISOString();
+      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+    }
+  }
+
+  /**
+   * Update session count berdasarkan bahasa quiz yang diselesaikan
+   */
+  static async updateSessionCount(
+    language: "indonesia" | "english"
+  ): Promise<void> {
+    const session = await this.getUserSession();
+    if (session) {
+      if (language === "indonesia") {
+        session.session.indo += 1;
+      } else {
+        session.session.english += 1;
+      }
       session.lastActivity = new Date().toISOString();
       await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
     }

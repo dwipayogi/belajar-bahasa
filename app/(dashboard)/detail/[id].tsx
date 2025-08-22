@@ -50,7 +50,7 @@ const UserDetailPage = () => {
   const fetchUserDetail = async () => {
     try {
       const response = await fetch(
-        `http://localhost:3000/api/users/${id}/answers`
+        `http://103.59.160.200:3002/api/users/${id}/answers`
       );
       const result: ApiResponse = await response.json();
 
@@ -139,16 +139,26 @@ const UserDetailPage = () => {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => router.back()}
-        >
-          <Text style={styles.backButtonText}>← Back</Text>
-        </TouchableOpacity>
+        <View style={styles.headerButtons}>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => router.back()}
+          >
+            <Text style={styles.backButtonText}>← Back</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.refreshButton}
+            onPress={fetchUserDetail}
+            disabled={loading}
+          >
+            <Text style={styles.refreshButtonText}>
+              {loading ? "Loading..." : "Refresh"}
+            </Text>
+          </TouchableOpacity>
+        </View>
 
         <View style={styles.userInfo}>
           <Text style={styles.username}>{userDetail.username}</Text>
-          <Text style={styles.userId}>ID: {userDetail.userId}</Text>
         </View>
       </View>
 
@@ -218,15 +228,30 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#e0e0e0",
   },
+  headerButtons: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 15,
+  },
   backButton: {
     backgroundColor: Colors.LightBlue,
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 6,
-    alignSelf: "flex-start",
-    marginBottom: 15,
+  },
+  refreshButton: {
+    backgroundColor: Colors.LightBlue,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 6,
   },
   backButtonText: {
+    color: Colors.White,
+    fontSize: 16,
+    fontWeight: "500",
+  },
+  refreshButtonText: {
     color: Colors.White,
     fontSize: 16,
     fontWeight: "500",
@@ -239,10 +264,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: Colors.Black,
     marginBottom: 5,
-  },
-  userId: {
-    fontSize: 14,
-    color: "#666",
   },
   statsContainer: {
     flexDirection: "row",

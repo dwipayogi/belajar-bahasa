@@ -42,6 +42,16 @@ export default function FinishScreen() {
         setSalah(session.totalFalse);
         setLanguage(session.currentLanguage);
 
+        // Increment session based on current language
+        if (session.currentLanguage === "indonesia") {
+          session.session.indo += 1;
+        } else {
+          session.session.english += 1;
+        }
+
+        // Save the updated session
+        await UserSessionManager.updateSessionCount(session.currentLanguage);
+
         const payload = {
           totalTrue: session.totalTrue,
           totalFalse: session.totalFalse,
@@ -49,7 +59,7 @@ export default function FinishScreen() {
         };
 
         try {
-          await fetch(`http://localhost:3000/api/users/${session.id}`, {
+          await fetch(`http://103.59.160.200:3002/api/users/${session.id}`, {
             method: "PUT",
             headers: {
               "Content-Type": "application/json",
