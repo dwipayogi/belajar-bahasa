@@ -95,8 +95,8 @@ const styles = StyleSheet.create({
     bottom: 40,
   },
   image: {
-    width: 600,
-    height: 1000,
+    width: 1000,
+    height: 1400,
     resizeMode: "contain",
     position: "absolute",
     top: 200,

@@ -7,7 +7,8 @@ import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import { latihanData } from "@/data/indo";
+import { latihanData } from "@/data/ajakan";
+import { QuizResultHelper } from "@/utils/userSession";
 
 export default function SusunScreen() {
   const router = useRouter();
@@ -19,6 +20,11 @@ export default function SusunScreen() {
 
   const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
   const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
+
+  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
+  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
+  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
+  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
 
   const currentId = parseInt(id as string);
   const currentLatihan = latihanData.find(
@@ -68,10 +74,29 @@ export default function SusunScreen() {
     }
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (arrangedWords.length === 0) {
       Alert.alert("Peringatan", "Silakan susun kata-kata terlebih dahulu!");
       return;
+    }
+
+    const userAnswer = arrangedWords.join(" ").toLowerCase();
+    const correctAnswer = currentWordSet?.answer.toLowerCase();
+    const isCorrect = userAnswer === correctAnswer;
+
+    // Simpan hasil latihan menggunakan QuizResultHelper
+    await QuizResultHelper.saveAndSyncQuizResult(
+      "Indonesia",
+      "Latihan",
+      "Drag_n_Drop",
+      currentId,
+      isCorrect
+    );
+
+    if (isCorrect) {
+      trueAnswerPlayer.play();
+    } else {
+      wrongAnswerPlayer.play();
     }
 
     setShowResult(true);
@@ -82,9 +107,9 @@ export default function SusunScreen() {
       if (currentWordSetIndex < (currentLatihan.words?.length || 0) - 1) {
         setCurrentWordSetIndex((prev) => prev + 1);
       } else if (!isLast) {
-        router.push(`/(indonesia)/latihan/${currentId + 1}` as any);
+        router.push(`/(indonesia)/ajakan/latihan/${currentId + 1}` as any);
       } else {
-        router.push("/(indonesia)/quiz" as any);
+        router.push("/finish" as any);
       }
     } else {
       handleSubmit();
@@ -95,7 +120,7 @@ export default function SusunScreen() {
     if (currentWordSetIndex > 0) {
       setCurrentWordSetIndex((prev) => prev - 1);
     } else if (!isFirst) {
-      router.push(`/(indonesia)/latihan/${currentId - 1}` as any);
+      router.push(`/(indonesia)/ajakan/latihan/${currentId - 1}` as any);
     }
   };
 
@@ -203,8 +228,21 @@ export default function SusunScreen() {
           </TouchableOpacity>
         )}
         <TouchableOpacity
-          style={[styles.button, { backgroundColor: nextPageColor }]}
+          style={[
+            styles.button,
+            {
+              backgroundColor: nextPageColor,
+              opacity:
+                showResult ||
+                arrangedWords.length === currentWordSet?.word.length
+                  ? 1
+                  : 0.5,
+            },
+          ]}
           onPress={handleNext}
+          disabled={
+            !showResult && arrangedWords.length !== currentWordSet?.word.length
+          }
         >
           <Text style={styles.buttonText}>
             {showResult

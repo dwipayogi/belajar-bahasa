@@ -248,8 +248,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   optionImage: {
-    width: Sizes.xSmall,
-    height: Sizes.xSmall,
+    width: Sizes.xSmall * 1.5,
+    height: Sizes.xSmall * 1.5,
     resizeMode: "contain",
   },
   buttonContainer: {

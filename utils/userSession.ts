@@ -19,7 +19,7 @@ export interface UserSession {
 // Tipe untuk questionType berdasarkan bahasa (disesuaikan dengan API)
 export type QuestionType =
   | "Choice" // English, Indonesia
-  | "Drag_n_Drop" // English (disesuaikan dengan API)
+  | "Drag_n_Drop" // English, Indonesia (disesuaikan dengan API)
   | "Fill" // English
   | "Guess" // English
   | "Listening"; // English
@@ -29,6 +29,7 @@ export type QuestionTitle =
   | "Number" // English
   | "Color" // English
   | "Family" // English
+  | "Latihan" // Indonesia
   | "Quiz"; // English, Indonesia
 
 // Tipe untuk language (disesuaikan dengan API)

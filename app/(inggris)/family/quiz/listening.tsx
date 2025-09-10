@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "space-between",
     gap: Sizes.fixMedium,
-    width: "100%",
+    width: "90%",
   },
   optionCard: {
     width: "47%",

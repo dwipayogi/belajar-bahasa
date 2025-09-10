@@ -28,43 +28,49 @@ export default function IndonesiaScreen() {
       <Text style={styles.title}>Halo, Apa Kabar?</Text>
       <View style={styles.buttonContainer}>
         <TouchableOpacity
-          style={[styles.button, styles.buttonMateri]}
+          style={[styles.button, styles.buttonAjakan]}
           onPress={() => {
-            router.push("/(indonesia)/tujuan");
+            router.push("/(indonesia)/ajakan");
           }}
         >
           <Image
             source={require("@/assets/images/icon/book.svg")}
             style={styles.buttonImage}
           />
-          <Text style={[styles.textBase, styles.buttonTitle]}>Materi</Text>
+          <Text style={[styles.textBase, styles.buttonTitle]}>
+            Kalimat{"\n"}Ajakan
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.button, styles.buttonVideo]}
+          style={[styles.button, styles.buttonPerintah]}
           onPress={() => {
-            router.push("/(indonesia)/video/1");
+            router.push("/(indonesia)/perintah");
           }}
         >
           <Image
             source={require("@/assets/images/icon/video.svg")}
             style={styles.buttonImage}
           />
-          <Text style={[styles.textBase, styles.buttonTitle]}>Video</Text>
+          <Text style={[styles.textBase, styles.buttonTitle]}>
+            Kalimat{"\n"}Perintah
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.button, styles.buttonLatihan]}
+          style={[styles.button, styles.buttonTanya]}
           onPress={() => {
-            router.push("/(indonesia)/latihan/1");
+            router.push("/(indonesia)/tanya");
           }}
         >
           <Image
             source={require("@/assets/images/icon/quest.svg")}
             style={styles.buttonImage}
           />
-          <Text style={[styles.textBase, styles.buttonTitle]}>Latihan</Text>
+          <Text style={[styles.textBase, styles.buttonTitle]}>
+            Kalimat{"\n"}Tanya
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          style={[styles.button, styles.buttonQuiz]}
+          style={[styles.button, styles.buttonAktifPasif]}
           onPress={() => {
             router.push("/(indonesia)/quiz");
           }}
@@ -73,7 +79,9 @@ export default function IndonesiaScreen() {
             source={require("@/assets/images/icon/quiz.svg")}
             style={styles.buttonImage}
           />
-          <Text style={[styles.textBase, styles.buttonTitle]}>Quiz</Text>
+          <Text style={[styles.textBase, styles.buttonTitle]}>
+            Kalimat{"\n"}Aktif dan Pasif
+          </Text>
         </TouchableOpacity>
       </View>
 
@@ -104,8 +112,8 @@ const styles = StyleSheet.create({
     bottom: 40,
   },
   image: {
-    width: 600,
-    height: 1000,
+    width: 1000,
+    height: 1400,
     resizeMode: "contain",
     position: "absolute",
     top: 200,
@@ -117,18 +125,19 @@ const styles = StyleSheet.create({
     color: Colors.White,
   },
   buttonTitle: {
-    fontSize: Sizes.xSmall,
+    fontSize: Sizes.xSmall / 1.5,
+    textAlign: "center",
   },
-  buttonMateri: {
+  buttonAjakan: {
     backgroundColor: Colors.Purple,
   },
-  buttonVideo: {
+  buttonPerintah: {
     backgroundColor: Colors.Orange,
   },
-  buttonLatihan: {
+  buttonTanya: {
     backgroundColor: Colors.Green,
   },
-  buttonQuiz: {
+  buttonAktifPasif: {
     backgroundColor: Colors.Pink,
   },
   button: {

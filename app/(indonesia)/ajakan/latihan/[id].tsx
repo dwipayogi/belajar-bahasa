@@ -1,6 +1,6 @@
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
-import { latihanData } from "@/data/indo";
+import { latihanData } from "@/data/ajakan";
 
 export default function LatihanRouter() {
   const router = useRouter();
@@ -18,9 +18,9 @@ export default function LatihanRouter() {
     }
 
     if (currentLatihan.type === "pilihan") {
-      router.replace(`/(indonesia)/latihan/pilihan?id=${currentId}` as any);
+      router.replace(`/(indonesia)/ajakan/latihan/pilihan?id=${currentId}` as any);
     } else if (currentLatihan.type === "susun") {
-      router.replace(`/(indonesia)/latihan/susun?id=${currentId}` as any);
+      router.replace(`/(indonesia)/ajakan/latihan/susun?id=${currentId}` as any);
     }
   }, [id, router]);
 

@@ -6,22 +6,32 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
-export default function TujuanScreen() {
+interface TujuanProps {
+  title?: string;
+  buttonTitle?: string;
+  navigationPath?: string;
+  buttonColor?: string;
+}
+
+export default function Tujuan({
+  title = "Tujuan: Mengenal dan membuat kalimat sederhana.",
+  buttonTitle = "Mulai Belajar",
+  navigationPath = "/(indonesia)/video/1",
+  buttonColor = Colors.Green,
+}: TujuanProps) {
   const router = useRouter();
 
   return (
     <Container style={styles.container}>
       <ExitButton />
-      <Text style={styles.title}>
-        “Tujuan: Mengenal dan membuat kalimat sederhana.”
-      </Text>
+      <Text style={styles.title}> "{title}" </Text>
       <Button
-        title="Mulai Belajar"
+        title={buttonTitle}
         textColor={Colors.White}
         onPress={() => {
-          router.push("/(indonesia)/video/1" as any);
+          router.push(navigationPath as any);
         }}
-        style={styles.button}
+        style={[styles.button, { backgroundColor: buttonColor }]}
       />
     </Container>
   );
@@ -42,7 +52,6 @@ const styles = StyleSheet.create({
   },
   button: {
     marginTop: Sizes.fixLarge,
-    backgroundColor: Colors.Green,
     width: "100%",
   },
 });

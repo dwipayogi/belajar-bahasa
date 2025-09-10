@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.fixMedium,
   },
   image: {
-    width: 60,
-    height: 60,
+    width: 120,
+    height: 120,
     resizeMode: "contain",
     margin: Sizes.fixSmall,
   },
@@ -139,8 +139,8 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "center",
     alignItems: "center",
-    minHeight: 200,
-    maxWidth: 300,
+    minHeight: 420,
+    maxWidth: "auto",
   },
   zeroContainer: {
     width: 100,
