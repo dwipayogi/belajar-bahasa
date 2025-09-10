@@ -160,9 +160,6 @@ export default function IndonesianPracticeScreen() {
 
       <View style={styles.headerContainer}>
         <Text style={styles.headerTitle}>Latihan</Text>
-        <Text style={styles.questionNumber}>
-          Soal {currentId} dari {latihanData.length}
-        </Text>
       </View>
 
       <View style={styles.questionContainer}>
@@ -218,12 +215,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.medium,
     color: Colors.White,
     marginBottom: Sizes.fixSmall,
-  },
-  questionNumber: {
-    fontFamily: "Sniglet-Regular",
-    fontSize: Sizes.xSmall,
-    color: Colors.White,
-    opacity: 0.8,
   },
   questionContainer: {
     borderRadius: Sizes.fixLarge,

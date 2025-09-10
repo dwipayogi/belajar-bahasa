@@ -13,7 +13,7 @@ export default function LatihanRouter() {
     );
 
     if (!currentLatihan) {
-      router.replace("/(indonesia)/latihan/1" as any);
+      router.replace("/(indonesia)/ajakan/latihan/1" as any);
       return;
     }
 

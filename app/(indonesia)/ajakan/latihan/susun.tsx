@@ -32,7 +32,7 @@ export default function SusunScreen() {
   );
 
   if (!currentLatihan || currentLatihan.type !== "susun") {
-    router.replace("/(indonesia)/latihan/1" as any);
+    router.replace("/(indonesia)/ajakan/latihan/1" as any);
     return null;
   }
 
@@ -109,7 +109,7 @@ export default function SusunScreen() {
       } else if (!isLast) {
         router.push(`/(indonesia)/ajakan/latihan/${currentId + 1}` as any);
       } else {
-        router.push("/finish" as any);
+        router.push("/(indonesia)/ajakan/quiz" as any);
       }
     } else {
       handleSubmit();
