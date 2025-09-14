@@ -75,8 +75,9 @@ export default function FamilyListeningQuiz() {
     // Simpan hasil quiz untuk pertanyaan ini
     await QuizResultHelper.saveAndSyncQuizResult(
       "English",
-      "Family",
+      "Quiz",
       "Listening",
+      "Family",
       currentQuestionIndex + 1, // nomor pertanyaan
       isCorrect
     );

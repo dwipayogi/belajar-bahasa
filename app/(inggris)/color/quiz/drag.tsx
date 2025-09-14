@@ -96,8 +96,9 @@ export default function ColorMatchingGame() {
 
           await QuizResultHelper.saveAndSyncQuizResult(
             "English",
-            "Color",
+            "Quiz",
             "Drag_n_Drop",
+            "Color",
             i + 1, // nomor pertanyaan
             isCorrect
           );

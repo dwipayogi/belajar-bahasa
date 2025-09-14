@@ -25,12 +25,16 @@ export type QuestionType =
   | "Listening"; // English
 
 // Tipe untuk questionTitle (disesuaikan dengan API)
-export type QuestionTitle =
+export type QuestionTitle = "Latihan" | "Quiz";
+
+export type QuestionMaterial =
   | "Number" // English
   | "Color" // English
   | "Family" // English
-  | "Latihan" // Indonesia
-  | "Quiz"; // English, Indonesia
+  | "Ajakan" // Indonesia
+  | "Perintah" // Indonesia
+  | "Tanya" // Indonesia
+  | "AktifPasif"; // Indonesia
 
 // Tipe untuk language (disesuaikan dengan API)
 export type Language = "Indonesia" | "English";
@@ -42,12 +46,13 @@ export interface QuizResult {
   language: Language;
   title: QuestionTitle; // disesuaikan dengan API field name
   type: QuestionType; // disesuaikan dengan API field name
+  material: QuestionMaterial; // disesuaikan dengan API field name
   number: number; // Nomor pertanyaan
   answer: boolean; // true jika jawaban user benar
 }
 
 // Konfigurasi API
-const API_BASE_URL = "http://103.59.160.200:3002/api";
+const API_BASE_URL = "http://localhost:3000/api";
 
 // Key utama untuk AsyncStorage
 const USER_SESSION_KEY = "userSession";
@@ -280,6 +285,7 @@ export class UserSessionManager {
           language: result.language,
           title: result.title,
           type: result.type,
+          material: result.material,
           number: result.number,
           answer: result.answer,
         }),
@@ -363,6 +369,7 @@ export const QuizResultHelper = {
     language: Language,
     title: QuestionTitle,
     type: QuestionType,
+    material: QuestionMaterial,
     number: number,
     answer: boolean,
     sessionNumber?: number
@@ -380,6 +387,7 @@ export const QuizResultHelper = {
       language,
       title,
       type,
+      material,
       number,
       answer,
     };
@@ -392,6 +400,7 @@ export const QuizResultHelper = {
     language: Language,
     title: QuestionTitle,
     type: QuestionType,
+    material: QuestionMaterial,
     number: number,
     answer: boolean,
     sessionNumber?: number
@@ -400,6 +409,7 @@ export const QuizResultHelper = {
       language,
       title,
       type,
+      material,
       number,
       answer,
       sessionNumber

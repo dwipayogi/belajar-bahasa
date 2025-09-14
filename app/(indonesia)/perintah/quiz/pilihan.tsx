@@ -17,9 +17,7 @@ export default function IndonesianQuizScreen() {
   const [showResult, setShowResult] = useState(false);
 
   const currentId = parseInt(id as string);
-  const currentQuiz = quizData.find(
-    (quiz) => quiz.id === currentId
-  );
+  const currentQuiz = quizData.find((quiz) => quiz.id === currentId);
 
   const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
   const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
@@ -48,10 +46,6 @@ export default function IndonesianQuizScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  const previousPageColor =
-    currentId > 1
-      ? backgroundColors[(currentId - 2) % backgroundColors.length]
-      : Colors.White;
   const nextPageColor =
     currentId < quizData.length
       ? backgroundColors[currentId % backgroundColors.length]
@@ -88,6 +82,7 @@ export default function IndonesianQuizScreen() {
       "Indonesia",
       "Quiz",
       "Choice",
+      "Perintah",
       currentId,
       isCorrect
     );
@@ -99,12 +94,6 @@ export default function IndonesianQuizScreen() {
     }
 
     setShowResult(true);
-  };
-
-  const handlePrevious = () => {
-    if (!isFirst) {
-      router.push(`/(indonesia)/perintah/quiz/${currentId - 1}` as any);
-    }
   };
 
   const renderOption = (
@@ -173,14 +162,6 @@ export default function IndonesianQuizScreen() {
       </View>
 
       <View style={styles.buttonContainer}>
-        {!isFirst && (
-          <Button
-            title="Sebelumnya"
-            textColor={Colors.White}
-            style={[styles.button, { backgroundColor: previousPageColor }]}
-            onPress={handlePrevious}
-          />
-        )}
         <Button
           title={showResult ? (isLast ? "Selesai" : "Selanjutnya") : "Submit"}
           textColor={Colors.White}

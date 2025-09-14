@@ -28,7 +28,7 @@ export default function GuruScreen() {
     setIsLoading(true);
 
     try {
-      let response = await fetch(`http://103.59.160.200:3002/api/users/login`, {
+      let response = await fetch(`https://isolab-ft-uny.space/api/users/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -37,7 +37,7 @@ export default function GuruScreen() {
       });
 
       if (response.ok) {
-        router.push("/dashboard");
+        router.push("/(dashboard)/language");
       } else {
         Alert.alert("Username atau password salah");
       }

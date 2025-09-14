@@ -27,9 +27,7 @@ export default function SusunScreen() {
   const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
 
   const currentId = parseInt(id as string);
-  const currentLatihan = quizData.find(
-    (latihan) => latihan.id === currentId
-  );
+  const currentLatihan = quizData.find((latihan) => latihan.id === currentId);
 
   if (!currentLatihan || currentLatihan.type !== "susun") {
     router.replace("/(indonesia)/ajakan/quiz/1" as any);
@@ -43,10 +41,6 @@ export default function SusunScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  const previousPageColor =
-    currentId > 1
-      ? backgroundColors[(currentId - 2) % backgroundColors.length]
-      : Colors.White;
   const nextPageColor =
     currentId < quizData.length
       ? backgroundColors[currentId % backgroundColors.length]
@@ -84,11 +78,11 @@ export default function SusunScreen() {
     const correctAnswer = currentWordSet?.answer.toLowerCase();
     const isCorrect = userAnswer === correctAnswer;
 
-    // Simpan hasil latihan menggunakan QuizResultHelper
     await QuizResultHelper.saveAndSyncQuizResult(
       "Indonesia",
-      "Latihan",
+      "Quiz",
       "Drag_n_Drop",
+      "Ajakan",
       currentId,
       isCorrect
     );
@@ -113,14 +107,6 @@ export default function SusunScreen() {
       }
     } else {
       handleSubmit();
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentWordSetIndex > 0) {
-      setCurrentWordSetIndex((prev) => prev - 1);
-    } else if (!isFirst) {
-      router.push(`/(indonesia)/ajakan/quiz/${currentId - 1}` as any);
     }
   };
 
@@ -219,14 +205,6 @@ export default function SusunScreen() {
       </View>
 
       <View style={styles.buttonContainer}>
-        {(currentWordSetIndex > 0 || !isFirst) && (
-          <TouchableOpacity
-            style={[styles.button, { backgroundColor: previousPageColor }]}
-            onPress={handlePrevious}
-          >
-            <Text style={styles.buttonText}>Kembali</Text>
-          </TouchableOpacity>
-        )}
         <TouchableOpacity
           style={[
             styles.button,

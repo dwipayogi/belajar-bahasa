@@ -88,6 +88,7 @@ export default function IndonesianPracticeScreen() {
       "Indonesia",
       "Latihan",
       "Choice",
+      "Tanya",
       currentId,
       isCorrect
     );

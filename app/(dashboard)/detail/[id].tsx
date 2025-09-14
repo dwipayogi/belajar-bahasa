@@ -51,7 +51,7 @@ const UserDetailPage = () => {
   const fetchUserDetail = async () => {
     try {
       const response = await fetch(
-        `http://103.59.160.200:3002/api/users/${id}/answers`
+        `https://isolab-ft-uny.space/api/users/${id}/answers`
       );
       const result: ApiResponse = await response.json();
 

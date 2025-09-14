@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Colors } from "@/constants/Colors";
 
 interface User {
@@ -30,6 +31,7 @@ interface ApiResponse {
 const Dashboard = () => {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
+  const [language, setLanguage] = useState<string>("");
 
   useEffect(() => {
     fetchUsers();
@@ -37,7 +39,10 @@ const Dashboard = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch("http://103.59.160.200:3002/api/users/");
+      const language = await AsyncStorage.getItem("language");
+      const response = await fetch(
+        `http://localhost:3000/api/users/language/${language}`
+      );
       const result: ApiResponse = await response.json();
 
       if (result.success && result.data) {

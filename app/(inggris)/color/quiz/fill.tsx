@@ -124,8 +124,9 @@ export default function ColorQuizScreen() {
         const answer = answers[i];
         await QuizResultHelper.saveAndSyncQuizResult(
           "English",
-          "Color",
+          "Quiz",
           "Fill",
+          "Color",
           i + 1, // nomor pertanyaan
           answer.isCorrect
         );

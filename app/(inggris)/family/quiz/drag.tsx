@@ -99,8 +99,9 @@ export default function PersonMatchingGame() {
 
           await QuizResultHelper.saveAndSyncQuizResult(
             "English",
-            "Family",
+            "Quiz",
             "Drag_n_Drop",
+            "Family",
             i + 1, // nomor pertanyaan
             isCorrect
           );

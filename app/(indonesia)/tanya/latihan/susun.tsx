@@ -89,6 +89,7 @@ export default function SusunScreen() {
       "Indonesia",
       "Latihan",
       "Drag_n_Drop",
+      "Tanya",
       currentId,
       isCorrect
     );

@@ -85,8 +85,9 @@ export default function NumberQuizScreen() {
     // Simpan hasil quiz menggunakan QuizResultHelper
     await QuizResultHelper.saveAndSyncQuizResult(
       "English",
-      "Number",
+      "Quiz",
       "Choice",
+      "Number",
       currentId, // nomor pertanyaan
       isCorrect
     );

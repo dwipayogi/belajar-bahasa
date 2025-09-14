@@ -59,8 +59,9 @@ export default function QuizPage() {
       // Simpan hasil quiz menggunakan QuizResultHelper
       await QuizResultHelper.saveAndSyncQuizResult(
         "English", // language
-        "Color", // title
-        "Guess", // type (Answer quiz = Fill type)
+        "Quiz", // title
+        "Guess", // type
+        "Color", // material
         currentQuestion.id, // number
         correct // answer
       );

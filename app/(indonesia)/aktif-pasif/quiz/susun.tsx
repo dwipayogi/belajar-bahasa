@@ -37,14 +37,17 @@ export default function SusunScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === quizData.length;
 
-  const backgroundColors = [Colors.LightBlue, Colors.Purple, Colors.Green, Colors.Pink, Colors.Orange, Colors.Yellow];
+  const backgroundColors = [
+    Colors.LightBlue,
+    Colors.Purple,
+    Colors.Green,
+    Colors.Pink,
+    Colors.Orange,
+    Colors.Yellow,
+  ];
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  const previousPageColor =
-    currentId > 1
-      ? backgroundColors[(currentId - 2) % backgroundColors.length]
-      : Colors.White;
   const nextPageColor =
     currentId < quizData.length
       ? backgroundColors[currentId % backgroundColors.length]
@@ -82,11 +85,11 @@ export default function SusunScreen() {
     const correctAnswer = currentWordSet?.answer.toLowerCase();
     const isCorrect = userAnswer === correctAnswer;
 
-    // Simpan hasil latihan menggunakan QuizResultHelper
     await QuizResultHelper.saveAndSyncQuizResult(
       "Indonesia",
-      "Latihan",
+      "Quiz",
       "Drag_n_Drop",
+      "AktifPasif",
       currentId,
       isCorrect
     );
@@ -111,14 +114,6 @@ export default function SusunScreen() {
       }
     } else {
       handleSubmit();
-    }
-  };
-
-  const handlePrevious = () => {
-    if (currentWordSetIndex > 0) {
-      setCurrentWordSetIndex((prev) => prev - 1);
-    } else if (!isFirst) {
-      router.push(`/(indonesia)/aktif-pasif/quiz/${currentId - 1}` as any);
     }
   };
 
@@ -220,14 +215,6 @@ export default function SusunScreen() {
       </View>
 
       <View style={styles.buttonContainer}>
-        {(currentWordSetIndex > 0 || !isFirst) && (
-          <TouchableOpacity
-            style={[styles.button, { backgroundColor: previousPageColor }]}
-            onPress={handlePrevious}
-          >
-            <Text style={styles.buttonText}>Kembali</Text>
-          </TouchableOpacity>
-        )}
         <TouchableOpacity
           style={[
             styles.button,
