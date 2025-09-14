@@ -21,9 +21,6 @@ export default function SiswaScreen() {
     try {
       await UserSessionManager.initializeSession(name, "siswa");
       const connected = await UserSessionManager.loginToServer(name);
-      if (connected) {
-        await UserSessionManager.syncPendingResults();
-      }
       router.push("/language");
     } catch (error) {
       Alert.alert("Error", "Terjadi kesalahan saat login. Silakan coba lagi.");

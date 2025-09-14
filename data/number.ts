@@ -94,14 +94,14 @@ export const numbersQuiz = [
     id: 1,
     title: "Eight",
     question: [2, 4, 6, 8],
-    answer: 3,
+    answer: 8,
     image: [require("@/assets/images/icon/book.svg")],
   },
   {
     id: 2,
     title: "Two",
     question: [1, 2, 3, 4],
-    answer: 1,
+    answer: 2,
     image: [require("@/assets/images/icon/backpack.svg")],
   },
   {

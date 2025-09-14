@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";

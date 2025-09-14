@@ -6,7 +6,7 @@ import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import { UserSessionManager } from "@/utils/userSession";
+import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
 import { useAudio } from "@/hooks/useAudioPlayer";
 
 export default function FinishScreen() {
@@ -33,6 +33,10 @@ export default function FinishScreen() {
     return Math.round(percentage);
   };
 
+  async function updateSessionOnServer() {
+    QuizResultHelper.sendQuizResultToServer();
+  }
+
   useEffect(() => {
     const fetchData = async () => {
       const session = await UserSessionManager.getUserSession();
@@ -58,13 +62,15 @@ export default function FinishScreen() {
         };
 
         try {
-          await fetch(`http://103.59.160.200:3002/api/users/${session.id}`, {
+          await fetch(`http://localhost:3000/api/users/${session.id}`, {
             method: "PUT",
             headers: {
               "Content-Type": "application/json",
             },
             body: JSON.stringify(payload),
           });
+          // Kirim hasil quiz ke server
+          updateSessionOnServer();
         } catch (error) {
           // silently ignore network errors
         }
