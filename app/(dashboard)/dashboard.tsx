@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   Alert,
   TouchableOpacity,
   Dimensions,
+  RefreshControl,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
@@ -94,117 +95,159 @@ const determineLocale = (lang?: string) => {
 const Dashboard = () => {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [language, setLanguage] = useState<string>("");
+  const [error, setError] = useState<string | null>(null);
 
+  // Memoize locale to prevent recalculation on every render
+  const locale = useMemo(() => determineLocale(language), [language]);
+
+  // Memoize translator function
+  const t = useCallback(
+    (key: string) => TRANSLATIONS[locale][key] || TRANSLATIONS.en[key] || key,
+    [locale]
+  );
+
+  // Fetch users data with improved error handling
+  const fetchUsers = useCallback(
+    async (showLoadingState = true) => {
+      if (showLoadingState) setLoading(true);
+      setError(null);
+
+      try {
+        // Load saved language
+        const savedLang = await AsyncStorage.getItem("language");
+        setLanguage(savedLang || "");
+
+        // Fetch users data
+        const response = await fetch(
+          `https://isolab-ft-uny.space/api/users/language/${savedLang}`
+        );
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const result: ApiResponse = await response.json();
+
+        if (result.success && result.data) {
+          setUsers(result.data);
+        } else {
+          setError(result.error || t("fetchError"));
+          Alert.alert(t("errorTitle"), result.error || t("fetchError"));
+        }
+      } catch (error) {
+        const errorMessage =
+          error instanceof Error ? error.message : String(error);
+        setError(t("networkError"));
+        console.error("Fetch error:", errorMessage);
+        Alert.alert(t("errorTitle"), t("networkError"));
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+      }
+    },
+    [t]
+  );
+
+  // Pull-to-refresh handler
+  const onRefresh = useCallback(() => {
+    setRefreshing(true);
+    fetchUsers(false);
+  }, [fetchUsers]);
+
+  // Initial data load
   useEffect(() => {
     fetchUsers();
-  }, []);
+  }, [fetchUsers]);
 
-  const fetchUsers = async () => {
-    try {
-      const savedLang = await AsyncStorage.getItem("language");
-      setLanguage(savedLang || "");
-      const localeKey = determineLocale(savedLang || "");
-      const tLocal = (key: string) =>
-        TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
-
-      const response = await fetch(
-        `https://isolab-ft-uny.space/api/users/language/${savedLang}`
-      );
-      const result: ApiResponse = await response.json();
-
-      if (result.success && result.data) {
-        setUsers(result.data);
-      } else {
-        Alert.alert(tLocal("errorTitle"), result.error || tLocal("fetchError"));
-      }
-    } catch (error) {
-      // use local translator if possible, fallback to English
-      const localeKey = determineLocale(language);
-      const tLocal = (key: string) =>
-        TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
-      Alert.alert(tLocal("errorTitle"), tLocal("networkError"));
-      console.error("Fetch error:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // helper: get initials for avatar
-  const getInitials = (name: string) => {
+  // Helper: get initials for avatar (memoized)
+  const getInitials = useCallback((name: string) => {
     if (!name) return "U";
     const parts = name.trim().split(" ");
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0][0] + parts[1][0]).toUpperCase();
-  };
+  }, []);
 
-  // helper: medal for top 3 -> now always return plain number
-  const getMedal = (index: number) => {
+  // Helper: medal for top 3
+  const getMedal = useCallback((index: number) => {
     return `${index + 1}`;
-  };
+  }, []);
 
-  // modified: accept translator function t
-  const renderTableHeader = (t: (key: string) => string) => (
-    <View style={styles.tableRowHeader}>
-      <Text style={[styles.tableCellHeader, { flex: 0.8 }]}>
-        {t("headerRank")}
-      </Text>
-      <Text style={[styles.tableCellHeader, { flex: 2 }]}>
-        {t("headerUser")}
-      </Text>
-      <Text style={[styles.tableCellHeader]}>{t("headerCorrect")}</Text>
-      <Text style={[styles.tableCellHeader]}>{t("headerWrong")}</Text>
-      <Text style={[styles.tableCellHeader]}>{t("headerTotal")}</Text>
-      <Text style={[styles.tableCellHeader]}>{t("headerScore")}</Text>
-    </View>
+  // Render table header
+  const renderTableHeader = useCallback(
+    () => (
+      <View style={styles.tableRowHeader}>
+        <Text style={[styles.tableCellHeader, { flex: 0.8 }]}>
+          {t("headerRank")}
+        </Text>
+        <Text style={[styles.tableCellHeader, { flex: 2 }]}>
+          {t("headerUser")}
+        </Text>
+        <Text style={[styles.tableCellHeader]}>{t("headerCorrect")}</Text>
+        <Text style={[styles.tableCellHeader]}>{t("headerWrong")}</Text>
+        <Text style={[styles.tableCellHeader]}>{t("headerTotal")}</Text>
+        <Text style={[styles.tableCellHeader]}>{t("headerScore")}</Text>
+      </View>
+    ),
+    [t]
   );
 
-  const renderTableRow = (user: User, index: number) => {
-    const totalAnswers = user.totalTrue + user.totalFalse;
-    const scorePercentage =
-      totalAnswers > 0
-        ? ((user.totalTrue / totalAnswers) * 100).toFixed(1)
-        : "0.0";
+  // Render user row
+  const renderTableRow = useCallback(
+    (user: User, index: number) => {
+      const totalAnswers = user.totalTrue + user.totalFalse;
+      const scorePercentage =
+        totalAnswers > 0
+          ? ((user.totalTrue / totalAnswers) * 100).toFixed(1)
+          : "0.0";
 
-    const rowBg = index % 2 === 0 ? styles.rowEven : styles.rowOdd;
+      const rowBg = index % 2 === 0 ? styles.rowEven : styles.rowOdd;
 
-    return (
-      <TouchableOpacity
-        key={user.id}
-        style={[styles.tableRow, rowBg]}
-        onPress={() => router.push(`/detail/${user.id}` as any)}
-      >
-        <View style={[styles.rankCell]}>
-          <Text style={styles.medalText}>{getMedal(index)}</Text>
-        </View>
-
-        <View style={styles.userCell}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{getInitials(user.username)}</Text>
+      return (
+        <TouchableOpacity
+          key={user.id}
+          style={[styles.tableRow, rowBg]}
+          onPress={() => router.push(`/detail/${user.id}` as any)}
+          activeOpacity={0.7}
+        >
+          <View style={[styles.rankCell]}>
+            <Text style={styles.medalText}>{getMedal(index)}</Text>
           </View>
-          <View style={styles.userInfo}>
-            <Text style={styles.usernameText}>{user.username}</Text>
+
+          <View style={styles.userCell}>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>
+                {getInitials(user.username)}
+              </Text>
+            </View>
+            <View style={styles.userInfo}>
+              <Text
+                style={styles.usernameText}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+              >
+                {user.username}
+              </Text>
+            </View>
           </View>
-        </View>
 
-        <Text style={[styles.tableCell, styles.correctText]}>
-          {user.totalTrue}
-        </Text>
-        <Text style={[styles.tableCell, styles.wrongText]}>
-          {user.totalFalse}
-        </Text>
-        <Text style={styles.tableCell}>{totalAnswers}</Text>
-        <Text style={styles.tableCell}>{scorePercentage}%</Text>
-      </TouchableOpacity>
-    );
-  };
+          <Text style={[styles.tableCell, styles.correctText]}>
+            {user.totalTrue}
+          </Text>
+          <Text style={[styles.tableCell, styles.wrongText]}>
+            {user.totalFalse}
+          </Text>
+          <Text style={styles.tableCell}>{totalAnswers}</Text>
+          <Text style={styles.tableCell}>{scorePercentage}%</Text>
+        </TouchableOpacity>
+      );
+    },
+    [getMedal, getInitials]
+  );
 
-  // determine translator for render (based on state)
-  const locale = determineLocale(language);
-  const t = (key: string) =>
-    TRANSLATIONS[locale][key] || TRANSLATIONS.en[key] || key;
-
-  if (loading) {
+  // Render loading state
+  if (loading && !refreshing) {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color={Colors.LightBlue} />
@@ -215,12 +258,6 @@ const Dashboard = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* decorative header */}
-      <View style={styles.headerBackground}>
-        <View style={styles.decorationCircleBig} />
-        <View style={styles.decorationCircleSmall} />
-      </View>
-
       <View style={styles.headerContainer}>
         <View>
           <Text style={styles.title}>{t("title")}</Text>
@@ -233,28 +270,47 @@ const Dashboard = () => {
 
         <TouchableOpacity
           style={styles.refreshButton}
-          onPress={fetchUsers}
-          disabled={loading}
+          onPress={() => fetchUsers()}
+          disabled={loading || refreshing}
+          activeOpacity={0.7}
         >
           <Text style={styles.refreshButtonText}>
-            {loading ? t("loading") : t("refresh")}
+            {loading || refreshing ? t("loading") : t("refresh")}
           </Text>
         </TouchableOpacity>
       </View>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View style={styles.table}>
-          {renderTableHeader(t)}
-          {users.length > 0 ? (
-            users.map(renderTableRow)
-          ) : (
-            <View style={styles.noDataContainer}>
-              <Text style={styles.noDataEmoji}>📭</Text>
-              <Text style={styles.noDataText}>{t("noUsers")}</Text>
-              <Text style={styles.noDataSub}>{t("noUsersSub")}</Text>
-            </View>
-          )}
-        </View>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={[Colors.LightBlue]}
+            tintColor={Colors.LightBlue}
+          />
+        }
+      >
+        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <View style={styles.table}>
+            {renderTableHeader()}
+            {users.length > 0 ? (
+              users.map(renderTableRow)
+            ) : error ? (
+              <View style={styles.noDataContainer}>
+                <Text style={styles.noDataEmoji}>⚠️</Text>
+                <Text style={styles.noDataText}>{error}</Text>
+                <Text style={styles.noDataSub}>{t("noUsersSub")}</Text>
+              </View>
+            ) : (
+              <View style={styles.noDataContainer}>
+                <Text style={styles.noDataEmoji}>📭</Text>
+                <Text style={styles.noDataText}>{t("noUsers")}</Text>
+                <Text style={styles.noDataSub}>{t("noUsersSub")}</Text>
+              </View>
+            )}
+          </View>
+        </ScrollView>
       </ScrollView>
 
       <View style={styles.statsContainer}>
@@ -265,6 +321,7 @@ const Dashboard = () => {
           <TouchableOpacity
             style={styles.exitButton}
             onPress={() => router.push("/")}
+            activeOpacity={0.7}
           >
             <Text style={styles.exitButtonText}>{t("exit")}</Text>
           </TouchableOpacity>
@@ -281,17 +338,6 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f5f7fb",
     padding: 20,
-  },
-  headerBackground: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    top: 0,
-    height: 140,
-    backgroundColor: Colors.LightBlue,
-    borderBottomLeftRadius: 24,
-    borderBottomRightRadius: 24,
-    zIndex: -1,
   },
   decorationCircleBig: {
     position: "absolute",
@@ -316,18 +362,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
-    paddingTop: 10,
   },
   title: {
     fontSize: Sizes.xSmall,
     fontFamily: "Sniglet-ExtraBold",
-    color: Colors.White,
+    color: Colors.Black,
   },
   languageText: {
     fontSize: Sizes.xSmall / 2,
     fontFamily: "Sniglet-Regular",
-    color: "rgba(255,255,255,0.9)",
+    color: Colors.Black,
     marginTop: 4,
   },
   refreshButton: {
@@ -513,6 +557,9 @@ const styles = StyleSheet.create({
   wrongText: {
     color: Colors.Red,
     fontWeight: "700",
+  },
+  scrollContent: {
+    flexGrow: 1,
   },
 });
 
