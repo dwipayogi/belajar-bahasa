@@ -62,7 +62,7 @@ export default function FinishScreen() {
         };
 
         try {
-          await fetch(`http://localhost:3000/api/users/${session.id}`, {
+          await fetch(`https://isolab-ft-uny.space/api/users/${session.id}`, {
             method: "PUT",
             headers: {
               "Content-Type": "application/json",

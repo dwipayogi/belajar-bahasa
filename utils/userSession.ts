@@ -51,7 +51,7 @@ export interface QuizResult {
 }
 
 // Konfigurasi API
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "https://isolab-ft-uny.space/api";
 const API_TIMEOUT = 10000; // 10 seconds timeout for API requests
 
 // Key utama untuk AsyncStorage
@@ -241,23 +241,70 @@ export const QuizResultHelper = {
         answer,
       };
 
-      if (session) {
-        if (answer) {
-          session.totalTrue += 1;
-        } else {
-          session.totalFalse += 1;
-        }
-        await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
-      }
-
-      // Simpan ke AsyncStorage
+      // Ambil hasil yang sudah ada dari storage
       const existingResults = await AsyncStorage.getItem(QUIZ_RESULTS_KEY);
       const results: QuizResult[] = existingResults
         ? JSON.parse(existingResults)
         : [];
 
-      results.push(quizResult);
-      await AsyncStorage.setItem(QUIZ_RESULTS_KEY, JSON.stringify(results));
+      // Cari apakah sudah ada entry yang sama (unique by userId, session, language, title, type, material, number)
+      const matchIndex = results.findIndex(
+        (r) =>
+          r.userId === quizResult.userId &&
+          r.session === quizResult.session &&
+          r.language === quizResult.language &&
+          r.title === quizResult.title &&
+          r.type === quizResult.type &&
+          r.material === quizResult.material &&
+          r.number === quizResult.number
+      );
+
+      if (matchIndex !== -1) {
+        // Jika sudah ada, update jika berbeda
+        const existing = results[matchIndex];
+        if (existing.answer !== quizResult.answer) {
+          // Sesuaikan skor di session jika ada perbedaan jawaban
+          if (session) {
+            // Kurangi dari total sebelumnya, lalu tambahkan ke yang baru
+            if (existing.answer) {
+              session.totalTrue = Math.max(0, session.totalTrue - 1);
+            } else {
+              session.totalFalse = Math.max(0, session.totalFalse - 1);
+            }
+
+            if (quizResult.answer) {
+              session.totalTrue += 1;
+            } else {
+              session.totalFalse += 1;
+            }
+
+            // Simpan session yang telah diperbarui
+            await AsyncStorage.setItem(
+              USER_SESSION_KEY,
+              JSON.stringify(session)
+            );
+          }
+
+          // Update jawaban pada hasil yang ada
+          results[matchIndex] = { ...existing, answer: quizResult.answer };
+          await AsyncStorage.setItem(QUIZ_RESULTS_KEY, JSON.stringify(results));
+        } else {
+          // Jika jawaban sama, tidak perlu menyimpan ulang
+        }
+      } else {
+        // Jika belum ada, tambahkan baru dan update skor session
+        if (session) {
+          if (answer) {
+            session.totalTrue += 1;
+          } else {
+            session.totalFalse += 1;
+          }
+          await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+        }
+
+        results.push(quizResult);
+        await AsyncStorage.setItem(QUIZ_RESULTS_KEY, JSON.stringify(results));
+      }
     } catch (error) {
       console.error("Error saving quiz result:", error);
     }
@@ -282,7 +329,7 @@ export const QuizResultHelper = {
 
       const payload = {
         answers: results,
-      }
+      };
 
       const response = await fetch(`${API_BASE_URL}/answer`, {
         method: "POST",
