@@ -2,7 +2,6 @@ import { View, Text, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useState, useEffect } from "react";
-import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -11,6 +10,7 @@ import { colorsQuiz, AnswerQuestion } from "@/data/color";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { QuizResultHelper } from "@/utils/userSession";
+import { useAudio } from "@/hooks/useAudioPlayer";
 
 export default function QuizPage() {
   const router = useRouter();
@@ -22,10 +22,7 @@ export default function QuizPage() {
 
   const currentQuestion = questions.find((q) => q.id === currentId);
 
-  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
-  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
-  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   if (!currentQuestion) {
     return (
@@ -64,9 +61,9 @@ export default function QuizPage() {
       );
 
       if (correct) {
-        trueAnswerPlayer.play();
+        playTrueAnswer();
       } else {
-        wrongAnswerPlayer.play();
+        playWrongAnswer();
       }
 
       return;

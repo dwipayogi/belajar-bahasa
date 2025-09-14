@@ -1,7 +1,6 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -9,6 +8,7 @@ import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { quizData } from "@/data/tanya";
 import { QuizResultHelper } from "@/utils/userSession";
+import { useAudio } from "@/hooks/useAudioPlayer";
 
 export default function IndonesianQuizScreen() {
   const router = useRouter();
@@ -19,10 +19,7 @@ export default function IndonesianQuizScreen() {
   const currentId = parseInt(id as string);
   const currentQuiz = quizData.find((quiz) => quiz.id === currentId);
 
-  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
-  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
-  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   if (!currentQuiz) {
     router.replace("/language");
@@ -84,9 +81,9 @@ export default function IndonesianQuizScreen() {
     );
 
     if (isCorrect) {
-      trueAnswerPlayer.play();
+      playTrueAnswer();
     } else {
-      wrongAnswerPlayer.play();
+      playWrongAnswer();
     }
 
     setShowResult(true);

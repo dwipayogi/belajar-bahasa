@@ -7,13 +7,12 @@ import {
   DropProvider,
 } from "react-native-reanimated-dnd";
 import { useRouter } from "expo-router";
-import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
+import {  QuizResultHelper } from "@/utils/userSession";
 import { ColorItem, matchingColors } from "@/data/color";
 
 interface MatchedPairs {

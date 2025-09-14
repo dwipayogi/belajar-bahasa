@@ -1,7 +1,7 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { useAudioPlayer } from "expo-audio";
+import { useAudio } from "@/hooks/useAudioPlayer";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -20,11 +20,7 @@ export default function IndonesianPracticeScreen() {
   const currentPractice = latihanData.find(
     (practice) => practice.id === currentId
   );
-
-  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
-  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
-  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   if (!currentPractice) {
     router.replace("/language");
@@ -90,9 +86,9 @@ export default function IndonesianPracticeScreen() {
     );
 
     if (isCorrect) {
-      trueAnswerPlayer.play();
+      playTrueAnswer();
     } else {
-      wrongAnswerPlayer.play();
+      playWrongAnswer();
     }
 
     setShowResult(true);

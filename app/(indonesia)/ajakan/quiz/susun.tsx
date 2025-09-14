@@ -1,8 +1,7 @@
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState, useEffect } from "react";
-import { useAudioPlayer } from "expo-audio";
-
+import { useAudio } from "@/hooks/useAudioPlayer";
 import { ExitButton } from "@/components/ui/button";
 import Container from "@/components/container";
 import { Colors } from "@/constants/Colors";
@@ -17,12 +16,7 @@ export default function SusunScreen() {
   const [availableWords, setAvailableWords] = useState<string[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [currentWordSetIndex, setCurrentWordSetIndex] = useState(0);
-
-  // nextQuestion audio removed
-  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
-  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
-  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   const currentId = parseInt(id as string);
   const currentLatihan = quizData.find((latihan) => latihan.id === currentId);
@@ -85,9 +79,9 @@ export default function SusunScreen() {
     );
 
     if (isCorrect) {
-      trueAnswerPlayer.play();
+      playTrueAnswer();
     } else {
-      wrongAnswerPlayer.play();
+      playWrongAnswer();
     }
 
     setShowResult(true);

@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { Text, View, StyleSheet, Vibration } from "react-native";
 import { useRouter } from "expo-router";
-import { useAudioPlayer } from "expo-audio";
 
 import Container from "@/components/container";
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { UserSessionManager } from "@/utils/userSession";
+import { useAudio } from "@/hooks/useAudioPlayer";
 
 export default function FinishScreen() {
   const router = useRouter();
@@ -17,8 +17,7 @@ export default function FinishScreen() {
     null
   );
 
-  const audioSource = require("@/assets/audios/finish-quiz.mp3");
-  const player = useAudioPlayer(audioSource);
+  const { playFinishQuiz } = useAudio();
 
   const handleBackToHome = () => {
     if (language === "english") {
@@ -72,7 +71,7 @@ export default function FinishScreen() {
       }
     };
     Vibration.vibrate(100);
-    player.play();
+    playFinishQuiz();
     fetchData();
   }, []);
 

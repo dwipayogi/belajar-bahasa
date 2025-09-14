@@ -1,8 +1,9 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useAudioPlayer } from "expo-audio";
+import { useAudio } from "@/hooks/useAudioPlayer";
 import AntDesign from "@expo/vector-icons/AntDesign";
 
 import Container from "@/components/container";
@@ -26,8 +27,9 @@ export default function FamilyListeningQuiz() {
 
   const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
   const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
-  const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
+  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
+
+const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   const getQuizOptions = (question: any) => {
     if (!question?.audio) return { options: [], correctAnswer: null };
@@ -81,9 +83,9 @@ export default function FamilyListeningQuiz() {
 
     if (isCorrect) {
       setScore(score + 1);
-      trueAnswerPlayer.play();
+      playTrueAnswer();
     } else {
-      wrongAnswerPlayer.play();
+      playWrongAnswer();
     }
 
     setShowResult(true);
@@ -123,8 +125,6 @@ export default function FamilyListeningQuiz() {
       </Container>
     );
   }
-
-  // nextQuestionPlayer usage removed
 
   return (
     <Container style={styles.container}>
@@ -324,6 +324,9 @@ const styles = StyleSheet.create({
   button: {
     paddingVertical: Sizes.fixMedium,
     paddingHorizontal: Sizes.fixLarge,
+    borderRadius: Sizes.fixLarge,
+    width: "100%",
+    alignItems: "center",
     justifyContent: "center",
   },
   buttonText: {

@@ -20,7 +20,7 @@ export default function NumberDetailScreen() {
   const player = useAudioPlayer(currentAudio);
 
   if (!currentNumber) {
-    router.replace("/(inggris)/numbers");
+    router.replace("/(inggris)/number");
     return null;
   }
 

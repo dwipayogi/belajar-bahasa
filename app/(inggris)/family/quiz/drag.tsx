@@ -14,7 +14,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { familyDragQuiz } from "@/data/family";
-import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
+import { QuizResultHelper } from "@/utils/userSession";
 
 interface PersonItem {
   id: string;
