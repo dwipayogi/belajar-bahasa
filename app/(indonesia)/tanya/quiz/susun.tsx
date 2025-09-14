@@ -30,7 +30,7 @@ export default function SusunScreen() {
   const currentLatihan = quizData.find((latihan) => latihan.id === currentId);
 
   if (!currentLatihan || currentLatihan.type !== "susun") {
-    router.replace("/(indonesia)/latihan/1" as any);
+    router.replace("/(indonesia)/tanya/quiz/1" as any);
     return null;
   }
 
@@ -105,7 +105,7 @@ export default function SusunScreen() {
       if (currentWordSetIndex < (currentLatihan.words?.length || 0) - 1) {
         setCurrentWordSetIndex((prev) => prev + 1);
       } else if (!isLast) {
-        router.push(`/(indonesia)/tanya/latihan/${currentId + 1}` as any);
+        router.push(`/(indonesia)/tanya/quiz/${currentId + 1}` as any);
       } else {
         router.push("/finish" as any);
       }
@@ -118,7 +118,7 @@ export default function SusunScreen() {
     if (currentWordSetIndex > 0) {
       setCurrentWordSetIndex((prev) => prev - 1);
     } else if (!isFirst) {
-      router.push(`/(indonesia)/tanya/latihan/${currentId - 1}` as any);
+      router.push(`/(indonesia)/tanya/quiz/${currentId - 1}` as any);
     }
   };
 
@@ -144,7 +144,7 @@ export default function SusunScreen() {
   return (
     <Container style={[styles.container, { backgroundColor }]}>
       <ExitButton />
-      <Text style={styles.title}>Latihan</Text>
+      <Text style={styles.title}>Quiz</Text>
       <Text style={styles.instruction}>
         Klik kotak-kotak kata di bawah untuk menyusun kalimat.
       </Text>
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "Sniglet-ExtraBold",
-    fontSize: Sizes.small,
+    fontSize: Sizes.medium,
     color: Colors.White,
     marginBottom: Sizes.fixMedium,
   },

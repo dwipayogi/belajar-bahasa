@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "Sniglet-ExtraBold",
-    fontSize: Sizes.small,
+    fontSize: Sizes.medium,
     color: Colors.White,
     marginBottom: Sizes.fixMedium,
   },

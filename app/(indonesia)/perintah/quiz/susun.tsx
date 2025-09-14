@@ -105,7 +105,7 @@ export default function SusunScreen() {
       if (currentWordSetIndex < (currentLatihan.words?.length || 0) - 1) {
         setCurrentWordSetIndex((prev) => prev + 1);
       } else if (!isLast) {
-        router.push(`/(indonesia)/perintah/latihan/${currentId + 1}` as any);
+        router.push(`/(indonesia)/perintah/quiz/${currentId + 1}` as any);
       } else {
         router.push("/finish" as any);
       }
@@ -118,7 +118,7 @@ export default function SusunScreen() {
     if (currentWordSetIndex > 0) {
       setCurrentWordSetIndex((prev) => prev - 1);
     } else if (!isFirst) {
-      router.push(`/(indonesia)/perintah/latihan/${currentId - 1}` as any);
+      router.push(`/(indonesia)/perintah/quiz/${currentId - 1}` as any);
     }
   };
 
@@ -144,7 +144,7 @@ export default function SusunScreen() {
   return (
     <Container style={[styles.container, { backgroundColor }]}>
       <ExitButton />
-      <Text style={styles.title}>Latihan</Text>
+      <Text style={styles.title}>Quiz</Text>
       <Text style={styles.instruction}>
         Klik kotak-kotak kata di bawah untuk menyusun kalimat.
       </Text>

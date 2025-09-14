@@ -146,7 +146,7 @@ export default function SusunScreen() {
   return (
     <Container style={[styles.container, { backgroundColor }]}>
       <ExitButton />
-      <Text style={styles.title}>Latihan {currentId}</Text>
+      <Text style={styles.title}>Latihan</Text>
 
       <View style={styles.contentContainer}>
         <Text style={styles.question}>{currentLatihan.question}</Text>
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "Sniglet-ExtraBold",
-    fontSize: Sizes.small,
+    fontSize: Sizes.medium,
     color: Colors.White,
     marginBottom: Sizes.fixMedium,
   },

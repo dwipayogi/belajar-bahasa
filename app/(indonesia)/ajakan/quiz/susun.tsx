@@ -32,7 +32,7 @@ export default function SusunScreen() {
   );
 
   if (!currentLatihan || currentLatihan.type !== "susun") {
-    router.replace("/(indonesia)/latihan/1" as any);
+    router.replace("/(indonesia)/ajakan/quiz/1" as any);
     return null;
   }
 
@@ -107,7 +107,7 @@ export default function SusunScreen() {
       if (currentWordSetIndex < (currentLatihan.words?.length || 0) - 1) {
         setCurrentWordSetIndex((prev) => prev + 1);
       } else if (!isLast) {
-        router.push(`/(indonesia)/ajakan/latihan/${currentId + 1}` as any);
+        router.push(`/(indonesia)/ajakan/quiz/${currentId + 1}` as any);
       } else {
         router.push("/finish" as any);
       }
@@ -120,7 +120,7 @@ export default function SusunScreen() {
     if (currentWordSetIndex > 0) {
       setCurrentWordSetIndex((prev) => prev - 1);
     } else if (!isFirst) {
-      router.push(`/(indonesia)/ajakan/latihan/${currentId - 1}` as any);
+      router.push(`/(indonesia)/ajakan/quiz/${currentId - 1}` as any);
     }
   };
 
@@ -146,7 +146,7 @@ export default function SusunScreen() {
   return (
     <Container style={[styles.container, { backgroundColor }]}>
       <ExitButton />
-      <Text style={styles.title}>Latihan {currentId}</Text>
+      <Text style={styles.title}>Quiz</Text>
 
       <View style={styles.contentContainer}>
         <Text style={styles.question}>{currentLatihan.question}</Text>
@@ -268,7 +268,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: "Sniglet-ExtraBold",
-    fontSize: Sizes.small,
+    fontSize: Sizes.medium,
     color: Colors.White,
     marginBottom: Sizes.fixMedium,
   },
