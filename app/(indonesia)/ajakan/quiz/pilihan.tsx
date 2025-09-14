@@ -163,7 +163,7 @@ export default function IndonesianQuizScreen() {
 
       <View style={styles.buttonContainer}>
         <Button
-          title={showResult ? (isLast ? "Selesai" : "Selanjutnya") : "Submit"}
+          title={showResult ? (isLast ? "Selesai" : "Lanjut") : "Kirim"}
           textColor={Colors.White}
           style={[
             styles.button,

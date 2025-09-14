@@ -30,6 +30,68 @@ interface ApiResponse {
   error?: string;
 }
 
+const TRANSLATIONS: Record<string, Record<string, string>> = {
+  en: {
+    title: "Dashboard",
+    languagePrefix: "Language • ",
+    selectLanguage: "Select a language",
+    refresh: "Refresh",
+    loading: "Loading...",
+    loadingDashboard: "Loading dashboard...",
+    noUsers: "No users found",
+    noUsersSub: "Try refreshing or pick another language.",
+    totalUsers: "Total Users",
+    exit: "Exit",
+    errorTitle: "Error",
+    fetchError: "Failed to fetch users",
+    networkError: "Network error occurred",
+    // added header keys
+    headerRank: "#",
+    headerUser: "User",
+    headerCorrect: "Correct",
+    headerWrong: "Wrong",
+    headerTotal: "Total",
+    headerScore: "Score",
+  },
+  id: {
+    title: "Dasbor",
+    languagePrefix: "Bahasa • ",
+    selectLanguage: "Pilih bahasa",
+    refresh: "Segarkan",
+    loading: "Memuat...",
+    loadingDashboard: "Memuat dashboard...",
+    noUsers: "Tidak ada pengguna",
+    noUsersSub: "Coba segarkan atau pilih bahasa lain.",
+    totalUsers: "Total Pengguna",
+    exit: "Keluar",
+    errorTitle: "Kesalahan",
+    fetchError: "Gagal mengambil pengguna",
+    networkError: "Terjadi kesalahan jaringan",
+    // added header keys
+    headerRank: "#",
+    headerUser: "Pengguna",
+    headerCorrect: "Benar",
+    headerWrong: "Salah",
+    headerTotal: "Total",
+    headerScore: "Skor",
+  },
+};
+
+const determineLocale = (lang?: string) => {
+  if (!lang) return "en";
+  const l = lang.toLowerCase();
+  if (
+    l.includes("ind") ||
+    l.includes("id") ||
+    l.includes("indo") ||
+    l.includes("bahasa")
+  )
+    return "id";
+  if (l.includes("eng") || l.includes("en") || l.includes("english"))
+    return "en";
+  return "en";
+};
+
 const Dashboard = () => {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,20 +103,28 @@ const Dashboard = () => {
 
   const fetchUsers = async () => {
     try {
-      const language = await AsyncStorage.getItem("language");
-      setLanguage(language || "");
+      const savedLang = await AsyncStorage.getItem("language");
+      setLanguage(savedLang || "");
+      const localeKey = determineLocale(savedLang || "");
+      const tLocal = (key: string) =>
+        TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
+
       const response = await fetch(
-        `https://isolab-ft-uny.space/api/users/language/${language}`
+        `https://isolab-ft-uny.space/api/users/language/${savedLang}`
       );
       const result: ApiResponse = await response.json();
 
       if (result.success && result.data) {
         setUsers(result.data);
       } else {
-        Alert.alert("Error", result.error || "Failed to fetch users");
+        Alert.alert(tLocal("errorTitle"), result.error || tLocal("fetchError"));
       }
     } catch (error) {
-      Alert.alert("Error", "Network error occurred");
+      // use local translator if possible, fallback to English
+      const localeKey = determineLocale(language);
+      const tLocal = (key: string) =>
+        TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
+      Alert.alert(tLocal("errorTitle"), tLocal("networkError"));
       console.error("Fetch error:", error);
     } finally {
       setLoading(false);
@@ -77,14 +147,19 @@ const Dashboard = () => {
     return `${index + 1}`;
   };
 
-  const renderTableHeader = () => (
+  // modified: accept translator function t
+  const renderTableHeader = (t: (key: string) => string) => (
     <View style={styles.tableRowHeader}>
-      <Text style={[styles.tableCellHeader, { flex: 0.8 }]}>#</Text>
-      <Text style={[styles.tableCellHeader, { flex: 2 }]}>User</Text>
-      <Text style={[styles.tableCellHeader]}>Correct</Text>
-      <Text style={[styles.tableCellHeader]}>Wrong</Text>
-      <Text style={[styles.tableCellHeader]}>Total</Text>
-      <Text style={[styles.tableCellHeader]}>Score</Text>
+      <Text style={[styles.tableCellHeader, { flex: 0.8 }]}>
+        {t("headerRank")}
+      </Text>
+      <Text style={[styles.tableCellHeader, { flex: 2 }]}>
+        {t("headerUser")}
+      </Text>
+      <Text style={[styles.tableCellHeader]}>{t("headerCorrect")}</Text>
+      <Text style={[styles.tableCellHeader]}>{t("headerWrong")}</Text>
+      <Text style={[styles.tableCellHeader]}>{t("headerTotal")}</Text>
+      <Text style={[styles.tableCellHeader]}>{t("headerScore")}</Text>
     </View>
   );
 
@@ -128,11 +203,16 @@ const Dashboard = () => {
     );
   };
 
+  // determine translator for render (based on state)
+  const locale = determineLocale(language);
+  const t = (key: string) =>
+    TRANSLATIONS[locale][key] || TRANSLATIONS.en[key] || key;
+
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
         <ActivityIndicator size="large" color={Colors.LightBlue} />
-        <Text style={styles.loadingText}>Memuat dashboard...</Text>
+        <Text style={styles.loadingText}>{t("loadingDashboard")}</Text>
       </View>
     );
   }
@@ -147,9 +227,11 @@ const Dashboard = () => {
 
       <View style={styles.headerContainer}>
         <View>
-          <Text style={styles.title}>Dashboard</Text>
+          <Text style={styles.title}>{t("title")}</Text>
           <Text style={styles.languageText}>
-            {language ? `Language • ${language}` : "Select a language"}
+            {language
+              ? `${t("languagePrefix")}${language}`
+              : t("selectLanguage")}
           </Text>
         </View>
 
@@ -159,23 +241,21 @@ const Dashboard = () => {
           disabled={loading}
         >
           <Text style={styles.refreshButtonText}>
-            {loading ? "Loading..." : "Refresh"}
+            {loading ? t("loading") : t("refresh")}
           </Text>
         </TouchableOpacity>
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={styles.table}>
-          {renderTableHeader()}
+          {renderTableHeader(t)}
           {users.length > 0 ? (
             users.map(renderTableRow)
           ) : (
             <View style={styles.noDataContainer}>
               <Text style={styles.noDataEmoji}>📭</Text>
-              <Text style={styles.noDataText}>No users found</Text>
-              <Text style={styles.noDataSub}>
-                Try refreshing or pick another language.
-              </Text>
+              <Text style={styles.noDataText}>{t("noUsers")}</Text>
+              <Text style={styles.noDataSub}>{t("noUsersSub")}</Text>
             </View>
           )}
         </View>
@@ -183,12 +263,14 @@ const Dashboard = () => {
 
       <View style={styles.statsContainer}>
         <View style={styles.statsRow}>
-          <Text style={styles.statsText}>Total Users: {users.length}</Text>
+          <Text style={styles.statsText}>{`${t("totalUsers")}: ${
+            users.length
+          }`}</Text>
           <TouchableOpacity
             style={styles.exitButton}
             onPress={() => router.push("/")}
           >
-            <Text style={styles.exitButtonText}>Exit</Text>
+            <Text style={styles.exitButtonText}>{t("exit")}</Text>
           </TouchableOpacity>
         </View>
       </View>

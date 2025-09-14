@@ -176,14 +176,14 @@ export default function IndonesianPracticeScreen() {
       <View style={styles.buttonContainer}>
         {!isFirst && (
           <Button
-            title="Sebelumnya"
+            title="Kembali"
             textColor={Colors.White}
             style={[styles.button, { backgroundColor: previousPageColor }]}
             onPress={handlePrevious}
           />
         )}
         <Button
-          title={showResult ? (isLast ? "Selesai" : "Selanjutnya") : "Submit"}
+          title={showResult ? (isLast ? "Selesai" : "Lanjut") : "Kirim"}
           textColor={Colors.White}
           style={[
             styles.button,
