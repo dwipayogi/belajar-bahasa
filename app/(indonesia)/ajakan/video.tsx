@@ -14,12 +14,10 @@ export default function VideoScreen() {
   const router = useRouter();
   const playerRef = useRef<VideoPlayer | null>(null);
 
-  // Get the ajakan video directly (first video in the array)
   const ajakanVideo = videoMateri.find(
     (video) => video.title === "Kalimat Ajakan"
   );
 
-  // If ajakan video not found, show error
   if (!ajakanVideo) {
     return (
       <Container style={styles.container}>
@@ -46,18 +44,15 @@ export default function VideoScreen() {
     isPlaying: player.playing,
   });
 
-  // Cleanup function to safely pause video
   const safelyPauseVideo = useCallback(() => {
     try {
       if (playerRef.current && typeof playerRef.current.pause === "function") {
         playerRef.current.pause();
       }
     } catch (error) {
-      // Silently handle the error if player is already released
     }
   }, []);
 
-  // Pause video when user navigates away from this screen
   useFocusEffect(
     useCallback(() => {
       return () => {
@@ -66,7 +61,6 @@ export default function VideoScreen() {
     }, [safelyPauseVideo])
   );
 
-  // Cleanup when component unmounts
   useEffect(() => {
     return () => {
       safelyPauseVideo();
@@ -131,7 +125,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   title: {
-    fontSize: 28,
+    fontSize: Sizes.small,
     textAlign: "center",
     marginBottom: Sizes.fixMedium,
     fontFamily: "Sniglet-ExtraBold",
@@ -150,16 +144,6 @@ const styles = StyleSheet.create({
   placeholderText: {
     fontSize: 18,
     color: Colors.White,
-    fontFamily: "Sniglet-Regular",
-  },
-  scrollView: {
-    flex: 1,
-    width: "100%",
-    paddingHorizontal: Sizes.fixMedium,
-  },
-  description: {
-    fontSize: 24,
-    textAlign: "justify",
     fontFamily: "Sniglet-Regular",
   },
   buttonContainer: {

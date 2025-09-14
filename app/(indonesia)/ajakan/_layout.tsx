@@ -1,6 +1,6 @@
 import { Stack } from "expo-router/stack";
 
-export default function IndonesiaLayout() {
+export default function AjakanLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" options={{ headerShown: false }} />

@@ -6,7 +6,7 @@ export default function AjakanIndex() {
     <Tujuan
       title="Tujuan: Mengenal dan membuat kalimat ajakan"
       buttonTitle="Mulai Belajar"
-      navigationPath="/(indonesia)/ajakan/video"
+      navigationPath="/(indonesia)/ajakan/materi"
       buttonColor={Colors.Purple}
     />
   );
