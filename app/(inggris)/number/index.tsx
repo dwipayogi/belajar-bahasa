@@ -6,7 +6,7 @@ export default function AjakanIndex() {
     <Tujuan
       title="Tujuan: Siswa dapat memahami angka dalam bahasa Inggris"
       buttonTitle="Mulai Belajar"
-      navigationPath="/(inggris)/number/1"
+      navigationPath="/(inggris)/number/0"
       buttonColor={Colors.Purple}
     />
   );
