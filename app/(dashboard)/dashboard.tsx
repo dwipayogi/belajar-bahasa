@@ -41,7 +41,7 @@ const Dashboard = () => {
     try {
       const language = await AsyncStorage.getItem("language");
       const response = await fetch(
-        `http://localhost:3000/api/users/language/${language}`
+        `https://isolab-ft-uny.space/api/users/language/${language}`
       );
       const result: ApiResponse = await response.json();
 

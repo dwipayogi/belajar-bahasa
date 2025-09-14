@@ -52,7 +52,7 @@ export interface QuizResult {
 }
 
 // Konfigurasi API
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "https://isolab-ft-uny.space/api";
 
 // Key utama untuk AsyncStorage
 const USER_SESSION_KEY = "userSession";
