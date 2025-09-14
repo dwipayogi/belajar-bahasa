@@ -49,6 +49,7 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     textAlign: "center",
     marginBottom: Sizes.fixMedium,
+    width: "100%",
   },
   button: {
     marginTop: Sizes.fixLarge,

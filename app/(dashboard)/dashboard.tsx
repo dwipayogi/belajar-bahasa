@@ -45,8 +45,7 @@ const TRANSLATIONS: Record<string, Record<string, string>> = {
     errorTitle: "Error",
     fetchError: "Failed to fetch users",
     networkError: "Network error occurred",
-    // added header keys
-    headerRank: "#",
+    headerRank: "Number",
     headerUser: "User",
     headerCorrect: "Correct",
     headerWrong: "Wrong",
@@ -67,8 +66,8 @@ const TRANSLATIONS: Record<string, Record<string, string>> = {
     errorTitle: "Kesalahan",
     fetchError: "Gagal mengambil pengguna",
     networkError: "Terjadi kesalahan jaringan",
-    // added header keys
-    headerRank: "#",
+    // changed header keys
+    headerRank: "Nomor",
     headerUser: "Pengguna",
     headerCorrect: "Benar",
     headerWrong: "Salah",
@@ -139,11 +138,8 @@ const Dashboard = () => {
     return (parts[0][0] + parts[1][0]).toUpperCase();
   };
 
-  // helper: medal for top 3
+  // helper: medal for top 3 -> now always return plain number
   const getMedal = (index: number) => {
-    if (index === 0) return "🥇";
-    if (index === 1) return "🥈";
-    if (index === 2) return "🥉";
     return `${index + 1}`;
   };
 

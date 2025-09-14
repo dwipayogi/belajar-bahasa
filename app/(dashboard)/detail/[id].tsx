@@ -26,20 +26,17 @@ interface Answer {
   answer: boolean;
   createdAt: string;
 }
-
 interface UserDetail {
   userId: string;
   username: string;
   totalAnswers: number;
   answers: Answer[];
 }
-
 interface ApiResponse {
   success: boolean;
   data?: UserDetail;
   error?: string;
 }
-
 const TRANSLATIONS: Record<string, Record<string, string>> = {
   en: {
     loadingDetails: "Loading user details...",
@@ -84,7 +81,6 @@ const TRANSLATIONS: Record<string, Record<string, string>> = {
     statusWrong: "✗ Salah",
   },
 };
-
 const determineLocale = (lang?: string) => {
   if (!lang) return "en";
   const l = lang.toLowerCase();
@@ -99,22 +95,18 @@ const determineLocale = (lang?: string) => {
     return "en";
   return "en";
 };
-
 const UserDetailPage = () => {
   const { id } = useLocalSearchParams();
   const [userDetail, setUserDetail] = useState<UserDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [language, setLanguage] = useState<string>("");
-
   useEffect(() => {
     if (id) {
       fetchUserDetail();
     }
   }, [id]);
-
   const formatDate = (dateString: string, localeKey: string) => {
     const date = new Date(dateString);
-
     const days_en = [
       "Sunday",
       "Monday",
@@ -138,7 +130,6 @@ const UserDetailPage = () => {
       "November",
       "December",
     ];
-
     const days_id = [
       "Minggu",
       "Senin",
@@ -162,20 +153,16 @@ const UserDetailPage = () => {
       "November",
       "Desember",
     ];
-
     const days = localeKey === "id" ? days_id : days_en;
     const months = localeKey === "id" ? months_id : months_en;
-
     const dayName = days[date.getDay()];
     const day = date.getDate();
     const monthName = months[date.getMonth()];
     const year = date.getFullYear();
     const hours = date.getHours().toString().padStart(2, "0");
     const minutes = date.getMinutes().toString().padStart(2, "0");
-
     return `${dayName}, ${day} ${monthName} ${year} ${hours}:${minutes}`;
   };
-
   const fetchUserDetail = async () => {
     try {
       const savedLang = await AsyncStorage.getItem("language");
@@ -183,12 +170,10 @@ const UserDetailPage = () => {
       const localeKey = determineLocale(savedLang || "");
       const tLocal = (key: string) =>
         TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
-
       const response = await fetch(
         `https://isolab-ft-uny.space/api/users/${id}/answers`
       );
       const result: ApiResponse = await response.json();
-
       if (result.success && result.data) {
         setUserDetail(result.data);
       } else {
@@ -204,7 +189,6 @@ const UserDetailPage = () => {
       setLoading(false);
     }
   };
-
   const renderAnswerCard = (answer: Answer, index: number) => (
     <View key={answer.id} style={styles.answerCard}>
       <View style={styles.cardHeader}>
@@ -246,7 +230,6 @@ const UserDetailPage = () => {
       </View>
     </View>
   );
-
   const getStatistics = () => {
     if (!userDetail) return { correct: 0, wrong: 0, percentage: 0 };
 
@@ -256,11 +239,8 @@ const UserDetailPage = () => {
       userDetail.totalAnswers > 0
         ? (correct / userDetail.totalAnswers) * 100
         : 0;
-
     return { correct, wrong, percentage };
   };
-
-  // translator for render
   const locale = determineLocale(language);
   const t = (key: string) =>
     TRANSLATIONS[locale][key] || TRANSLATIONS.en[key] || key;
@@ -287,9 +267,7 @@ const UserDetailPage = () => {
       </View>
     );
   }
-
   const stats = getStatistics();
-
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.container}>

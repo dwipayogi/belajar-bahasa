@@ -24,11 +24,8 @@ export default function QuizPage() {
 
   const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
   const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
-
   const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
   const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
-  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
 
   if (!currentQuestion) {
     return (
@@ -79,16 +76,13 @@ export default function QuizPage() {
     const hasNextQuestion = questions.find((q) => q.id === nextQuestionId);
 
     if (hasNextQuestion) {
-      nextQuestionPlayer.play();
       router.push(`/(inggris)/color/quiz/answer/${nextQuestionId}`);
     } else {
       router.push("/(inggris)/color/quiz/drag");
     }
   };
 
-  useEffect(() => {
-    nextQuestionPlayer.play();
-  }, []);
+  // nextQuestionPlayer usage removed
 
   return (
     <Container style={styles.container}>

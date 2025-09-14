@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Text, StyleSheet, Alert } from "react-native";
 import { useRouter } from "expo-router";
-
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
 import { Button } from "@/components/ui/button";
@@ -13,29 +12,27 @@ export default function GuruScreen() {
   const [username, setName] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
   async function handleLogin() {
     if (!username.trim()) {
       Alert.alert("Error", "Nama tidak boleh kosong");
       return;
     }
-
     if (!password.trim()) {
       Alert.alert("Error", "Password tidak boleh kosong");
       return;
     }
-
     setIsLoading(true);
-
     try {
-      let response = await fetch(`https://isolab-ft-uny.space/api/users/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ username, password }),
-      });
-
+      let response = await fetch(
+        `https://isolab-ft-uny.space/api/users/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ username, password }),
+        }
+      );
       if (response.ok) {
         router.push("/(dashboard)/language");
       } else {
@@ -47,7 +44,6 @@ export default function GuruScreen() {
       setIsLoading(false);
     }
   }
-
   return (
     <Container style={styles.container}>
       <Text style={styles.title}>Login</Text>

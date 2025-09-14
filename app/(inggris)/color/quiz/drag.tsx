@@ -32,8 +32,7 @@ export default function ColorMatchingGame() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [usedItems, setUsedItems] = useState<Set<string>>(new Set());
 
-  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
-  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
+  // nextQuestion audio removed
 
   const shuffleArray = (array: ColorItem[]) => {
     const shuffled = [...array];
@@ -111,9 +110,7 @@ export default function ColorMatchingGame() {
     }
   };
 
-  useEffect(() => {
-    nextQuestionPlayer.play();
-  }, []);
+  useEffect(() => {}, []);
 
   const isAllColorsDropped = () => {
     return Object.keys(droppedPairs).length === colors.length;

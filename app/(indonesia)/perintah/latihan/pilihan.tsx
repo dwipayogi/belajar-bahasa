@@ -23,11 +23,8 @@ export default function IndonesianPracticeScreen() {
 
   const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
   const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
-
   const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
   const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
-  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
 
   if (!currentPractice) {
     router.replace("/language");
@@ -66,7 +63,6 @@ export default function IndonesianPracticeScreen() {
   const handleNext = () => {
     if (showResult) {
       if (!isLast) {
-        nextQuestionPlayer.play();
         router.push(`/(indonesia)/perintah/latihan/${currentId + 1}` as any);
       } else {
         router.push("/finish" as any);

@@ -18,8 +18,7 @@ export default function SusunScreen() {
   const [showResult, setShowResult] = useState(false);
   const [currentWordSetIndex, setCurrentWordSetIndex] = useState(0);
 
-  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
-  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
+  // nextQuestion audio removed
 
   const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
   const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
@@ -58,7 +57,6 @@ export default function SusunScreen() {
       setAvailableWords(words.sort(() => Math.random() - 0.5));
       setArrangedWords([]);
       setShowResult(false);
-      nextQuestionPlayer.play();
     }
   }, [currentWordSetIndex, currentLatihan]);
 
@@ -400,7 +398,7 @@ const styles = StyleSheet.create({
     color: "#F44336",
   },
   correctAnswerText: {
-    fontSize: Sizes.xSmall,
+    fontSize: Sizes.xSmall / 1.2,
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
     textAlign: "center",

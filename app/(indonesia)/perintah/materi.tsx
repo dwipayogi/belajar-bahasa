@@ -22,7 +22,7 @@ export default function MateriScreen() {
             -kan, dan -i
             {"\n"}
             {"\n"}
-            Kalimat perintah diakhiri dengan tanda seru (.){"\n"}
+            Kalimat perintah diakhiri dengan tanda seru (!){"\n"}
             {"\n"}
             Contoh kalimat perintah:{"\n"}
             1. Bacalah buku itu!{"\n"}

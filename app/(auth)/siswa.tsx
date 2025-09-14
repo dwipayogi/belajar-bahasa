@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Alert, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
-
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
 import { Button } from "@/components/ui/button";
@@ -13,28 +12,18 @@ export default function SiswaScreen() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
   async function handleLogin() {
     if (!name.trim()) {
       Alert.alert("Nama tidak boleh kosong");
       return;
     }
-
     setIsLoading(true);
-
     try {
-      // Inisialisasi session baru dengan role siswa
       await UserSessionManager.initializeSession(name, "siswa");
-
-      // Coba login ke server (opsional)
       const connected = await UserSessionManager.loginToServer(name);
-
       if (connected) {
-        // Sinkronisasi data yang pending
         await UserSessionManager.syncPendingResults();
       }
-
-      // Redirect ke language selection
       router.push("/language");
     } catch (error) {
       Alert.alert("Error", "Terjadi kesalahan saat login. Silakan coba lagi.");
@@ -42,7 +31,6 @@ export default function SiswaScreen() {
       setIsLoading(false);
     }
   }
-
   return (
     <Container style={styles.container}>
       <Text style={styles.title}>Siapa namamu?</Text>

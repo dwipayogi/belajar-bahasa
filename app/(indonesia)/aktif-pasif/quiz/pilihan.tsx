@@ -21,11 +21,8 @@ export default function IndonesianQuizScreen() {
 
   const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
   const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
-
   const trueAnswerPlayer = useAudioPlayer(trueAnswerAudio);
   const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
-  const nextQuestionPlayer = useAudioPlayer(nextQuestionAudio);
 
   if (!currentQuiz) {
     router.replace("/language");
@@ -60,7 +57,6 @@ export default function IndonesianQuizScreen() {
   const handleNext = () => {
     if (showResult) {
       if (!isLast) {
-        nextQuestionPlayer.play();
         router.push(`/(indonesia)/aktif-pasif/quiz/${currentId + 1}` as any);
       } else {
         router.push("/finish" as any);
