@@ -33,7 +33,7 @@ export default function EnglishScreen() {
         <TouchableOpacity
           style={[styles.button, styles.buttonNumber]}
           onPress={() => {
-            router.push("/(inggris)/numbers");
+            router.push("/(inggris)/number");
           }}
         >
           <Image
@@ -45,7 +45,7 @@ export default function EnglishScreen() {
         <TouchableOpacity
           style={[styles.button, styles.buttonColor]}
           onPress={() => {
-            router.push("/(inggris)/colors");
+            router.push("/(inggris)/color");
           }}
         >
           <Image
@@ -57,7 +57,7 @@ export default function EnglishScreen() {
         <TouchableOpacity
           style={[styles.button, styles.buttonFamily]}
           onPress={() => {
-            router.push("/(inggris)/family/1");
+            router.push("/(inggris)/family");
           }}
         >
           <Image

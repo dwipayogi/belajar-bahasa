@@ -5,7 +5,7 @@ export default function AjakanQuiz() {
   return (
     <Tujuan
       title="Kerjakan kuis untuk menguji pemahamanmu tentang kalimat ajakan"
-      buttonTitle="Mulai Kerjakan"
+      buttonTitle="Kerjakan"
       navigationPath="/(indonesia)/ajakan/quiz/1"
       buttonColor={Colors.Purple}
     />

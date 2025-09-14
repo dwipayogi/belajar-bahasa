@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
     marginBottom: Sizes.fixMedium,
   },
   image: {
-    width: 120,
-    height: 120,
+    width: Sizes.medium * 1.2,
+    height: Sizes.medium * 1.2,
     resizeMode: "contain",
     margin: Sizes.fixSmall,
   },

@@ -94,7 +94,7 @@ export default function FinishScreen() {
         </Text>
       </View>
       <Button
-        title="Kembali ke Beranda"
+        title="Selesai"
         textColor={Colors.White}
         onPress={handleBackToHome}
         style={styles.button}

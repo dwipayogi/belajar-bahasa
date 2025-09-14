@@ -71,37 +71,37 @@ export const numbers = [
     image: require("@/assets/images/icon/book.svg"),
     audio: require("@/assets/audios/Eight.m4a"),
   },
-  // {
-  //   id: 9,
-  //   title: "Nine",
-  //   pronounced: "(nain)",
-  //   subtitle: "9",
-  //   image: require("@/assets/images/icon/book.svg"),
-  //   audio: require("@/assets/audios/Nine.m4a"),
-  // },
-  // {
-  //   id: 10,
-  //   title: "Ten",
-  //   pronounced: "(ten)",
-  //   subtitle: "10",
-  //   image: require("@/assets/images/icon/backpack.svg"),
-  //   audio: require("@/assets/audios/Ten.m4a"),
-  // },
+  {
+    id: 9,
+    title: "Nine",
+    pronounced: "(nain)",
+    subtitle: "9",
+    image: require("@/assets/images/icon/book.svg"),
+    audio: require("@/assets/audios/Nine.m4a"),
+  },
+  {
+    id: 10,
+    title: "Ten",
+    pronounced: "(ten)",
+    subtitle: "10",
+    image: require("@/assets/images/icon/backpack.svg"),
+    audio: require("@/assets/audios/Ten.m4a"),
+  },
 ];
 
 export const numbersQuiz = [
   {
     id: 1,
-    title: "Three",
-    question: [2, 3, 4, 5],
+    title: "Eight",
+    question: [2, 4, 6, 8],
     answer: 3,
     image: [require("@/assets/images/icon/book.svg")],
   },
   {
     id: 2,
-    title: "Seven",
-    question: [6, 7, 8, 9],
-    answer: 7,
+    title: "Two",
+    question: [1, 2, 3, 4],
+    answer: 1,
     image: [require("@/assets/images/icon/backpack.svg")],
   },
   {
@@ -110,5 +110,12 @@ export const numbersQuiz = [
     question: [3, 4, 5, 6],
     answer: 5,
     image: [require("@/assets/images/icon/eraser.svg")],
+  },
+  {
+    id: 4,
+    title: "Seven",
+    question: [1, 2, 3, 7],
+    answer: 7,
+    image: [require("@/assets/images/icon/numbers.svg")],
   }
 ];

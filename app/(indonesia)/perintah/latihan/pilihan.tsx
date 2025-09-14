@@ -176,14 +176,14 @@ export default function IndonesianPracticeScreen() {
       <View style={styles.buttonContainer}>
         {!isFirst && (
           <Button
-            title="Sebelumnya"
+            title="Kembali"
             textColor={Colors.White}
             style={[styles.button, { backgroundColor: previousPageColor }]}
             onPress={handlePrevious}
           />
         )}
         <Button
-          title={showResult ? (isLast ? "Selesai" : "Selanjutnya") : "Submit"}
+          title={showResult ? (isLast ? "Selesai" : "Lanjut") : "Kirim"}
           textColor={Colors.White}
           style={[
             styles.button,
@@ -228,7 +228,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.small / 1.2,
     color: Colors.White,
     textAlign: "center",
-    lineHeight: Sizes.small * 1.5,
   },
   optionsContainer: {
     width: "100%",
@@ -250,7 +249,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.xSmall,
     color: Colors.White,
     textAlign: "center", // Center-align text
-    lineHeight: Sizes.xSmall * 1.4,
   },
   buttonContainer: {
     flexDirection: "row",

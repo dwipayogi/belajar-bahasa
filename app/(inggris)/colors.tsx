@@ -5,7 +5,7 @@ export default function NumbersScreen() {
   const router = useRouter();
 
   useEffect(() => {
-    router.replace("/(inggris)/color/1" as any);
+    router.replace("/(inggris)/color" as any);
   }, []);
 
   return null;

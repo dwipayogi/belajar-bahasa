@@ -183,7 +183,7 @@ export default function NumberQuizScreen() {
           />
         )}
         <Button
-          title={showResult ? (isLast ? "Finish Quiz" : "Next") : "Submit"}
+          title={showResult ? (isLast ? "Finish" : "Next") : "Submit"}
           textColor={Colors.White}
           style={[
             styles.button,

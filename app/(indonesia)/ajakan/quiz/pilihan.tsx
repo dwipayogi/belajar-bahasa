@@ -214,7 +214,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.small / 1.2,
     color: Colors.White,
     textAlign: "center",
-    lineHeight: Sizes.small * 1.5,
   },
   optionsContainer: {
     width: "100%",
@@ -236,7 +235,6 @@ const styles = StyleSheet.create({
     fontSize: Sizes.xSmall,
     color: Colors.White,
     textAlign: "center", // Center-align text
-    lineHeight: Sizes.xSmall * 1.4,
   },
   buttonContainer: {
     flexDirection: "row",
