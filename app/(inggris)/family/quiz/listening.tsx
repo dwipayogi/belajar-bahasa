@@ -11,7 +11,7 @@ import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 import { family, familyQuiz } from "@/data/family";
-import { UserSessionManager, QuizResultHelper } from "@/utils/userSession";
+import { QuizResultHelper } from "@/utils/userSession";
 
 export default function FamilyListeningQuiz() {
   const router = useRouter();
@@ -24,10 +24,6 @@ export default function FamilyListeningQuiz() {
   const listeningQuestions = familyQuiz.filter((q) => q.type === "listening");
   const currentQuestion = listeningQuestions[currentQuestionIndex];
   const player = useAudioPlayer(currentQuestion?.audio);
-
-  const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
-  const wrongAnswerAudio = require("@/assets/audios/wrong-answer.mp3");
-  const nextQuestionAudio = require("@/assets/audios/next-question.mp3");
 
 const { playTrueAnswer, playWrongAnswer } = useAudio();
 

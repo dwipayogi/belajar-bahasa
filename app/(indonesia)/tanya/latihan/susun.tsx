@@ -76,6 +76,12 @@ export default function SusunScreen() {
     const userAnswer = arrangedWords.join(" ").toLowerCase();
     const correctAnswer = currentWordSet?.answer.toLowerCase();
     const isCorrect = userAnswer === correctAnswer;
+    
+    if (isCorrect) {
+      playTrueAnswer();
+    } else {
+      playWrongAnswer();
+    }
 
     // Simpan hasil latihan menggunakan QuizResultHelper
     await QuizResultHelper.saveAndSyncQuizResult(
@@ -86,12 +92,6 @@ export default function SusunScreen() {
       currentId,
       isCorrect
     );
-
-    if (isCorrect) {
-      playTrueAnswer();
-    } else {
-      playWrongAnswer();
-    }
 
     setShowResult(true);
   };

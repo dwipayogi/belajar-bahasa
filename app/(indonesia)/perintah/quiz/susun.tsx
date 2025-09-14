@@ -71,6 +71,12 @@ const { playTrueAnswer, playWrongAnswer } = useAudio();
     const correctAnswer = currentWordSet?.answer.toLowerCase();
     const isCorrect = userAnswer === correctAnswer;
 
+    if (isCorrect) {
+      playTrueAnswer();
+    } else {
+      playWrongAnswer();
+    }
+
     await QuizResultHelper.saveAndSyncQuizResult(
       "Indonesia",
       "Quiz",
@@ -79,12 +85,6 @@ const { playTrueAnswer, playWrongAnswer } = useAudio();
       currentId,
       isCorrect
     );
-
-    if (isCorrect) {
-      playTrueAnswer();
-    } else {
-      playWrongAnswer();
-    }
 
     setShowResult(true);
   };

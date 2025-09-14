@@ -1,64 +1,72 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-// Tipe data untuk session pengguna (disesuaikan dengan API)
+// Tipe data untuk session pengguna
 export interface UserSession {
   id: string; // UUID dari server
-  username: string; // sebelumnya 'name'
+  username: string;
   role: "siswa" | "guru";
-  currentLanguage: "indonesia" | "english"; // bahasa yang sedang dipilih
+  currentLanguage: "indonesia" | "english";
   session: {
     indo: number;
     english: number;
   };
-  totalTrue: number; // sebelumnya 'trueCount'
-  totalFalse: number; // sebelumnya 'falseCount'
+  totalTrue: number;
+  totalFalse: number;
   lastActivity: string; // ISO timestamp
   isLoggedIn: boolean; // status login ke server
 }
 
-// Tipe untuk questionType berdasarkan bahasa (disesuaikan dengan API)
+// Tipe untuk questionType berdasarkan bahasa
 export type QuestionType =
-  | "Choice" // English, Indonesia
-  | "Drag_n_Drop" // English, Indonesia (disesuaikan dengan API)
-  | "Fill" // English
-  | "Guess" // English
-  | "Listening"; // English
+  | "Choice"
+  | "Drag_n_Drop"
+  | "Fill"
+  | "Guess"
+  | "Listening";
 
-// Tipe untuk questionTitle (disesuaikan dengan API)
+// Tipe untuk questionTitle
 export type QuestionTitle = "Latihan" | "Quiz";
 
 export type QuestionMaterial =
-  | "Number" // English
-  | "Color" // English
-  | "Family" // English
-  | "Ajakan" // Indonesia
-  | "Perintah" // Indonesia
-  | "Tanya" // Indonesia
-  | "AktifPasif"; // Indonesia
+  | "Number"
+  | "Color"
+  | "Family"
+  | "Ajakan"
+  | "Perintah"
+  | "Tanya"
+  | "AktifPasif";
 
-// Tipe untuk language (disesuaikan dengan API)
+// Tipe untuk language
 export type Language = "Indonesia" | "English";
 
-// Tipe untuk hasil quiz individual (disesuaikan dengan API)
+// Tipe untuk hasil quiz individual
 export interface QuizResult {
   userId: string; // ID pengguna
   session: number;
   language: Language;
-  title: QuestionTitle; // disesuaikan dengan API field name
-  type: QuestionType; // disesuaikan dengan API field name
-  material: QuestionMaterial; // disesuaikan dengan API field name
+  title: QuestionTitle;
+  type: QuestionType;
+  material: QuestionMaterial;
   number: number; // Nomor pertanyaan
   answer: boolean; // true jika jawaban user benar
 }
 
 // Konfigurasi API
 const API_BASE_URL = "https://isolab-ft-uny.space/api";
+const API_TIMEOUT = 10000; // 10 seconds timeout for API requests
 
 // Key utama untuk AsyncStorage
 const USER_SESSION_KEY = "userSession";
 const QUIZ_RESULTS_KEY = "quizResults";
 
 export class UserSessionManager {
+  // In-memory cache
+  private static sessionCache: UserSession | null = null;
+  private static quizResultsCache: QuizResult[] = [];
+  private static pendingSaves: {
+    [key: string]: ReturnType<typeof setTimeout>;
+  } = {};
+
   /**
    * Inisialisasi session pengguna baru (offline)
    */
@@ -81,7 +89,31 @@ export class UserSessionManager {
       isLoggedIn: false,
     };
 
+    // Update cache first
+    this.sessionCache = session;
+
+    // Then persist to storage
     await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+  }
+
+  /**
+   * Fetch with timeout
+   */
+  private static async fetchWithTimeout(
+    url: string,
+    options: RequestInit = {},
+    timeout = API_TIMEOUT
+  ): Promise<Response> {
+    const controller = new AbortController();
+    const id = setTimeout(() => controller.abort(), timeout);
+
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal,
+    });
+
+    clearTimeout(id);
+    return response;
   }
 
   /**
@@ -93,17 +125,20 @@ export class UserSessionManager {
   ): Promise<boolean> {
     try {
       // Coba login dulu
-      let response = await fetch(`${API_BASE_URL}/users/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ username, password: password || "" }),
-      });
+      let response = await this.fetchWithTimeout(
+        `${API_BASE_URL}/users/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ username, password: password || "" }),
+        }
+      );
 
       // Jika login gagal, coba register
       if (!response.ok) {
-        response = await fetch(`${API_BASE_URL}/users`, {
+        response = await this.fetchWithTimeout(`${API_BASE_URL}/users`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -124,6 +159,8 @@ export class UserSessionManager {
           session.isLoggedIn = true;
           session.lastActivity = new Date().toISOString();
 
+          // Update cache and storage
+          this.sessionCache = session;
           await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
         }
 
@@ -132,8 +169,31 @@ export class UserSessionManager {
 
       return false;
     } catch (error) {
+      console.error("Login error:", error);
       return false;
     }
+  }
+
+  /**
+   * Persists the session to AsyncStorage with debouncing
+   */
+  private static async persistSession(session: UserSession): Promise<void> {
+    // Clear any pending save for session
+    if (this.pendingSaves[USER_SESSION_KEY]) {
+      clearTimeout(this.pendingSaves[USER_SESSION_KEY]);
+    }
+
+    // Update cache immediately
+    this.sessionCache = { ...session };
+
+    // Debounce the storage operation
+    this.pendingSaves[USER_SESSION_KEY] = setTimeout(async () => {
+      try {
+        await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+      } catch (error) {
+        console.error("Failed to persist session:", error);
+      }
+    }, 300); // 300ms debounce
   }
 
   /**
@@ -146,7 +206,7 @@ export class UserSessionManager {
     if (session) {
       session.currentLanguage = language;
       session.lastActivity = new Date().toISOString();
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+      await this.persistSession(session);
     }
   }
 
@@ -164,7 +224,7 @@ export class UserSessionManager {
         session.session.english += 1;
       }
       session.lastActivity = new Date().toISOString();
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+      await this.persistSession(session);
     }
   }
 
@@ -180,8 +240,7 @@ export class UserSessionManager {
         session.totalFalse += 1;
       }
       session.lastActivity = new Date().toISOString();
-
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+      await this.persistSession(session);
     }
   }
 
@@ -194,8 +253,7 @@ export class UserSessionManager {
       session.totalTrue = 0;
       session.totalFalse = 0;
       session.lastActivity = new Date().toISOString();
-
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+      await this.persistSession(session);
     }
   }
 
@@ -208,8 +266,7 @@ export class UserSessionManager {
       session.totalTrue = totalTrue;
       session.totalFalse = totalFalse;
       session.lastActivity = new Date().toISOString();
-
-      await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
+      await this.persistSession(session);
     }
   }
 
@@ -218,9 +275,20 @@ export class UserSessionManager {
    */
   static async getUserSession(): Promise<UserSession | null> {
     try {
+      // Return cached session if available
+      if (this.sessionCache) {
+        return this.sessionCache;
+      }
+
+      // Otherwise fetch from storage
       const sessionData = await AsyncStorage.getItem(USER_SESSION_KEY);
-      return sessionData ? JSON.parse(sessionData) : null;
+      if (sessionData) {
+        this.sessionCache = JSON.parse(sessionData);
+        return this.sessionCache;
+      }
+      return null;
     } catch (error) {
+      console.error("Error getting user session:", error);
       return null;
     }
   }
@@ -230,10 +298,15 @@ export class UserSessionManager {
    */
   static async saveQuizResult(result: QuizResult): Promise<void> {
     try {
-      const existingResults = await AsyncStorage.getItem(QUIZ_RESULTS_KEY);
-      const results: QuizResult[] = existingResults
-        ? JSON.parse(existingResults)
-        : [];
+      // Get current results, preferring cache if available
+      let results: QuizResult[] = [];
+      if (this.quizResultsCache.length > 0) {
+        results = [...this.quizResultsCache];
+      } else {
+        const existingResults = await AsyncStorage.getItem(QUIZ_RESULTS_KEY);
+        results = existingResults ? JSON.parse(existingResults) : [];
+        this.quizResultsCache = results;
+      }
 
       // Hapus hasil sebelumnya untuk pertanyaan yang sama jika ada
       const filteredResults = results.filter(
@@ -249,10 +322,25 @@ export class UserSessionManager {
 
       filteredResults.push(result);
 
-      await AsyncStorage.setItem(
-        QUIZ_RESULTS_KEY,
-        JSON.stringify(filteredResults)
-      );
+      // Update cache and storage
+      this.quizResultsCache = filteredResults;
+
+      // Clear any pending save for quiz results
+      if (this.pendingSaves[QUIZ_RESULTS_KEY]) {
+        clearTimeout(this.pendingSaves[QUIZ_RESULTS_KEY]);
+      }
+
+      // Debounce the storage operation
+      this.pendingSaves[QUIZ_RESULTS_KEY] = setTimeout(async () => {
+        try {
+          await AsyncStorage.setItem(
+            QUIZ_RESULTS_KEY,
+            JSON.stringify(filteredResults)
+          );
+        } catch (error) {
+          console.error("Failed to save quiz results:", error);
+        }
+      }, 300); // 300ms debounce
 
       // Update skor di session
       await this.updateScore(result.answer);
@@ -260,7 +348,7 @@ export class UserSessionManager {
       // Kirim ke server jika user sudah login
       await this.sendQuizResultToServer(result);
     } catch (error) {
-      // Error handling - silently continue
+      console.error("Error saving quiz result:", error);
     }
   }
 
@@ -274,7 +362,7 @@ export class UserSessionManager {
         return false;
       }
 
-      const response = await fetch(`${API_BASE_URL}/answer`, {
+      const response = await this.fetchWithTimeout(`${API_BASE_URL}/answer`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -291,12 +379,9 @@ export class UserSessionManager {
         }),
       });
 
-      if (response.ok) {
-        return true;
-      } else {
-        return false;
-      }
+      return response.ok;
     } catch (error) {
+      console.error("Error sending quiz result to server:", error);
       return false;
     }
   }
@@ -312,11 +397,13 @@ export class UserSessionManager {
       }
 
       const results = await this.getQuizResults();
-      for (const result of results) {
-        await this.sendQuizResultToServer(result);
-      }
+
+      // Use Promise.allSettled to handle multiple requests more efficiently
+      await Promise.allSettled(
+        results.map((result) => this.sendQuizResultToServer(result))
+      );
     } catch (error) {
-      // Error handling - silently continue
+      console.error("Error syncing pending results:", error);
     }
   }
 
@@ -325,38 +412,36 @@ export class UserSessionManager {
    */
   static async getQuizResults(): Promise<QuizResult[]> {
     try {
+      // Return cached results if available
+      if (this.quizResultsCache.length > 0) {
+        return this.quizResultsCache;
+      }
+
+      // Otherwise fetch from storage
       const resultsData = await AsyncStorage.getItem(QUIZ_RESULTS_KEY);
-      return resultsData ? JSON.parse(resultsData) : [];
+      if (resultsData) {
+        this.quizResultsCache = JSON.parse(resultsData);
+        return this.quizResultsCache;
+      }
+      return [];
     } catch (error) {
+      console.error("Error getting quiz results:", error);
       return [];
     }
   }
 
   /**
-   * Ambil hasil quiz berdasarkan filter
+   * Clear caches (useful when logging out)
    */
-  static async getQuizResultsByFilter(
-    questionType?: QuestionType,
-    language?: Language
-  ): Promise<QuizResult[]> {
-    const allResults = await this.getQuizResults();
+  static clearCaches(): void {
+    this.sessionCache = null;
+    this.quizResultsCache = [];
 
-    return allResults.filter((result) => {
-      if (questionType && result.type !== questionType) return false;
-      if (language && result.language !== language) return false;
-      return true;
+    // Clear any pending saves
+    Object.keys(this.pendingSaves).forEach((key) => {
+      clearTimeout(this.pendingSaves[key]);
+      delete this.pendingSaves[key];
     });
-  }
-
-  /**
-   * Hapus semua data (logout)
-   */
-  static async clearAllData(): Promise<void> {
-    try {
-      await AsyncStorage.multiRemove([USER_SESSION_KEY, QUIZ_RESULTS_KEY]);
-    } catch (error) {
-      // Error handling - silently continue
-    }
   }
 }
 

@@ -77,6 +77,12 @@ export default function SusunScreen() {
     const correctAnswer = currentWordSet?.answer.toLowerCase();
     const isCorrect = userAnswer === correctAnswer;
 
+    if (isCorrect) {
+      playTrueAnswer();
+    } else {
+      playWrongAnswer();
+    }
+
     // Simpan hasil latihan menggunakan QuizResultHelper
     await QuizResultHelper.saveAndSyncQuizResult(
       "Indonesia",
@@ -86,13 +92,6 @@ export default function SusunScreen() {
       currentId,
       isCorrect
     );
-
-    if (isCorrect) {
-      playTrueAnswer();
-    } else {
-      playWrongAnswer();
-    }
-
     setShowResult(true);
   };
 
