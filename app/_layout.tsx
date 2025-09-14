@@ -5,7 +5,6 @@ import { useEffect } from "react";
 import "react-native-reanimated";
 
 import { ModalProvider } from "@/hooks/useModal";
-import { LoadingProvider } from "@/hooks/useLoading";
 import ConfirmationModal from "@/components/modal";
 
 export { ErrorBoundary } from "expo-router";
