@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Text, StyleSheet, Alert } from "react-native";
+import { Text, StyleSheet, Alert, Keyboard } from "react-native";
 import { useRouter } from "expo-router";
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
@@ -34,6 +34,7 @@ export default function GuruScreen() {
         }
       );
       if (response.ok) {
+        Keyboard.dismiss(); // ensure no input remains focused before navigation
         router.push("/(dashboard)/language");
       } else {
         Alert.alert("Username atau password salah");

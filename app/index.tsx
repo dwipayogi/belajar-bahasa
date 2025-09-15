@@ -26,7 +26,11 @@ export default function HomeScreen() {
           <Text style={[styles.textBase, styles.subtitle]}>sebagai</Text>
           <Text style={[styles.textBase, styles.buttonTitle]}>Siswa</Text>
         </View>
-        <Image source={IMAGES.siswa} style={styles.image} />
+        <Image
+          source={IMAGES.siswa}
+          style={styles.image}
+          contentFit="contain"
+        />
       </TouchableOpacity>
       <TouchableOpacity
         style={[styles.buttonBase, styles.buttonGuru]}
@@ -38,7 +42,7 @@ export default function HomeScreen() {
           <Text style={[styles.textBase, styles.subtitle]}>sebagai</Text>
           <Text style={[styles.textBase, styles.buttonTitle]}>Guru</Text>
         </View>
-        <Image source={IMAGES.guru} style={styles.image} />
+        <Image source={IMAGES.guru} style={styles.image} contentFit="contain" />
       </TouchableOpacity>
     </Container>
   );
@@ -63,6 +67,8 @@ const styles = StyleSheet.create({
     marginVertical: Sizes.fixMedium,
     borderRadius: Sizes.fixLarge,
     paddingTop: Sizes.fixSmall,
+    boxShadow: "0px 4px 6px rgba(0,0,0,0.1)", // cross-platform modern prop
+    elevation: 3, // Android fallback
   },
   buttonSiswa: {
     backgroundColor: Colors.LightBlue,
@@ -90,6 +96,5 @@ const styles = StyleSheet.create({
   image: {
     width: Sizes.large,
     height: Sizes.large,
-    resizeMode: "contain",
   },
 });

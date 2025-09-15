@@ -7,8 +7,6 @@ export default function SusunQuizScreen() {
     <SusunScreen
       data={quizData}
       title="Quiz"
-      showInstruction={false}
-      backgroundColors={[Colors.LightBlue, Colors.Yellow]}
       redirectPath="/(indonesia)/ajakan/quiz/1"
       nextPath="/finish"
       category="Indonesia"

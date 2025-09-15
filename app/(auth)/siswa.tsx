@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Text, StyleSheet } from "react-native";
+import { Alert, Text, StyleSheet, Keyboard } from "react-native";
 import { useRouter } from "expo-router";
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";
@@ -20,7 +20,7 @@ export default function SiswaScreen() {
     setIsLoading(true);
     try {
       await UserSessionManager.initializeSession(name, "siswa");
-      const connected = await UserSessionManager.loginToServer(name);
+      Keyboard.dismiss();
       router.push("/language");
     } catch (error) {
       Alert.alert("Error", "Terjadi kesalahan saat login. Silakan coba lagi.");

@@ -7,15 +7,6 @@ export default function SusunQuizScreen() {
     <SusunScreen
       data={quizData}
       title="Latihan"
-      showInstruction={true}
-      backgroundColors={[
-        Colors.LightBlue,
-        Colors.Purple,
-        Colors.Green,
-        Colors.Pink,
-        Colors.Orange,
-        Colors.Yellow,
-      ]}
       redirectPath="/(indonesia)/aktif-pasif/quiz/1"
       nextPath="/finish"
       category="Indonesia"

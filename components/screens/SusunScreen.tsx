@@ -24,7 +24,6 @@ interface SusunData {
 interface SusunScreenProps {
   data: SusunData[];
   title: string;
-  backgroundColors: string[];
   redirectPath: string;
   nextPath?: string;
   category: string;
@@ -36,7 +35,6 @@ interface SusunScreenProps {
 export default function SusunScreen({
   data,
   title,
-  backgroundColors,
   redirectPath,
   nextPath,
   subcategory,
@@ -49,12 +47,13 @@ export default function SusunScreen({
   const [availableWords, setAvailableWords] = useState<string[]>([]);
   const [showResult, setShowResult] = useState(false);
   const [currentWordSetIndex, setCurrentWordSetIndex] = useState(0);
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
 
   const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   const currentId = parseInt(id as string);
   const currentLatihan = data.find((latihan) => latihan.id === currentId);
+
+  const backgroundColors = [Colors.LightBlue, Colors.Yellow, Colors.Purple];
 
   if (!currentLatihan || currentLatihan.type !== "susun") {
     router.replace(redirectPath as any);
@@ -102,44 +101,34 @@ export default function SusunScreen({
       return;
     }
 
-    setIsAudioPlaying(true);
-
     const userAnswer = arrangedWords.join(" ").toLowerCase();
     const correctAnswer = currentWordSet?.answer.toLowerCase();
     const isCorrect = userAnswer === correctAnswer;
 
-    try {
-      if (isCorrect) {
-        playTrueAnswer();
-      } else {
-        playWrongAnswer();
-      }
-
-      // Add a small delay to ensure audio has started playing
-      await new Promise((resolve) => setTimeout(resolve, 500));
-
-      await QuizResultHelper.saveAndSyncQuizResult(
-        "Indonesia",
-        type,
-        "Drag_n_Drop",
-        subcategory,
-        currentId,
-        isCorrect
-      );
-
-      setShowResult(true);
-    } finally {
-      setIsAudioPlaying(false);
+    if (isCorrect) {
+      playTrueAnswer();
+    } else {
+      playWrongAnswer();
     }
+
+    // Small delay to ensure audio has started playing
+    await new Promise((resolve) => setTimeout(resolve, 500));
+
+    await QuizResultHelper.saveAndSyncQuizResult(
+      "Indonesia",
+      type,
+      "Drag_n_Drop",
+      subcategory,
+      currentId,
+      isCorrect
+    );
+
+    setShowResult(true);
   };
 
   const handleNext = async () => {
     if (showResult) {
-      // Add delay when transitioning to ensure any playing audio completes
-      if (isAudioPlaying) {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-      }
-
+      // proceed to next set/page
       if (currentWordSetIndex < (currentLatihan.words?.length || 0) - 1) {
         setCurrentWordSetIndex((prev) => prev + 1);
       } else if (!isLast) {
@@ -253,9 +242,6 @@ export default function SusunScreen({
                 <Text style={styles.correctAnswerText}>
                   Jawaban yang benar: {currentWordSet.answer}
                 </Text>
-                {isAudioPlaying && (
-                  <Text style={styles.audioPlayingText}>Memutar audio...</Text>
-                )}
               </View>
             )}
           </View>
@@ -267,7 +253,6 @@ export default function SusunScreen({
           <TouchableOpacity
             style={[styles.button, { backgroundColor: previousPageColor }]}
             onPress={handlePrevious}
-            disabled={isAudioPlaying}
           >
             <Text style={styles.buttonText}>Kembali</Text>
           </TouchableOpacity>
@@ -278,24 +263,19 @@ export default function SusunScreen({
             {
               backgroundColor: nextPageColor,
               opacity:
-                (showResult ||
-                  arrangedWords.length === currentWordSet?.word.length) &&
-                !isAudioPlaying
+                showResult ||
+                arrangedWords.length === currentWordSet?.word.length
                   ? 1
                   : 0.5,
             },
           ]}
           onPress={handleNext}
           disabled={
-            isAudioPlaying ||
-            (!showResult &&
-              arrangedWords.length !== currentWordSet?.word.length)
+            !showResult && arrangedWords.length !== currentWordSet?.word.length
           }
         >
           <Text style={styles.buttonText}>
-            {isAudioPlaying
-              ? "..."
-              : showResult
+            {showResult
               ? currentWordSetIndex < (currentLatihan.words?.length || 0) - 1
                 ? "Lanjut"
                 : isLast
@@ -469,13 +449,5 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     color: Colors.White,
     fontSize: Sizes.xSmall,
-  },
-  audioPlayingText: {
-    fontSize: Sizes.xSmall / 1.4,
-    fontFamily: "Sniglet-Regular",
-    color: "rgba(255, 255, 255, 0.8)",
-    textAlign: "center",
-    marginTop: Sizes.fixSmall,
-    fontStyle: "italic",
   },
 });

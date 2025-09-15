@@ -7,8 +7,6 @@ export default function SusunLatihanScreen() {
     <SusunScreen
       data={latihanData}
       title="Latihan"
-      showInstruction={true}
-      backgroundColors={[Colors.LightBlue, Colors.Yellow]}
       redirectPath="/(indonesia)/tanya/latihan/1"
       nextPath="/(indonesia)/tanya/quiz"
       category="Indonesia"
