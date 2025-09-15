@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Text, StyleSheet, Keyboard } from "react-native";
+import { Alert, Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import Container from "@/components/container";
 import TextInputComponent from "@/components/ui/textInput";

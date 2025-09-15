@@ -14,7 +14,6 @@ export default function IndonesiaScreen() {
 
   useEffect(() => {
     const resetScores = async () => {
-      // Reset skor untuk quiz Indonesia baru
       await UserSessionManager.resetScore();
     };
 

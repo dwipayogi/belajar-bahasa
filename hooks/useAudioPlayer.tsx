@@ -1,5 +1,4 @@
-import { useAudioPlayer } from "expo-audio";
-import { useCallback, useRef, useEffect } from "react";
+import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 
 export const useAudio = () => {
   const trueAnswerAudio = require("@/assets/audios/true-answer.mp3");
@@ -10,94 +9,44 @@ export const useAudio = () => {
   const wrongAnswerPlayer = useAudioPlayer(wrongAnswerAudio);
   const finishQuizPlayer = useAudioPlayer(finishQuizAudio);
 
-  const allPlayersRef = useRef([
-    trueAnswerPlayer,
-    wrongAnswerPlayer,
-    finishQuizPlayer,
-  ]);
+  const getAudioStatus = (player: any) => {
+    const status = useAudioPlayerStatus(player);
+    return status;
+  };
 
-  // Update ref when players change
-  useEffect(() => {
-    allPlayersRef.current = [
-      trueAnswerPlayer,
-      wrongAnswerPlayer,
-      finishQuizPlayer,
-    ];
-  }, [trueAnswerPlayer, wrongAnswerPlayer, finishQuizPlayer]);
-
-  const stopAllAudio = useCallback(() => {
-    allPlayersRef.current.forEach((player) => {
-      if (player && player.playing) {
-        player.pause();
-      }
-    });
-  }, []);
-
-  const playTrueAnswer = useCallback(() => {
-    stopAllAudio();
+  const playTrueAnswer = () => {
     trueAnswerPlayer.seekTo(0);
     trueAnswerPlayer.play();
-  }, [stopAllAudio, trueAnswerPlayer]);
+  };
 
-  const playWrongAnswer = useCallback(() => {
-    stopAllAudio();
+  const playWrongAnswer = () => {
     wrongAnswerPlayer.seekTo(0);
     wrongAnswerPlayer.play();
-  }, [stopAllAudio, wrongAnswerPlayer]);
+  };
 
-  const playFinishQuiz = useCallback(() => {
-    stopAllAudio();
+  const playFinishQuiz = () => {
     finishQuizPlayer.seekTo(0);
     finishQuizPlayer.play();
-  }, [stopAllAudio, finishQuizPlayer]);
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      stopAllAudio();
-    };
-  }, [stopAllAudio]);
+  };
 
   return {
     playTrueAnswer,
     playWrongAnswer,
     playFinishQuiz,
-    stopAllAudio,
+    getAudioStatus,
   };
 };
 
 export const useDynamicAudio = (audioSource: any) => {
   const player = useAudioPlayer(audioSource);
-  const currentPlayerRef = useRef<any>(null);
 
-  const playAudio = useCallback(() => {
-    if (player && audioSource) {
-      if (currentPlayerRef.current && currentPlayerRef.current.playing) {
-        currentPlayerRef.current.pause();
-      }
-
-      currentPlayerRef.current = player;
-      player.seekTo(0);
-      player.play();
-    }
-  }, [player, audioSource]);
-
-  const stopAudio = useCallback(() => {
-    if (currentPlayerRef.current && currentPlayerRef.current.playing) {
-      currentPlayerRef.current.pause();
-    }
-  }, []);
-
-  // Cleanup on unmount
-  useEffect(() => {
-    return () => {
-      stopAudio();
-    };
-  }, [stopAudio]);
+  const playAudio = () => {
+    player.seekTo(0);
+    player.play();
+  };
 
   return {
     player,
     playAudio,
-    stopAudio,
   };
 };
