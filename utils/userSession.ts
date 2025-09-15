@@ -315,8 +315,6 @@ export const QuizResultHelper = {
    */
   async sendQuizResultToServer() {
     try {
-      await UserSessionManager.getUserSession();
-
       const existingResults = await AsyncStorage.getItem(QUIZ_RESULTS_KEY);
       const results: QuizResult[] = existingResults
         ? JSON.parse(existingResults)

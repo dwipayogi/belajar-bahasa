@@ -24,7 +24,6 @@ interface SusunData {
 interface SusunScreenProps {
   data: SusunData[];
   title: string;
-  showInstruction?: boolean;
   backgroundColors: string[];
   redirectPath: string;
   nextPath?: string;
@@ -37,7 +36,6 @@ interface SusunScreenProps {
 export default function SusunScreen({
   data,
   title,
-  showInstruction = false,
   backgroundColors,
   redirectPath,
   nextPath,
@@ -112,9 +110,9 @@ export default function SusunScreen({
 
     try {
       if (isCorrect) {
-        await playTrueAnswer();
+        playTrueAnswer();
       } else {
-        await playWrongAnswer();
+        playWrongAnswer();
       }
 
       // Add a small delay to ensure audio has started playing
@@ -187,11 +185,9 @@ export default function SusunScreen({
     <Container style={[styles.container, { backgroundColor }]}>
       <ExitButton />
       <Text style={styles.title}>{title}</Text>
-      {showInstruction && (
-        <Text style={styles.instruction}>
-          Klik kotak-kotak kata di bawah untuk menyusun kalimat.
-        </Text>
-      )}
+      <Text style={styles.instruction}>
+        Klik kotak-kotak kata di bawah untuk menyusun kalimat.
+      </Text>
 
       <View style={styles.contentContainer}>
         <Text style={styles.question}>{currentLatihan.question}</Text>

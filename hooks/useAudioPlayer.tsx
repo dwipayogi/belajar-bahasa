@@ -46,14 +46,12 @@ export const useAudio = () => {
   };
 };
 
-// Hook untuk audio dinamis yang bisa digunakan dengan audio source apapun
 export const useDynamicAudio = (audioSource: any) => {
   const player = useAudioPlayer(audioSource);
   const currentPlayerRef = useRef<any>(null);
 
   const playAudio = useCallback(() => {
     if (player && audioSource) {
-      // Stop previous audio if it's playing
       if (currentPlayerRef.current && currentPlayerRef.current.playing) {
         currentPlayerRef.current.pause();
       }

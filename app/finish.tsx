@@ -33,9 +33,6 @@ export default function FinishScreen() {
     return Math.round(percentage);
   };
 
-  async function updateSessionOnServer() {
-    QuizResultHelper.sendQuizResultToServer();
-  }
 
   useEffect(() => {
     const fetchData = async () => {
@@ -43,7 +40,6 @@ export default function FinishScreen() {
       if (session) {
         setBenar(session.totalTrue);
         setSalah(session.totalFalse);
-        setLanguage(session.currentLanguage);
 
         // Increment session based on current language
         if (session.currentLanguage === "indonesia") {
@@ -55,25 +51,8 @@ export default function FinishScreen() {
         // Save the updated session
         await UserSessionManager.updateSessionCount(session.currentLanguage);
 
-        const payload = {
-          totalTrue: session.totalTrue,
-          totalFalse: session.totalFalse,
-          lastActivity: new Date(),
-        };
-
-        try {
-          await fetch(`https://isolab-ft-uny.space/api/users/${session.id}`, {
-            method: "PUT",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(payload),
-          });
           // Kirim hasil quiz ke server
-          updateSessionOnServer();
-        } catch (error) {
-          // silently ignore network errors
-        }
+        await QuizResultHelper.sendQuizResultToServer();
       }
     };
     Vibration.vibrate(100);
@@ -98,12 +77,12 @@ export default function FinishScreen() {
           Benar: {benar} | Salah: {salah}
         </Text>
       </View>
-      <Button
-        title="Selesai"
-        textColor={Colors.White}
-        onPress={handleBackToHome}
-        style={styles.button}
-      />
+        <Button
+          title="Selesai"
+          textColor={Colors.White}
+          onPress={handleBackToHome}
+          style={styles.button}
+        />
     </Container>
   );
 }
