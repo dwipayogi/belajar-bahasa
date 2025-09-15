@@ -31,8 +31,6 @@ export default function ColorMatchingGame() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [usedItems, setUsedItems] = useState<Set<string>>(new Set());
 
-  // nextQuestion audio removed
-
   const shuffleArray = (array: ColorItem[]) => {
     const shuffled = [...array];
     for (let i = shuffled.length - 1; i > 0; i--) {
