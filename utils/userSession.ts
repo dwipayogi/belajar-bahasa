@@ -82,26 +82,9 @@ export class UserSessionManager {
 
     // Persist to storage
     await AsyncStorage.setItem(USER_SESSION_KEY, JSON.stringify(session));
-  }
-
-  /**
-   * Fetch with timeout
-   */
-  private static async fetchWithTimeout(
-    url: string,
-    options: RequestInit = {},
-    timeout = API_TIMEOUT
-  ): Promise<Response> {
-    const controller = new AbortController();
-    const id = setTimeout(() => controller.abort(), timeout);
-
-    const response = await fetch(url, {
-      ...options,
-      signal: controller.signal,
+    this.loginToServer(username).catch((error) => {
+      console.error("Login to server failed:", error);
     });
-
-    clearTimeout(id);
-    return response;
   }
 
   /**
@@ -112,7 +95,7 @@ export class UserSessionManager {
     password?: string
   ): Promise<boolean> {
     try {
-      const response = await this.fetchWithTimeout(`${API_BASE_URL}/users`, {
+      const response = await fetch(`${API_BASE_URL}/users`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

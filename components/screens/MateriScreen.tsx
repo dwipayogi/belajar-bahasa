@@ -1,3 +1,4 @@
+import React, { memo, useCallback } from "react";
 import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 
@@ -12,41 +13,53 @@ interface MateriTemplateProps {
   nextRoute: string;
 }
 
-export default function MateriTemplate({
-  title,
-  content,
-  nextRoute,
-}: MateriTemplateProps) {
-  const router = useRouter();
+const MateriTemplate = memo(
+  ({ title, content, nextRoute }: MateriTemplateProps) => {
+    const router = useRouter();
 
-  return (
-    <Container style={styles.container}>
-      <View style={styles.contentContainer}>
-        <Text style={styles.title}>{title}</Text>
-        <ScrollView style={styles.scrollView}>
-          <Text style={styles.description}>{content}</Text>
-        </ScrollView>
-      </View>
+    const handleBack = useCallback(() => {
+      router.back();
+    }, [router]);
 
-      <View style={styles.buttonContainer}>
-        <Button
-          title="Kembali"
-          textColor={Colors.White}
-          style={styles.buttonBack}
-          onPress={() => router.back()}
-        />
-        <Button
-          title="Lanjut"
-          textColor={Colors.White}
-          onPress={() => {
-            router.push(nextRoute as any);
-          }}
-          style={styles.buttonNext}
-        />
-      </View>
-    </Container>
-  );
-}
+    const handleNext = useCallback(() => {
+      router.push(nextRoute as any);
+    }, [router, nextRoute]);
+
+    return (
+      <Container style={styles.container}>
+        <View style={styles.contentContainer}>
+          <Text style={styles.title}>{title}</Text>
+          <ScrollView
+            style={styles.scrollView}
+            showsVerticalScrollIndicator={false}
+            removeClippedSubviews={true}
+          >
+            <Text style={styles.description}>{content}</Text>
+          </ScrollView>
+        </View>
+
+        <View style={styles.buttonContainer}>
+          <Button
+            title="Kembali"
+            textColor={Colors.White}
+            style={styles.buttonBack}
+            onPress={handleBack}
+          />
+          <Button
+            title="Lanjut"
+            textColor={Colors.White}
+            onPress={handleNext}
+            style={styles.buttonNext}
+          />
+        </View>
+      </Container>
+    );
+  }
+);
+
+MateriTemplate.displayName = "MateriTemplate";
+
+export default MateriTemplate;
 
 const styles = StyleSheet.create({
   container: {

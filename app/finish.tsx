@@ -40,6 +40,7 @@ export default function FinishScreen() {
       if (session) {
         setBenar(session.totalTrue);
         setSalah(session.totalFalse);
+        setLanguage(session.currentLanguage);
 
         // Increment session based on current language
         if (session.currentLanguage === "indonesia") {

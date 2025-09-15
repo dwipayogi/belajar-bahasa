@@ -1,3 +1,4 @@
+import React, { memo, useCallback } from "react";
 import { Text, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 
@@ -13,29 +14,37 @@ interface TujuanProps {
   buttonColor?: string;
 }
 
-export default function Tujuan({
-  title = "Tujuan: Mengenal dan membuat kalimat sederhana.",
-  buttonTitle = "Mulai Belajar",
-  navigationPath = "/(indonesia)/video/1",
-  buttonColor = Colors.Green,
-}: TujuanProps) {
-  const router = useRouter();
+const Tujuan = memo(
+  ({
+    title = "Tujuan: Mengenal dan membuat kalimat sederhana.",
+    buttonTitle = "Mulai Belajar",
+    navigationPath = "/(indonesia)/video/1",
+    buttonColor = Colors.Green,
+  }: TujuanProps) => {
+    const router = useRouter();
 
-  return (
-    <Container style={styles.container}>
-      <ExitButton />
-      <Text style={styles.title}> "{title}" </Text>
-      <Button
-        title={buttonTitle}
-        textColor={Colors.White}
-        onPress={() => {
-          router.push(navigationPath as any);
-        }}
-        style={[styles.button, { backgroundColor: buttonColor }]}
-      />
-    </Container>
-  );
-}
+    const handleNavigation = useCallback(() => {
+      router.push(navigationPath as any);
+    }, [router, navigationPath]);
+
+    return (
+      <Container style={styles.container}>
+        <ExitButton />
+        <Text style={styles.title}> "{title}" </Text>
+        <Button
+          title={buttonTitle}
+          textColor={Colors.White}
+          onPress={handleNavigation}
+          style={[styles.button, { backgroundColor: buttonColor }]}
+        />
+      </Container>
+    );
+  }
+);
+
+Tujuan.displayName = "Tujuan";
+
+export default Tujuan;
 
 const styles = StyleSheet.create({
   container: {

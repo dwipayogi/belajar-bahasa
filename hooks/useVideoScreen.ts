@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useMemo } from "react";
 import { useVideoPlayer, VideoPlayer } from "expo-video";
 import { useRouter, useFocusEffect } from "expo-router";
 import { useEvent } from "expo";
@@ -14,10 +14,13 @@ export function useVideoScreen({
 }: UseVideoScreenProps) {
   const router = useRouter();
   const playerRef = useRef<VideoPlayer | null>(null);
+  const isUnmountedRef = useRef(false);
 
   const player = useVideoPlayer(videoSource, (player) => {
-    playerRef.current = player;
-    onVideoReady?.(player);
+    if (!isUnmountedRef.current) {
+      playerRef.current = player;
+      onVideoReady?.(player);
+    }
   });
 
   const { isPlaying } = useEvent(player, "playingChange", {
@@ -25,6 +28,8 @@ export function useVideoScreen({
   });
 
   const safelyPauseVideo = useCallback(() => {
+    if (isUnmountedRef.current) return;
+
     try {
       if (playerRef.current && typeof playerRef.current.pause === "function") {
         playerRef.current.pause();
@@ -35,6 +40,8 @@ export function useVideoScreen({
   }, []);
 
   const togglePlayPause = useCallback(() => {
+    if (isUnmountedRef.current) return;
+
     try {
       if (isPlaying) {
         player.pause();
@@ -51,6 +58,17 @@ export function useVideoScreen({
     router.back();
   }, [router, safelyPauseVideo]);
 
+  // Memoize the returned object to prevent unnecessary re-renders
+  const returnValue = useMemo(
+    () => ({
+      player,
+      isPlaying,
+      togglePlayPause,
+      navigateBack,
+    }),
+    [player, isPlaying, togglePlayPause, navigateBack]
+  );
+
   useFocusEffect(
     useCallback(() => {
       return () => {
@@ -61,14 +79,10 @@ export function useVideoScreen({
 
   useEffect(() => {
     return () => {
+      isUnmountedRef.current = true;
       safelyPauseVideo();
     };
   }, [safelyPauseVideo]);
 
-  return {
-    player,
-    isPlaying,
-    togglePlayPause,
-    navigateBack,
-  };
+  return returnValue;
 }

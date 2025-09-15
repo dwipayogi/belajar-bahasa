@@ -1,3 +1,4 @@
+import React, { memo, useMemo } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { VideoView } from "expo-video";
 import { useRouter } from "expo-router";
@@ -14,13 +15,13 @@ interface VideoScreenProps {
   nextRoute: string;
 }
 
-export default function VideoScreen({
-  videoTitle,
-  nextRoute,
-}: VideoScreenProps) {
+const VideoScreen = memo(({ videoTitle, nextRoute }: VideoScreenProps) => {
   const router = useRouter();
 
-  const video = videoMateri.find((vid) => vid.title === videoTitle);
+  const video = useMemo(
+    () => videoMateri.find((vid) => vid.title === videoTitle),
+    [videoTitle]
+  );
 
   const { player, isPlaying, togglePlayPause, navigateBack } = useVideoScreen({
     videoSource: video?.source || null,
@@ -83,7 +84,11 @@ export default function VideoScreen({
       </View>
     </Container>
   );
-}
+});
+
+VideoScreen.displayName = "VideoScreen";
+
+export default VideoScreen;
 
 const styles = StyleSheet.create({
   container: {
