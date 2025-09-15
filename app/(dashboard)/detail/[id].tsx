@@ -164,30 +164,21 @@ const UserDetailPage = () => {
     return `${dayName}, ${day} ${monthName} ${year} ${hours}:${minutes}`;
   };
   const fetchUserDetail = async () => {
-    try {
-      const savedLang = await AsyncStorage.getItem("language");
-      setLanguage(savedLang || "");
-      const localeKey = determineLocale(savedLang || "");
-      const tLocal = (key: string) =>
-        TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
-      const response = await fetch(
-        `https://isolab-ft-uny.space/api/users/${id}/answers`
-      );
-      const result: ApiResponse = await response.json();
-      if (result.success && result.data) {
-        setUserDetail(result.data);
-      } else {
-        Alert.alert(tLocal("errorTitle"), result.error || tLocal("fetchError"));
-      }
-    } catch (error) {
-      const localeKey = determineLocale(language);
-      const tLocal = (key: string) =>
-        TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
-      Alert.alert(tLocal("errorTitle"), tLocal("networkError"));
-      console.error("Fetch error:", error);
-    } finally {
-      setLoading(false);
+    const savedLang = await AsyncStorage.getItem("language");
+    setLanguage(savedLang || "");
+    const localeKey = determineLocale(savedLang || "");
+    const tLocal = (key: string) =>
+      TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
+    const response = await fetch(
+      `https://isolab-ft-uny.space/api/users/${id}/answers`
+    );
+    const result: ApiResponse = await response.json();
+    if (result.success && result.data) {
+      setUserDetail(result.data);
+    } else {
+      Alert.alert(tLocal("errorTitle"), result.error || tLocal("fetchError"));
     }
+    setLoading(false);
   };
   const renderAnswerCard = (answer: Answer, index: number) => (
     <View key={answer.id} style={styles.answerCard}>

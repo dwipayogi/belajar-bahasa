@@ -30,26 +30,18 @@ export function useVideoScreen({
   const safelyPauseVideo = useCallback(() => {
     if (isUnmountedRef.current) return;
 
-    try {
-      if (playerRef.current && typeof playerRef.current.pause === "function") {
-        playerRef.current.pause();
-      }
-    } catch (error) {
-      console.warn("Error pausing video:", error);
+    if (playerRef.current && typeof playerRef.current.pause === "function") {
+      playerRef.current.pause();
     }
   }, []);
 
   const togglePlayPause = useCallback(() => {
     if (isUnmountedRef.current) return;
 
-    try {
-      if (isPlaying) {
-        player.pause();
-      } else {
-        player.play();
-      }
-    } catch (error) {
-      console.warn("Error toggling video playback:", error);
+    if (isPlaying) {
+      player.pause();
+    } else {
+      player.play();
     }
   }, [player, isPlaying]);
 

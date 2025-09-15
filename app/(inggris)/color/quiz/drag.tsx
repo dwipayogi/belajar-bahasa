@@ -12,7 +12,7 @@ import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import {  QuizResultHelper } from "@/utils/userSession";
+import { QuizResultHelper } from "@/utils/userSession";
 import { ColorItem, matchingColors } from "@/data/color";
 
 interface MatchedPairs {
@@ -83,24 +83,20 @@ export default function ColorMatchingGame() {
       setScore(correctCount);
       setIsSubmitted(true);
     } else {
-      try {
-        // Simpan hasil drag quiz untuk setiap color
-        const entries = Object.entries(droppedPairs);
-        for (let i = 0; i < entries.length; i++) {
-          const [targetId, droppedColorId] = entries[i];
-          const isCorrect = targetId === droppedColorId;
+      // Simpan hasil drag quiz untuk setiap color
+      const entries = Object.entries(droppedPairs);
+      for (let i = 0; i < entries.length; i++) {
+        const [targetId, droppedColorId] = entries[i];
+        const isCorrect = targetId === droppedColorId;
 
-          await QuizResultHelper.saveAndSyncQuizResult(
-            "English",
-            "Quiz",
-            "Drag_n_Drop",
-            "Color",
-            i + 1, // nomor pertanyaan
-            isCorrect
-          );
-        }
-      } catch (error) {
-        // Error handling - silently continue
+        await QuizResultHelper.saveAndSyncQuizResult(
+          "English",
+          "Quiz",
+          "Drag_n_Drop",
+          "Color",
+          i + 1, // nomor pertanyaan
+          isCorrect
+        );
       }
 
       router.push("/finish" as any);

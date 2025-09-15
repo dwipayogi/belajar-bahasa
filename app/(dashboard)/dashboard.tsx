@@ -140,7 +140,6 @@ const Dashboard = () => {
         const errorMessage =
           error instanceof Error ? error.message : String(error);
         setError(t("networkError"));
-        console.error("Fetch error:", errorMessage);
         Alert.alert(t("errorTitle"), t("networkError"));
       } finally {
         setLoading(false);

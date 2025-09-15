@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { useAudio } from "@/hooks/useAudioPlayer";
 
 import { ExitButton } from "@/components/ui/button";
@@ -32,6 +32,19 @@ interface SusunScreenProps {
   showBackButton?: boolean;
 }
 
+const BACKGROUND_COLORS = [
+  Colors.LightBlue,
+  Colors.Yellow,
+  Colors.Purple,
+] as const;
+const AUDIO_DELAY = 500;
+
+const getColorByIndex = (index: number) =>
+  BACKGROUND_COLORS[index % BACKGROUND_COLORS.length];
+
+const shuffleArray = (array: string[]) =>
+  [...array].sort(() => Math.random() - 0.5);
+
 export default function SusunScreen({
   data,
   title,
@@ -51,59 +64,75 @@ export default function SusunScreen({
   const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   const currentId = parseInt(id as string);
-  const currentLatihan = data.find((latihan) => latihan.id === currentId);
 
-  const backgroundColors = [Colors.LightBlue, Colors.Yellow, Colors.Purple];
+  // Memoize navigation and current data
+  const { currentLatihan, navigationInfo } = useMemo(() => {
+    const current = data.find((latihan) => latihan.id === currentId);
+    const isFirst = currentId === 1;
+    const isLast = currentId === data.length;
 
-  if (!currentLatihan || currentLatihan.type !== "susun") {
-    router.replace(redirectPath as any);
-    return null;
-  }
+    const backgroundColor = getColorByIndex(currentId - 1);
+    const previousPageColor =
+      currentId > 1 ? getColorByIndex(currentId - 2) : Colors.White;
+    const nextPageColor =
+      currentId < data.length ? getColorByIndex(currentId) : Colors.Black;
 
-  const isFirst = currentId === 1;
-  const isLast = currentId === data.length;
+    return {
+      currentLatihan: current,
+      navigationInfo: {
+        isFirst,
+        isLast,
+        backgroundColor,
+        previousPageColor,
+        nextPageColor,
+      },
+    };
+  }, [data, currentId]);
 
-  const backgroundColor =
-    backgroundColors[(currentId - 1) % backgroundColors.length];
-  const previousPageColor =
-    currentId > 1
-      ? backgroundColors[(currentId - 2) % backgroundColors.length]
-      : Colors.White;
-  const nextPageColor =
-    currentId < data.length
-      ? backgroundColors[currentId % backgroundColors.length]
-      : Colors.Black;
+  const currentWordSet = useMemo(
+    () => currentLatihan?.words?.[currentWordSetIndex],
+    [currentLatihan, currentWordSetIndex]
+  );
 
+  const answerComparison = useMemo(() => {
+    const userAnswer = arrangedWords.join(" ").toLowerCase();
+    const correctAnswer = currentWordSet?.answer.toLowerCase() || "";
+    const isCorrect = userAnswer === correctAnswer;
+
+    return { userAnswer, correctAnswer, isCorrect };
+  }, [arrangedWords, currentWordSet]);
+
+  // Reset words when word set changes
   useEffect(() => {
-    if (currentLatihan.words && currentLatihan.words[currentWordSetIndex]) {
-      const words = [...currentLatihan.words[currentWordSetIndex].word];
-      setAvailableWords(words.sort(() => Math.random() - 0.5));
+    if (currentWordSet) {
+      setAvailableWords(shuffleArray(currentWordSet.word));
       setArrangedWords([]);
       setShowResult(false);
     }
-  }, [currentWordSetIndex, currentLatihan]);
+  }, [currentWordSet]);
 
-  const handleWordPress = (word: string, fromArranged: boolean) => {
-    if (showResult) return;
+  const handleWordPress = useCallback(
+    (word: string, fromArranged: boolean) => {
+      if (showResult) return;
 
-    if (fromArranged) {
-      setArrangedWords((prev) => prev.filter((w) => w !== word));
-      setAvailableWords((prev) => [...prev, word]);
-    } else {
-      setAvailableWords((prev) => prev.filter((w) => w !== word));
-      setArrangedWords((prev) => [...prev, word]);
-    }
-  };
+      if (fromArranged) {
+        setArrangedWords((prev) => prev.filter((w) => w !== word));
+        setAvailableWords((prev) => [...prev, word]);
+      } else {
+        setAvailableWords((prev) => prev.filter((w) => w !== word));
+        setArrangedWords((prev) => [...prev, word]);
+      }
+    },
+    [showResult]
+  );
 
-  const handleSubmit = async () => {
+  const handleSubmit = useCallback(async () => {
     if (arrangedWords.length === 0) {
       Alert.alert("Peringatan", "Silakan susun kata-kata terlebih dahulu!");
       return;
     }
 
-    const userAnswer = arrangedWords.join(" ").toLowerCase();
-    const correctAnswer = currentWordSet?.answer.toLowerCase();
-    const isCorrect = userAnswer === correctAnswer;
+    const { isCorrect } = answerComparison;
 
     if (isCorrect) {
       playTrueAnswer();
@@ -111,8 +140,7 @@ export default function SusunScreen({
       playWrongAnswer();
     }
 
-    // Small delay to ensure audio has started playing
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    await new Promise((resolve) => setTimeout(resolve, AUDIO_DELAY));
 
     await QuizResultHelper.saveAndSyncQuizResult(
       "Indonesia",
@@ -124,14 +152,21 @@ export default function SusunScreen({
     );
 
     setShowResult(true);
-  };
+  }, [
+    arrangedWords.length,
+    answerComparison,
+    playTrueAnswer,
+    playWrongAnswer,
+    type,
+    subcategory,
+    currentId,
+  ]);
 
-  const handleNext = async () => {
+  const handleNext = useCallback(async () => {
     if (showResult) {
-      // proceed to next set/page
-      if (currentWordSetIndex < (currentLatihan.words?.length || 0) - 1) {
+      if (currentWordSetIndex < (currentLatihan?.words?.length || 0) - 1) {
         setCurrentWordSetIndex((prev) => prev + 1);
-      } else if (!isLast) {
+      } else if (!navigationInfo.isLast) {
         const basePath = redirectPath.split("/").slice(0, -1).join("/");
         router.push(`${basePath}/${currentId + 1}` as any);
       } else {
@@ -140,35 +175,72 @@ export default function SusunScreen({
     } else {
       handleSubmit();
     }
-  };
+  }, [
+    showResult,
+    currentWordSetIndex,
+    currentLatihan,
+    navigationInfo.isLast,
+    redirectPath,
+    router,
+    currentId,
+    nextPath,
+    handleSubmit,
+  ]);
 
-  const handlePrevious = () => {
+  const handlePrevious = useCallback(() => {
     if (currentWordSetIndex > 0) {
       setCurrentWordSetIndex((prev) => prev - 1);
-    } else if (!isFirst) {
+    } else if (!navigationInfo.isFirst) {
       const basePath = redirectPath.split("/").slice(0, -1).join("/");
       router.push(`${basePath}/${currentId - 1}` as any);
     }
-  };
+  }, [
+    currentWordSetIndex,
+    navigationInfo.isFirst,
+    redirectPath,
+    router,
+    currentId,
+  ]);
 
-  const currentWordSet = currentLatihan.words?.[currentWordSetIndex];
-  const userAnswer = arrangedWords.join(" ").toLowerCase();
-  const correctAnswer = currentWordSet?.answer.toLowerCase();
-  const isCorrect = userAnswer === correctAnswer;
+  const getWordStyle = useCallback(
+    (fromArranged: boolean) => {
+      if (!showResult) {
+        return styles.wordBox;
+      }
 
-  const getWordStyle = (fromArranged: boolean) => {
-    if (!showResult) {
-      return styles.wordBox;
-    }
+      if (fromArranged) {
+        return answerComparison.isCorrect
+          ? [styles.wordBox, styles.correctWordBox]
+          : [styles.wordBox, styles.wrongWordBox];
+      }
 
-    if (fromArranged) {
-      return isCorrect
-        ? [styles.wordBox, styles.correctWordBox]
-        : [styles.wordBox, styles.wrongWordBox];
-    }
+      return [styles.wordBox, styles.disabledWordBox];
+    },
+    [showResult, answerComparison.isCorrect]
+  );
 
-    return [styles.wordBox, styles.disabledWordBox];
-  };
+  const renderWordBox = useCallback(
+    (word: string, index: number, fromArranged: boolean) => (
+      <TouchableOpacity
+        key={`${fromArranged ? "arranged" : "available"}-${index}`}
+        style={getWordStyle(fromArranged)}
+        onPress={() => handleWordPress(word, fromArranged)}
+        disabled={showResult}
+      >
+        <Text style={styles.wordBoxText}>{word}</Text>
+      </TouchableOpacity>
+    ),
+    [getWordStyle, handleWordPress, showResult]
+  );
+
+  if (!currentLatihan || currentLatihan.type !== "susun") {
+    router.replace(redirectPath as any);
+    return null;
+  }
+
+  const { isFirst, isLast, backgroundColor, previousPageColor, nextPageColor } =
+    navigationInfo;
+  const canSubmit = arrangedWords.length === currentWordSet?.word.length;
 
   return (
     <Container style={[styles.container, { backgroundColor }]}>
@@ -191,16 +263,9 @@ export default function SusunScreen({
               <Text style={styles.arrangedWordsLabel}>Susunan Kalimat:</Text>
               <View style={styles.arrangedWordsArea}>
                 {arrangedWords.length > 0 ? (
-                  arrangedWords.map((word, index) => (
-                    <TouchableOpacity
-                      key={`arranged-${index}`}
-                      style={getWordStyle(true)}
-                      onPress={() => handleWordPress(word, true)}
-                      disabled={showResult}
-                    >
-                      <Text style={styles.wordBoxText}>{word}</Text>
-                    </TouchableOpacity>
-                  ))
+                  arrangedWords.map((word, index) =>
+                    renderWordBox(word, index, true)
+                  )
                 ) : (
                   <Text style={styles.emptyAreaText}>
                     Susun kata-kata di sini
@@ -214,16 +279,9 @@ export default function SusunScreen({
                 Kata-kata yang tersedia:
               </Text>
               <View style={styles.wordsToArrange}>
-                {availableWords.map((word, index) => (
-                  <TouchableOpacity
-                    key={`available-${index}`}
-                    style={getWordStyle(false)}
-                    onPress={() => handleWordPress(word, false)}
-                    disabled={showResult}
-                  >
-                    <Text style={styles.wordBoxText}>{word}</Text>
-                  </TouchableOpacity>
-                ))}
+                {availableWords.map((word, index) =>
+                  renderWordBox(word, index, false)
+                )}
               </View>
             </View>
 
@@ -232,12 +290,12 @@ export default function SusunScreen({
                 <Text
                   style={[
                     styles.resultText,
-                    isCorrect
+                    answerComparison.isCorrect
                       ? styles.correctResultText
                       : styles.wrongResultText,
                   ]}
                 >
-                  {isCorrect ? "Benar!" : "Salah!"}
+                  {answerComparison.isCorrect ? "Benar!" : "Salah!"}
                 </Text>
                 <Text style={styles.correctAnswerText}>
                   Jawaban yang benar: {currentWordSet.answer}
@@ -262,17 +320,11 @@ export default function SusunScreen({
             styles.button,
             {
               backgroundColor: nextPageColor,
-              opacity:
-                showResult ||
-                arrangedWords.length === currentWordSet?.word.length
-                  ? 1
-                  : 0.5,
+              opacity: showResult || canSubmit ? 1 : 0.5,
             },
           ]}
           onPress={handleNext}
-          disabled={
-            !showResult && arrangedWords.length !== currentWordSet?.word.length
-          }
+          disabled={!showResult && !canSubmit}
         >
           <Text style={styles.buttonText}>
             {showResult

@@ -119,20 +119,16 @@ export default function ColorQuizScreen() {
     }
 
     // Simpan hasil setiap pertanyaan menggunakan QuizResultHelper
-    try {
-      for (let i = 0; i < answers.length; i++) {
-        const answer = answers[i];
-        await QuizResultHelper.saveAndSyncQuizResult(
-          "English",
-          "Quiz",
-          "Fill",
-          "Color",
-          i + 1, // nomor pertanyaan
-          answer.isCorrect
-        );
-      }
-    } catch (error) {
-      // Error handling - silently continue
+    for (let i = 0; i < answers.length; i++) {
+      const answer = answers[i];
+      await QuizResultHelper.saveAndSyncQuizResult(
+        "English",
+        "Quiz",
+        "Fill",
+        "Color",
+        i + 1, // nomor pertanyaan
+        answer.isCorrect
+      );
     }
 
     router.push("/(inggris)/color/quiz/answer/1" as any);

@@ -90,24 +90,20 @@ export default function PersonMatchingGame() {
       setScore(correctCount);
       setIsSubmitted(true);
     } else {
-      try {
-        // Simpan hasil drag quiz untuk setiap item
-        const entries = Object.entries(droppedPairs);
-        for (let i = 0; i < entries.length; i++) {
-          const [targetId, droppedPersonId] = entries[i];
-          const isCorrect = targetId === droppedPersonId;
+      // Simpan hasil drag quiz untuk setiap item
+      const entries = Object.entries(droppedPairs);
+      for (let i = 0; i < entries.length; i++) {
+        const [targetId, droppedPersonId] = entries[i];
+        const isCorrect = targetId === droppedPersonId;
 
-          await QuizResultHelper.saveAndSyncQuizResult(
-            "English",
-            "Quiz",
-            "Drag_n_Drop",
-            "Family",
-            i + 1, // nomor pertanyaan
-            isCorrect
-          );
-        }
-      } catch (error) {
-        // Error handling - silently continue
+        await QuizResultHelper.saveAndSyncQuizResult(
+          "English",
+          "Quiz",
+          "Drag_n_Drop",
+          "Family",
+          i + 1, // nomor pertanyaan
+          isCorrect
+        );
       }
 
       router.push("/(inggris)/family/quiz/listening" as any);

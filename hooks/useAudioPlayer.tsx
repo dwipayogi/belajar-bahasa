@@ -27,44 +27,28 @@ export const useAudio = () => {
 
   const stopAllAudio = useCallback(() => {
     allPlayersRef.current.forEach((player) => {
-      try {
-        if (player && player.playing) {
-          player.pause();
-        }
-      } catch (error) {
-        console.warn("Error stopping audio:", error);
+      if (player && player.playing) {
+        player.pause();
       }
     });
   }, []);
 
   const playTrueAnswer = useCallback(() => {
-    try {
-      stopAllAudio();
-      trueAnswerPlayer.seekTo(0);
-      trueAnswerPlayer.play();
-    } catch (error) {
-      console.warn("Error playing true answer audio:", error);
-    }
+    stopAllAudio();
+    trueAnswerPlayer.seekTo(0);
+    trueAnswerPlayer.play();
   }, [stopAllAudio, trueAnswerPlayer]);
 
   const playWrongAnswer = useCallback(() => {
-    try {
-      stopAllAudio();
-      wrongAnswerPlayer.seekTo(0);
-      wrongAnswerPlayer.play();
-    } catch (error) {
-      console.warn("Error playing wrong answer audio:", error);
-    }
+    stopAllAudio();
+    wrongAnswerPlayer.seekTo(0);
+    wrongAnswerPlayer.play();
   }, [stopAllAudio, wrongAnswerPlayer]);
 
   const playFinishQuiz = useCallback(() => {
-    try {
-      stopAllAudio();
-      finishQuizPlayer.seekTo(0);
-      finishQuizPlayer.play();
-    } catch (error) {
-      console.warn("Error playing finish quiz audio:", error);
-    }
+    stopAllAudio();
+    finishQuizPlayer.seekTo(0);
+    finishQuizPlayer.play();
   }, [stopAllAudio, finishQuizPlayer]);
 
   // Cleanup on unmount
@@ -88,27 +72,19 @@ export const useDynamicAudio = (audioSource: any) => {
 
   const playAudio = useCallback(() => {
     if (player && audioSource) {
-      try {
-        if (currentPlayerRef.current && currentPlayerRef.current.playing) {
-          currentPlayerRef.current.pause();
-        }
-
-        currentPlayerRef.current = player;
-        player.seekTo(0);
-        player.play();
-      } catch (error) {
-        console.warn("Error playing dynamic audio:", error);
+      if (currentPlayerRef.current && currentPlayerRef.current.playing) {
+        currentPlayerRef.current.pause();
       }
+
+      currentPlayerRef.current = player;
+      player.seekTo(0);
+      player.play();
     }
   }, [player, audioSource]);
 
   const stopAudio = useCallback(() => {
-    try {
-      if (currentPlayerRef.current && currentPlayerRef.current.playing) {
-        currentPlayerRef.current.pause();
-      }
-    } catch (error) {
-      console.warn("Error stopping dynamic audio:", error);
+    if (currentPlayerRef.current && currentPlayerRef.current.playing) {
+      currentPlayerRef.current.pause();
     }
   }, []);
 
