@@ -2,7 +2,7 @@ import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { useAudioPlayer } from "expo-audio";
+import { useDynamicAudio } from "@/hooks/useAudioPlayer";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -17,10 +17,10 @@ export default function ColorDetailScreen() {
   const currentId = parseInt(id as string);
   const currentColor = colors.find((color) => color.id === currentId);
   const currentAudio = colors.find((color) => color.id === currentId)?.audio;
-  const player = useAudioPlayer(currentAudio);
+  const { player, playAudio } = useDynamicAudio(currentAudio);
 
   if (!currentColor) {
-    router.replace("/(inggris)/colors");
+    router.replace("/(inggris)/color");
     return null;
   }
 
@@ -105,13 +105,7 @@ export default function ColorDetailScreen() {
       </View>
 
       <View style={styles.multiButtonContainer}>
-        <TouchableOpacity
-          style={styles.playButton}
-          onPress={() => {
-            player.seekTo(0);
-            player.play();
-          }}
-        >
+        <TouchableOpacity style={styles.playButton} onPress={playAudio}>
           <AntDesign name="sound" size={Sizes.xSmall} color="black" />
         </TouchableOpacity>
 

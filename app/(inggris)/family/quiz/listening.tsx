@@ -2,8 +2,7 @@ import { useState, useMemo } from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import { useAudioPlayer } from "expo-audio";
-import { useAudio } from "@/hooks/useAudioPlayer";
+import { useAudio, useDynamicAudio } from "@/hooks/useAudioPlayer";
 import AntDesign from "@expo/vector-icons/AntDesign";
 
 import Container from "@/components/container";
@@ -23,9 +22,11 @@ export default function FamilyListeningQuiz() {
 
   const listeningQuestions = familyQuiz.filter((q) => q.type === "listening");
   const currentQuestion = listeningQuestions[currentQuestionIndex];
-  const player = useAudioPlayer(currentQuestion?.audio);
+  const { playAudio: playQuestionAudio } = useDynamicAudio(
+    currentQuestion?.audio
+  );
 
-const { playTrueAnswer, playWrongAnswer } = useAudio();
+  const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   const getQuizOptions = (question: any) => {
     if (!question?.audio) return { options: [], correctAnswer: null };
@@ -103,13 +104,6 @@ const { playTrueAnswer, playWrongAnswer } = useAudio();
     }
   };
 
-  const playAudio = () => {
-    if (player) {
-      player.seekTo(0);
-      player.play();
-    }
-  };
-
   if (!currentQuestion) {
     return (
       <Container style={styles.container}>
@@ -138,7 +132,7 @@ const { playTrueAnswer, playWrongAnswer } = useAudio();
           Dengarkan audio dan pilih gambar yang sesuai
         </Text>
 
-        <TouchableOpacity style={styles.playButton} onPress={playAudio}>
+        <TouchableOpacity style={styles.playButton} onPress={playQuestionAudio}>
           <AntDesign name="sound" size={40} color={Colors.White} />
           <Text style={styles.playText}>Play Audio</Text>
         </TouchableOpacity>

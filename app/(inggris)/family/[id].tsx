@@ -2,7 +2,7 @@ import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { useAudioPlayer } from "expo-audio";
+import { useDynamicAudio } from "@/hooks/useAudioPlayer";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ export default function FamilyDetailScreen() {
   const currentId = parseInt(id as string);
   const currentFamily = family.find((member) => member.id === currentId);
   const currentAudio = family.find((member) => member.id === currentId)?.audio;
-  const player = useAudioPlayer(currentAudio);
+  const { playAudio } = useDynamicAudio(currentAudio);
 
   if (!currentFamily) {
     router.replace("/(inggris)/english");
@@ -75,13 +75,7 @@ export default function FamilyDetailScreen() {
       <Text style={styles.translation}>{currentFamily.translation}</Text>
 
       <View style={styles.multiButtonContainer}>
-        <TouchableOpacity
-          style={styles.playButton}
-          onPress={() => {
-            player.seekTo(0);
-            player.play();
-          }}
-        >
+        <TouchableOpacity style={styles.playButton} onPress={playAudio}>
           <AntDesign name="sound" size={Sizes.xSmall} color="black" />
         </TouchableOpacity>
 

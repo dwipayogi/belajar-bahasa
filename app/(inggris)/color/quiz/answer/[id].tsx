@@ -60,11 +60,11 @@ export default function QuizPage() {
         correct // answer
       );
 
-      if (correct) {
-        playTrueAnswer();
-      } else {
-        playWrongAnswer();
-      }
+      // if (correct) {
+      //   playTrueAnswer();
+      // } else {
+      //   playWrongAnswer();
+      // }
 
       return;
     }

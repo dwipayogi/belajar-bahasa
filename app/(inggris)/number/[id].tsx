@@ -2,7 +2,7 @@ import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import AntDesign from "@expo/vector-icons/AntDesign";
-import { useAudioPlayer } from "expo-audio";
+import { useDynamicAudio } from "@/hooks/useAudioPlayer";
 
 import Container from "@/components/container";
 import { Button, ExitButton } from "@/components/ui/button";
@@ -17,7 +17,7 @@ export default function NumberDetailScreen() {
   const currentId = parseInt(id as string);
   const currentNumber = numbers.find((num) => num.id === currentId);
   const currentAudio = numbers.find((num) => num.id === currentId)?.audio;
-  const player = useAudioPlayer(currentAudio);
+  const { playAudio } = useDynamicAudio(currentAudio);
 
   if (!currentNumber) {
     router.replace("/(inggris)/number");
@@ -84,13 +84,7 @@ export default function NumberDetailScreen() {
       </View>
 
       <View style={styles.multiButtonContainer}>
-        <TouchableOpacity
-          style={styles.playButton}
-          onPress={() => {
-            player.seekTo(0);
-            player.play();
-          }}
-        >
+        <TouchableOpacity style={styles.playButton} onPress={playAudio}>
           <AntDesign name="sound" size={Sizes.xSmall} color="black" />
         </TouchableOpacity>
 

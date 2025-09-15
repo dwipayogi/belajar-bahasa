@@ -2,7 +2,7 @@ import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { useEffect } from "react";
-import { useAudioPlayer } from "expo-audio";
+import { useDynamicAudio } from "@/hooks/useAudioPlayer";
 
 import Container from "@/components/container";
 import { ExitButton } from "@/components/ui/button";
@@ -13,14 +13,14 @@ import { UserSessionManager } from "@/utils/userSession";
 export default function EnglishScreen() {
   const router = useRouter();
   const audioSource = require("@/assets/audios/Hello.m4a");
-  const player = useAudioPlayer(audioSource);
+  const { playAudio } = useDynamicAudio(audioSource);
 
   useEffect(() => {
     const resetScores = async () => {
       // Reset skor untuk quiz English baru
       await UserSessionManager.resetScore();
     };
-    player.play();
+    playAudio();
     resetScores();
   }, []);
 
