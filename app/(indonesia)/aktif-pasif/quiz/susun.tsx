@@ -1,12 +1,11 @@
 import SusunScreen from "@/components/screens/SusunScreen";
-import { Colors } from "@/constants/Colors";
 import { quizData } from "@/data/aktif-pasif";
 
 export default function SusunQuizScreen() {
   return (
     <SusunScreen
       data={quizData}
-      title="Latihan"
+      title="Quiz"
       redirectPath="/(indonesia)/aktif-pasif/quiz/1"
       nextPath="/finish"
       category="Indonesia"

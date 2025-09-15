@@ -1,5 +1,4 @@
 import SusunScreen from "@/components/screens/SusunScreen";
-import { Colors } from "@/constants/Colors";
 import { quizData } from "@/data/perintah";
 
 export default function SusunQuizScreen() {

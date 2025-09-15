@@ -1,5 +1,4 @@
 import SusunScreen from "@/components/screens/SusunScreen";
-import { Colors } from "@/constants/Colors";
 import { latihanData } from "@/data/perintah";
 
 export default function SusunLatihanScreen() {
