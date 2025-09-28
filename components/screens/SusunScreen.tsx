@@ -257,9 +257,6 @@ export default function SusunScreen({
             </View>
 
             <View style={styles.availableWordsContainer}>
-              <Text style={styles.availableWordsLabel}>
-                Kata-kata yang tersedia:
-              </Text>
               <View style={styles.wordsToArrange}>
                 {availableWords.map((word, index) =>
                   renderWordBox(word, index, false)
@@ -396,13 +393,6 @@ const styles = StyleSheet.create({
   availableWordsContainer: {
     width: "100%",
     marginBottom: Sizes.fixMedium,
-  },
-  availableWordsLabel: {
-    fontSize: Sizes.xSmall,
-    fontFamily: "Sniglet-Regular",
-    color: Colors.White,
-    marginBottom: Sizes.fixSmall,
-    textAlign: "center",
   },
   wordsToArrange: {
     flexDirection: "row",

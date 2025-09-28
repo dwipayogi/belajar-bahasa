@@ -63,6 +63,8 @@ export default function ColorDetailScreen() {
     : Colors.White;
   const nextPageColor = nextColor
     ? getBackgroundColor(nextColor.title)
+    : isLast
+    ? Colors.Green // Change background color of "Finish" button to green
     : Colors.Black;
 
   const handleNext = () => {

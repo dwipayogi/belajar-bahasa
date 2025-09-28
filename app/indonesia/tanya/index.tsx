@@ -7,7 +7,7 @@ export default function TanyaIndex() {
       title="Mengenal dan membuat kalimat tanya"
       imageSource={require("@/assets/images/person/kalimat-tanya.svg")}
       buttonTitle="Mulai Belajar"
-      navigationPath="/indonesia/tanya/materi"
+      navigationPath="/indonesia/tanya/materi/1"
       buttonColor={Colors.Purple}
     />
   );

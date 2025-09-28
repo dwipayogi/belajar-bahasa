@@ -7,7 +7,7 @@ export default function PerintahIndex() {
       title="Mengenal dan membuat kalimat perintah"
       imageSource={require("@/assets/images/person/kalimat-perintah.svg")}
       buttonTitle="Mulai Belajar"
-      navigationPath="/indonesia/perintah/materi"
+      navigationPath="/indonesia/perintah/materi/1"
       buttonColor={Colors.Purple}
     />
   );

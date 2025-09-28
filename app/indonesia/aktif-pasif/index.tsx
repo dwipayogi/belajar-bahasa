@@ -7,7 +7,7 @@ export default function AktifPasifIndex() {
       title="Mengenal dan membuat kalimat aktif dan pasif"
       imageSource={require("@/assets/images/person/kalimat-aktif.svg")}
       buttonTitle="Mulai Belajar"
-      navigationPath="/indonesia/aktif-pasif/materi"
+      navigationPath="/indonesia/aktif-pasif/materi/1"
       buttonColor={Colors.Purple}
     />
   );
