@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: Colors.Black,
-    fontSize: Sizes.xSmall,
+    fontSize: Sizes.xSmall / 1.2,
     fontFamily: "Sniglet-Regular",
     marginBottom: Sizes.fixLarge,
     textAlign: "center",

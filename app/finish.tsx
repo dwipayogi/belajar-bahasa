@@ -20,6 +20,7 @@ export default function FinishScreen() {
   const { playFinishQuiz } = useAudio();
 
   const handleBackToHome = () => {
+    router.dismiss(15);
     if (language === "english") {
       router.push("/english");
     } else {

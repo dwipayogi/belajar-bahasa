@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 
 import Container from "@/components/container";
-import { Button } from "@/components/ui/button";
+import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
 
@@ -27,6 +27,7 @@ const MateriTemplate = memo(
 
     return (
       <Container style={styles.container}>
+        <ExitButton />
         <View style={styles.contentContainer}>
           <Text style={styles.title}>{title}</Text>
           <ScrollView
