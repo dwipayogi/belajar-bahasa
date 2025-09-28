@@ -4,7 +4,8 @@ import { Colors } from "@/constants/Colors";
 export default function TanyaIndex() {
   return (
     <Tujuan
-      title="Tujuan: Mengenal dan membuat kalimat tanya"
+      title="Mengenal dan membuat kalimat tanya"
+      imageSource={require("@/assets/images/person/kalimat-tanya.svg")}
       buttonTitle="Mulai Belajar"
       navigationPath="/indonesia/tanya/materi"
       buttonColor={Colors.Purple}

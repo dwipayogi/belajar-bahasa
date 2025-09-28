@@ -4,7 +4,8 @@ import { Colors } from "@/constants/Colors";
 export default function AjakanIndex() {
   return (
     <Tujuan
-      title="Tujuan: Mengenal dan membuat kalimat ajakan"
+      title="Mengenal dan membuat kalimat ajakan"
+      imageSource={require("@/assets/images/person/kalimat-ajakan.svg")}
       buttonTitle="Mulai Belajar"
       navigationPath="/indonesia/ajakan/materi"
       buttonColor={Colors.Purple}

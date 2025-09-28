@@ -30,14 +30,7 @@ export default function NumberQuizScreen() {
   const isFirst = currentId === 1;
   const isLast = currentId === numbersQuiz.length;
 
-  const backgroundColors = [
-    Colors.LightBlue,
-    Colors.Purple,
-    Colors.Green,
-    Colors.Pink,
-    Colors.Orange,
-    Colors.Yellow,
-  ];
+  const backgroundColors = [Colors.LightBlue, Colors.Purple, Colors.Yellow];
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
@@ -92,12 +85,6 @@ export default function NumberQuizScreen() {
     }
 
     setShowResult(true);
-  };
-
-  const handlePrevious = () => {
-    if (!isFirst) {
-      router.push(`/english/number/quiz/${currentId - 1}` as any);
-    }
   };
 
   const renderImageOption = (count: number, index: number) => {
@@ -167,14 +154,6 @@ export default function NumberQuizScreen() {
       </View>
 
       <View style={styles.buttonContainer}>
-        {!isFirst && (
-          <Button
-            title="Previous"
-            textColor={Colors.White}
-            style={[styles.button, { backgroundColor: previousPageColor }]}
-            onPress={handlePrevious}
-          />
-        )}
         <Button
           title={showResult ? (isLast ? "Finish" : "Next") : "Submit"}
           textColor={Colors.White}

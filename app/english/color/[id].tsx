@@ -104,6 +104,20 @@ export default function ColorDetailScreen() {
         </Text>
       </View>
 
+      <Text
+        style={[
+          styles.translation,
+          {
+            color:
+              currentColor.title.toLowerCase() === "black"
+                ? Colors.Black
+                : Colors.White,
+          },
+        ]}
+      >
+        {currentColor.translation}
+      </Text>
+
       <View style={styles.multiButtonContainer}>
         <TouchableOpacity style={styles.playButton} onPress={playAudio}>
           <AntDesign name="sound" size={Sizes.xSmall} color="black" />
@@ -167,6 +181,11 @@ const styles = StyleSheet.create({
     textShadowColor: "rgba(0, 0, 0, 0.5)",
     textShadowOffset: { width: 1, height: 1 },
     textShadowRadius: 2,
+  },
+  translation: {
+    fontSize: Sizes.xSmall,
+    fontFamily: "Sniglet-Regular",
+    textAlign: "center",
   },
   multiButtonContainer: {
     flexDirection: "column",

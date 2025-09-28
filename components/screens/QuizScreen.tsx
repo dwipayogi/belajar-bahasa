@@ -28,18 +28,6 @@ interface QuizScreenProps {
   originalData?: QuizData[];
 }
 
-const BACKGROUND_COLORS = [
-  Colors.LightBlue,
-  Colors.Purple,
-  Colors.Green,
-  Colors.Pink,
-  Colors.Orange,
-  Colors.Yellow,
-] as const;
-
-const getColorByIndex = (index: number) =>
-  BACKGROUND_COLORS[index % BACKGROUND_COLORS.length];
-
 export default function QuizScreen({
   data,
   title,
@@ -69,14 +57,6 @@ export default function QuizScreen({
     const isFirst = currentId === 1;
     const isLast = currentId === choiceFiltered.length;
 
-    const backgroundColor = getColorByIndex(currentId - 1);
-    const previousPageColor =
-      currentId > 1 ? getColorByIndex(currentId - 2) : Colors.White;
-    const nextPageColor =
-      currentId < choiceFiltered.length
-        ? getColorByIndex(currentId)
-        : Colors.Black;
-
     return {
       choiceData: choiceFiltered,
       currentItem: current,
@@ -84,9 +64,6 @@ export default function QuizScreen({
       navigationInfo: {
         isFirst,
         isLast,
-        backgroundColor,
-        previousPageColor,
-        nextPageColor,
       },
     };
   }, [data, originalData, currentId]);
@@ -218,11 +195,10 @@ export default function QuizScreen({
     return null;
   }
 
-  const { isFirst, isLast, backgroundColor, previousPageColor, nextPageColor } =
-    navigationInfo;
+  const { isFirst, isLast } = navigationInfo;
 
   return (
-    <Container style={[styles.container, { backgroundColor }]}>
+    <Container style={styles.container}>
       <ExitButton />
 
       <View style={styles.headerContainer}>
@@ -241,8 +217,8 @@ export default function QuizScreen({
         {showPreviousButton && !isFirst && (
           <Button
             title="Kembali"
-            textColor={Colors.White}
-            style={[styles.button, { backgroundColor: previousPageColor }]}
+            textColor={Colors.Black}
+            style={[styles.button, styles.previousButton]}
             onPress={handlePrevious}
           />
         )}
@@ -251,10 +227,8 @@ export default function QuizScreen({
           textColor={Colors.White}
           style={[
             styles.button,
-            {
-              backgroundColor: nextPageColor,
-              opacity: !showResult && !selectedAnswer ? 0.5 : 1,
-            },
+            styles.nextButton,
+            { opacity: !showResult && !selectedAnswer ? 0.5 : 1 },
           ]}
           onPress={handleNext}
           disabled={!showResult && !selectedAnswer}
@@ -317,6 +291,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     padding: Sizes.fixMedium,
+    backgroundColor: Colors.LightBlue,
   },
   headerContainer: {
     alignItems: "center",
@@ -358,5 +333,11 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.fixLarge,
     flex: 1,
     minWidth: 100,
+  },
+  previousButton: {
+    backgroundColor: Colors.Yellow,
+  },
+  nextButton: {
+    backgroundColor: Colors.Purple,
   },
 });

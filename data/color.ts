@@ -28,54 +28,63 @@ export const colors = [
   {
     id: 1,
     title: "Red",
+    translation: "Merah",
     image: require("@/assets/images/icon/backpack.svg"),
     audio: require("@/assets/audios/Red.m4a")
   },
   {
     id: 2,
     title: "Blue",
+    translation: "Biru",
     image: require("@/assets/images/icon/eraser.svg"),
     audio: require("@/assets/audios/Blue.m4a")
   },
   {
     id: 3,
     title: "Green",
+    translation: "Hijau",
     image: require("@/assets/images/icon/book.svg"),
     audio: require("@/assets/audios/Green.m4a")
   },
   {
     id: 4,
     title: "Yellow",
+    translation: "Kuning",
     image: require("@/assets/images/icon/ruler.svg"),
     audio: require("@/assets/audios/Yellow.m4a")
   },
   {
     id: 5,
     title: "Purple",
+    translation: "Ungu",
     image: require("@/assets/images/icon/balon.svg"),
     audio: require("@/assets/audios/Purple.m4a")
   },
   {
     id: 6,
     title: "Pink",
+      translation: "Merah Muda",
     image: require("@/assets/images/icon/flower.svg"),
     audio: require("@/assets/audios/Pink.m4a")
   },
   {
     id: 7,
     title: "Orange",
+    translation: "Oranye",
     image: require("@/assets/images/icon/ball.svg"),
     audio: require("@/assets/audios/Orange.m4a")
   },
   {
     id: 8,
     title: "Black",
+    translation: "Hitam",
     image: require("@/assets/images/icon/star.svg"),
     audio: require("@/assets/audios/Black.m4a")
   },
   {
     id: 9,
     title: "White",
+    translation: "Putih",
     image: require("@/assets/images/icon/moon.svg"),
     audio: require("@/assets/audios/White.m4a")
   }

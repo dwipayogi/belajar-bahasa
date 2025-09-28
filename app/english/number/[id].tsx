@@ -80,7 +80,7 @@ export default function NumberDetailScreen() {
       </View>
       <View style={styles.textContainer}>
         <Text style={styles.subtitle}>{currentNumber.title}</Text>
-        <Text style={styles.pronunciation}>{currentNumber.pronounced}</Text>
+        <Text style={styles.translation}>{currentNumber.translation}</Text>
       </View>
 
       <View style={styles.multiButtonContainer}>
@@ -160,8 +160,8 @@ const styles = StyleSheet.create({
     color: Colors.White,
     marginBottom: 10,
   },
-  pronunciation: {
-    fontSize: Sizes.small,
+  translation: {
+    fontSize: Sizes.xSmall,
     fontFamily: "Sniglet-Regular",
     color: Colors.White,
   },

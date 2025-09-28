@@ -17,8 +17,8 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    "Sniglet-Regular": require("@/assets/fonts/Sniglet-Regular.ttf"),
-    "Sniglet-ExtraBold": require("@/assets/fonts/Sniglet-ExtraBold.ttf"),
+    "Sniglet-Regular": require("@/assets/fonts/RobotoSlab-Regular.ttf"),
+    "Sniglet-ExtraBold": require("@/assets/fonts/RobotoSlab-ExtraBold.ttf"),
   });
 
   useEffect(() => {

@@ -69,7 +69,6 @@ export default function FamilyDetailScreen() {
       </View>
       <View style={styles.textContainer}>
         <Text style={styles.title}>{currentFamily.title}</Text>
-        <Text style={styles.pronunciation}>{currentFamily.pronounced}</Text>
       </View>
 
       <Text style={styles.translation}>{currentFamily.translation}</Text>
@@ -125,12 +124,6 @@ const styles = StyleSheet.create({
   },
   textContainer: {
     alignItems: "center",
-  },
-  pronunciation: {
-    fontSize: Sizes.small,
-    fontFamily: "Sniglet-Regular",
-    color: Colors.White,
-    marginBottom: 10,
   },
   translation: {
     fontSize: Sizes.xSmall,

@@ -32,15 +32,7 @@ interface SusunScreenProps {
   showBackButton?: boolean;
 }
 
-const BACKGROUND_COLORS = [
-  Colors.LightBlue,
-  Colors.Yellow,
-  Colors.Purple,
-] as const;
 const AUDIO_DELAY = 500;
-
-const getColorByIndex = (index: number) =>
-  BACKGROUND_COLORS[index % BACKGROUND_COLORS.length];
 
 const shuffleArray = (array: string[]) =>
   [...array].sort(() => Math.random() - 0.5);
@@ -71,20 +63,11 @@ export default function SusunScreen({
     const isFirst = currentId === 1;
     const isLast = currentId === data.length;
 
-    const backgroundColor = getColorByIndex(currentId - 1);
-    const previousPageColor =
-      currentId > 1 ? getColorByIndex(currentId - 2) : Colors.White;
-    const nextPageColor =
-      currentId < data.length ? getColorByIndex(currentId) : Colors.Black;
-
     return {
       currentLatihan: current,
       navigationInfo: {
         isFirst,
         isLast,
-        backgroundColor,
-        previousPageColor,
-        nextPageColor,
       },
     };
   }, [data, currentId]);
@@ -238,12 +221,11 @@ export default function SusunScreen({
     return null;
   }
 
-  const { isFirst, isLast, backgroundColor, previousPageColor, nextPageColor } =
-    navigationInfo;
+  const { isFirst, isLast } = navigationInfo;
   const canSubmit = arrangedWords.length === currentWordSet?.word.length;
 
   return (
-    <Container style={[styles.container, { backgroundColor }]}>
+    <Container style={styles.container}>
       <ExitButton />
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.instruction}>
@@ -287,14 +269,7 @@ export default function SusunScreen({
 
             {showResult && (
               <View style={styles.resultContainer}>
-                <Text
-                  style={[
-                    styles.resultText,
-                    answerComparison.isCorrect
-                      ? styles.correctResultText
-                      : styles.wrongResultText,
-                  ]}
-                >
+                <Text style={styles.resultText}>
                   {answerComparison.isCorrect ? "Benar!" : "Salah!"}
                 </Text>
                 <Text style={styles.correctAnswerText}>
@@ -309,19 +284,19 @@ export default function SusunScreen({
       <View style={styles.buttonContainer}>
         {showBackButton && (currentWordSetIndex > 0 || !isFirst) && (
           <TouchableOpacity
-            style={[styles.button, { backgroundColor: previousPageColor }]}
+            style={[styles.button, styles.previousButton]}
             onPress={handlePrevious}
           >
-            <Text style={styles.buttonText}>Kembali</Text>
+            <Text style={[styles.buttonText, styles.previousButtonText]}>
+              Kembali
+            </Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity
           style={[
             styles.button,
-            {
-              backgroundColor: nextPageColor,
-              opacity: showResult || canSubmit ? 1 : 0.5,
-            },
+            styles.nextButton,
+            { opacity: showResult || canSubmit ? 1 : 0.5 },
           ]}
           onPress={handleNext}
           disabled={!showResult && !canSubmit}
@@ -347,6 +322,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-around",
     alignItems: "center",
     padding: Sizes.fixMedium,
+    backgroundColor: Colors.Purple,
   },
   title: {
     fontFamily: "Sniglet-ExtraBold",
@@ -468,14 +444,10 @@ const styles = StyleSheet.create({
   },
   resultText: {
     fontSize: Sizes.xSmall,
+    color: Colors.White,
+
     fontFamily: "Sniglet-ExtraBold",
     marginBottom: Sizes.fixSmall,
-  },
-  correctResultText: {
-    color: "#4CAF50",
-  },
-  wrongResultText: {
-    color: "#F44336",
   },
   correctAnswerText: {
     fontSize: Sizes.xSmall / 1.2,
@@ -501,5 +473,14 @@ const styles = StyleSheet.create({
     fontFamily: "Sniglet-ExtraBold",
     color: Colors.White,
     fontSize: Sizes.xSmall,
+  },
+  previousButton: {
+    backgroundColor: Colors.Yellow,
+  },
+  nextButton: {
+    backgroundColor: Colors.LightBlue,
+  },
+  previousButtonText: {
+    color: Colors.Black,
   },
 });
