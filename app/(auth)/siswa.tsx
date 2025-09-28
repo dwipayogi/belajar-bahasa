@@ -17,9 +17,16 @@ export default function SiswaScreen() {
       Alert.alert("Nama tidak boleh kosong");
       return;
     }
+
+    const formattedName = name
+      .trim()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(" ");
+
     setIsLoading(true);
     try {
-      await UserSessionManager.initializeSession(name, "siswa");
+      await UserSessionManager.initializeSession(formattedName, "siswa");
       router.push("/language");
     } catch (error) {
       Alert.alert("Error", "Terjadi kesalahan saat login. Silakan coba lagi.");

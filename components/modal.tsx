@@ -1,11 +1,12 @@
-import { useRouter } from "expo-router";
+import { useRouter, usePathname } from "expo-router";
 import { Modal, View, Text, StyleSheet } from "react-native";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import { useModal } from "@/hooks/useModal";
-import Sizes from "@/constants/Sizes";
 import { UserSessionManager } from "@/utils/userSession";
+import Sizes from "@/constants/Sizes";
 
 interface ConfirmationModalProps {
   visible?: boolean;
@@ -16,16 +17,57 @@ interface ConfirmationModalProps {
 
 const ConfirmationModal: React.FC<ConfirmationModalProps> = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const { modalVisible, hideModal, modalTitle, modalMessage } = useModal();
+  const [currentLanguage, setCurrentLanguage] = useState<
+    "indonesia" | "english"
+  >("indonesia");
+
+  useEffect(() => {
+    const getCurrentLanguage = async () => {
+      const session = await UserSessionManager.getUserSession();
+      if (session) {
+        setCurrentLanguage(session.currentLanguage);
+      }
+    };
+
+    if (modalVisible) {
+      getCurrentLanguage();
+    }
+  }, [modalVisible]);
 
   async function handleExit() {
     try {
-      // Hapus semua data AsyncStorage
-      await UserSessionManager.clearAllData();
       hideModal();
-      router.push("/" as any);
+
+      // Tentukan route berdasarkan bahasa dan posisi saat ini
+      const isInIndonesiaSection =
+        pathname.startsWith("/indonesia")
+      const isInEnglishSection =
+        pathname.startsWith("/english")
+      const isAtIndonesiaHome =
+        pathname === "/indonesia";
+      const isAtEnglishHome =
+        pathname === "/english";
+      const isAtMainHome = pathname === "/" || pathname === "";
+
+      if (isAtMainHome) {
+        // Jika sudah di home utama, tetap di home
+        router.push("/" as any);
+      } else if (isAtIndonesiaHome || isAtEnglishHome) {
+        // Jika sudah di home bahasa, kembali ke menu awal
+        router.push("/" as any);
+      } else if (currentLanguage === "indonesia" && isInIndonesiaSection) {
+        // Jika di bagian Indonesia tapi bukan di home Indonesia, ke home Indonesia
+        router.push("/indonesia" as any);
+      } else if (currentLanguage === "english" && isInEnglishSection) {
+        // Jika di bagian English tapi bukan di home English, ke home English
+        router.push("/english" as any);
+      } else {
+        // Default: kembali ke menu awal
+        router.push("/" as any);
+      }
     } catch (error) {
-      // Tetap lanjutkan ke home meskipun ada error
       hideModal();
       router.push("/" as any);
     }
@@ -111,6 +153,7 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
+    minHeight: 40,
   },
   cancelButton: {
     backgroundColor: Colors.Yellow,

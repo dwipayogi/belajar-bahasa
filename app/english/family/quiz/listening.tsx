@@ -1,0 +1,327 @@
+import { useState, useMemo } from "react";
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import { Image } from "expo-image";
+import { useRouter } from "expo-router";
+import { useAudio, useDynamicAudio } from "@/hooks/useAudioPlayer";
+import AntDesign from "@expo/vector-icons/AntDesign";
+
+import Container from "@/components/container";
+import { ExitButton, Button } from "@/components/ui/button";
+import { Colors } from "@/constants/Colors";
+import Sizes from "@/constants/Sizes";
+import { family, familyQuiz } from "@/data/family";
+import { QuizResultHelper } from "@/utils/userSession";
+
+export default function FamilyListeningQuiz() {
+  const router = useRouter();
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [showResult, setShowResult] = useState(false);
+  const [hasAnswered, setHasAnswered] = useState(false);
+
+  const listeningQuestions = familyQuiz.filter((q) => q.type === "listening");
+  const currentQuestion = listeningQuestions[currentQuestionIndex];
+  const { playAudio: playQuestionAudio } = useDynamicAudio(
+    currentQuestion?.audio
+  );
+
+  const { playTrueAnswer, playWrongAnswer } = useAudio();
+
+  const getQuizOptions = (question: any) => {
+    if (!question?.audio) return { options: [], correctAnswer: null };
+
+    const correctFamily = family.find((f) => f.audio === question.audio);
+    if (!correctFamily) return { options: [], correctAnswer: null };
+
+    const wrongAnswers = family
+      .filter((f) => f.id !== correctFamily.id)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3);
+
+    const allOptions = [correctFamily, ...wrongAnswers].sort(
+      () => Math.random() - 0.5
+    );
+
+    return { options: allOptions, correctAnswer: correctFamily };
+  };
+
+  const currentQuizData = useMemo(() => {
+    return getQuizOptions(currentQuestion);
+  }, [currentQuestionIndex]);
+
+  const quizOptions = currentQuizData.options;
+  const correctAnswer = currentQuizData.correctAnswer;
+
+  const handleAnswerSelect = (selectedFamily: any) => {
+    if (!showResult) {
+      setSelectedAnswer(selectedFamily.id.toString());
+    }
+  };
+
+  const handleSubmit = async () => {
+    if (!selectedAnswer) {
+      Alert.alert("Warning", "Please select an answer first!");
+      return;
+    }
+
+    setHasAnswered(true);
+    const isCorrect = selectedAnswer === correctAnswer?.id.toString();
+
+    // Simpan hasil quiz untuk pertanyaan ini
+    await QuizResultHelper.saveAndSyncQuizResult(
+      "English",
+      "Quiz",
+      "Listening",
+      "Family",
+      currentQuestionIndex + 1, // nomor pertanyaan
+      isCorrect
+    );
+
+    if (isCorrect) {
+      setScore(score + 1);
+      playTrueAnswer();
+    } else {
+      playWrongAnswer();
+    }
+
+    setShowResult(true);
+  };
+
+  const handleNext = async () => {
+    if (showResult) {
+      if (currentQuestionIndex < listeningQuestions.length - 1) {
+        setCurrentQuestionIndex(currentQuestionIndex + 1);
+        setSelectedAnswer(null);
+        setShowResult(false);
+        setHasAnswered(false);
+      } else {
+        // Quiz selesai, navigasi ke halaman finish
+        router.push("/finish" as any);
+      }
+    } else {
+      handleSubmit();
+    }
+  };
+
+  if (!currentQuestion) {
+    return (
+      <Container style={styles.container}>
+        <Text style={styles.title}>No listening questions available</Text>
+        <Button
+          title="Back to Family"
+          onPress={() => router.push("/english/family" as any)}
+        />
+      </Container>
+    );
+  }
+
+  return (
+    <Container style={styles.container}>
+      <ExitButton />
+
+      <View style={styles.header}>
+        <Text style={styles.title}>Listen and Choose</Text>
+        <Text style={styles.progress}>
+          {currentQuestionIndex + 1} / {listeningQuestions.length}
+        </Text>
+      </View>
+
+      <View style={styles.audioSection}>
+        <Text style={styles.instruction}>
+          Dengarkan audio dan pilih gambar yang sesuai
+        </Text>
+
+        <TouchableOpacity style={styles.playButton} onPress={playQuestionAudio}>
+          <AntDesign name="sound" size={40} color={Colors.White} />
+          <Text style={styles.playText}>Play Audio</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.optionsContainer}>
+        {quizOptions.map((option, index) => {
+          const isSelected = selectedAnswer === option.id.toString();
+          const isCorrect = option.id === correctAnswer?.id;
+          const isWrong = showResult && isSelected && !isCorrect;
+          const showCorrect = showResult && isCorrect;
+
+          return (
+            <TouchableOpacity
+              key={option.id}
+              style={[
+                styles.optionCard,
+                isSelected && styles.selectedOption,
+                showCorrect && styles.correctOption,
+                isWrong && styles.wrongOption,
+                showResult &&
+                  !isCorrect &&
+                  !isSelected &&
+                  styles.disabledOption,
+              ]}
+              onPress={() => handleAnswerSelect(option)}
+              disabled={showResult}
+            >
+              <Image source={option.image} style={styles.optionImage} />
+
+              {showResult && isCorrect && (
+                <View style={styles.resultIcon}>
+                  <AntDesign
+                    name="checkcircle"
+                    size={24}
+                    color={Colors.White}
+                  />
+                </View>
+              )}
+              {isWrong && (
+                <View style={styles.resultIcon}>
+                  <AntDesign
+                    name="closecircle"
+                    size={24}
+                    color={Colors.White}
+                  />
+                </View>
+              )}
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={[
+            styles.button,
+            {
+              backgroundColor: showResult ? Colors.Green : Colors.Purple,
+              opacity: !showResult && !selectedAnswer ? 0.5 : 1,
+            },
+          ]}
+          onPress={handleNext}
+          disabled={!showResult && !selectedAnswer}
+        >
+          <Text style={styles.buttonText}>
+            {showResult
+              ? currentQuestionIndex < listeningQuestions.length - 1
+                ? "Next"
+                : "Finish"
+              : "Submit"}
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </Container>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.LightBlue,
+    padding: Sizes.fixMedium,
+    justifyContent: "space-around",
+    alignItems: "center",
+  },
+  header: {
+    alignItems: "center",
+    marginBottom: Sizes.fixLarge,
+  },
+  title: {
+    fontSize: Sizes.small,
+    fontFamily: "Sniglet-ExtraBold",
+    color: Colors.White,
+    textAlign: "center",
+  },
+  progress: {
+    fontSize: Sizes.xSmall,
+    fontFamily: "Sniglet-Regular",
+    color: Colors.White,
+    marginTop: Sizes.fixSmall,
+  },
+  audioSection: {
+    alignItems: "center",
+    marginBottom: Sizes.fixLarge,
+  },
+  instruction: {
+    fontSize: Sizes.xSmall,
+    fontFamily: "Sniglet-Regular",
+    color: Colors.White,
+    textAlign: "center",
+    marginBottom: Sizes.fixMedium,
+  },
+  playButton: {
+    backgroundColor: Colors.Purple,
+    paddingVertical: Sizes.fixMedium,
+    paddingHorizontal: Sizes.fixLarge,
+    borderRadius: Sizes.fixLarge,
+    alignItems: "center",
+    justifyContent: "center",
+    flexDirection: "row",
+    gap: Sizes.fixSmall,
+  },
+  playText: {
+    fontSize: Sizes.xSmall,
+    fontFamily: "Sniglet-ExtraBold",
+    color: Colors.White,
+  },
+  optionsContainer: {
+    flex: 1,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    gap: Sizes.fixMedium,
+    width: "90%",
+  },
+  optionCard: {
+    width: "47%",
+    backgroundColor: Colors.White,
+    borderRadius: Sizes.fixMedium,
+    padding: Sizes.fixLarge,
+    alignItems: "center",
+    borderWidth: 5,
+    borderColor: Colors.White,
+    aspectRatio: 1,
+    justifyContent: "center",
+  },
+  selectedOption: {
+    backgroundColor: "rgba(255, 255, 255, 0.3)",
+    borderColor: Colors.Yellow,
+  },
+  correctOption: {
+    backgroundColor: "rgba(76, 175, 80, 0.8)",
+    borderColor: "#4CAF50",
+  },
+  wrongOption: {
+    backgroundColor: "rgba(244, 67, 54, 0.8)",
+    borderColor: "#F44336",
+  },
+  disabledOption: {
+    opacity: 0.5,
+  },
+  optionImage: {
+    width: "80%",
+    height: "80%",
+    resizeMode: "contain",
+  },
+  resultIcon: {
+    position: "absolute",
+    top: 5,
+    right: 5,
+  },
+  buttonContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    width: "100%",
+    marginTop: Sizes.fixMedium,
+  },
+  button: {
+    paddingVertical: Sizes.fixMedium,
+    paddingHorizontal: Sizes.fixLarge,
+    borderRadius: Sizes.fixLarge,
+    width: "100%",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  buttonText: {
+    fontFamily: "Sniglet-ExtraBold",
+    color: Colors.White,
+    fontSize: Sizes.xSmall,
+  },
+});

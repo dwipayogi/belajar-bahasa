@@ -15,7 +15,7 @@ export const latihanData = [
     type: "pilihan",
     question: "Kalimat perintah yang menggunakan akhiran '-kan' adalah:",
     options: [
-      { id: "a", text: "Bacalah halaman ini." },
+      { id: "a", text: "Bacalah halaman ini!" },
       { id: "b", text: "Ambilkan air minum untuk saya!" },
       { id: "c", text: "Ia sedang tidur." },
     ],

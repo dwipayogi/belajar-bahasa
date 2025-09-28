@@ -33,7 +33,6 @@ export default function FinishScreen() {
     return Math.round(percentage);
   };
 
-
   useEffect(() => {
     const fetchData = async () => {
       const session = await UserSessionManager.getUserSession();
@@ -52,7 +51,7 @@ export default function FinishScreen() {
         // Save the updated session
         await UserSessionManager.updateSessionCount(session.currentLanguage);
 
-          // Kirim hasil quiz ke server
+        // Kirim hasil quiz ke server
         await QuizResultHelper.sendQuizResultToServer();
       }
     };
@@ -78,12 +77,12 @@ export default function FinishScreen() {
           Benar: {benar} | Salah: {salah}
         </Text>
       </View>
-        <Button
-          title="Selesai"
-          textColor={Colors.White}
-          onPress={handleBackToHome}
-          style={styles.button}
-        />
+      <Button
+        title="Selesai"
+        textColor={Colors.White}
+        onPress={handleBackToHome}
+        style={styles.button}
+      />
     </Container>
   );
 }
