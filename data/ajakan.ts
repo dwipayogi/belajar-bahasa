@@ -2,9 +2,9 @@ export const latihanData = [
   {
     id: 1,
     type: "pilihan",
-    question: "Pilih kalimat yang merupakan kalimat ajakan",
+    question: "Pilih kalimat yang merupakan kalimat ajakan!",
     options: [
-      { id: "a", text: "Mari kita belajar bersama." },
+      { id: "a", text: "Mari kita belajar bersama!" },
       { id: "b", text: "Ibu memasak di dapur." },
       { id: "c", text: "Burung terbang tinggi." },
     ],
@@ -13,10 +13,10 @@ export const latihanData = [
   {
     id: 2,
     type: "pilihan",
-    question: "Kalimat ajakan yang benar adalah:",
+    question: "Kalimat ajakan yang benar adalah ...",
     options: [
       { id: "a", text: "Ayah membaca buku." },
-      { id: "b", text: "Ayo kita bermain bola!" },
+      { id: "b", text: "Ayo, kita bermain bola!" },
       { id: "c", text: "Kucing tidur di sofa." },
     ],
     answer: "b",
@@ -24,7 +24,7 @@ export const latihanData = [
   {
     id: 3,
     type: "susun",
-    question: "Susun kata menjadi kalimat ajakan:",
+    question: "Susun kata menjadi kalimat ajakan yang benar!",
     words: [
       {
         id: "1",
@@ -49,9 +49,9 @@ export const quizData = [
   {
     id: 1,
     type: "pilihan",
-    question: "Pilih kalimat ajakan yang benar:",
+    question: "Pilih kalimat ajakan yang benar!",
     options: [
-      { id: "a", text: "Ayo kita menjaga lingkungan." },
+      { id: "a", text: "Ayo, kita menjaga lingkungan!" },
       { id: "b", text: "Burung berkicau di pagi hari." },
       { id: "c", text: "Anak-anak bermain di taman." },
     ],
@@ -71,7 +71,7 @@ export const quizData = [
   {
     id: 3,
     type: "susun",
-    question: "Susun kata menjadi kalimat ajakan yang sesuai:",
+    question: "Susun kata menjadi kalimat ajakan yang benar!",
     words: [
       {
         id: "1",

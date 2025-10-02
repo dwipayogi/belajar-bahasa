@@ -14,7 +14,7 @@ export const latihanData = [
     id: 2,
     type: "pilihan",
     question:
-      "Ubah kalimat aktif 'Ibu memasak nasi' menjadi kalimat pasif yang benar:",
+      "Ubah kalimat aktif 'Ibu memasak nasi' menjadi kalimat pasif yang benar!",
     options: [
       { id: "a", text: "Nasi dimasak ibu" },
       { id: "b", text: "Ibu dimasak nasi" },
@@ -25,7 +25,7 @@ export const latihanData = [
   {
     id: 3,
     type: "susun",
-    question: "Susun kata-kata berikut menjadi kalimat pasif yang benar:",
+    question: "Susun kata-kata berikut menjadi kalimat pasif yang benar!",
     words: [
       {
         id: "1",
@@ -47,7 +47,7 @@ export const latihanData = [
   {
     id: 4,
     type: "susun",
-    question: "Susun kata-kata berikut menjadi kalimat aktif yang benar:",
+    question: "Susun kata-kata berikut menjadi kalimat aktif yang benar!",
     words: [
       {
         id: "1",
@@ -84,7 +84,7 @@ export const quizData = [
     id: 2,
     type: "pilihan",
     question:
-      "Pilih bentuk pasif dari kalimat aktif: 'Guru menjelaskan pelajaran.'",
+      "Pilih bentuk pasif dari kalimat aktif: 'Guru menjelaskan pelajaran.'!",
     options: [
       { id: "a", text: "Pelajaran dijelaskan guru." },
       { id: "b", text: "Guru dijelaskan pelajaran." },

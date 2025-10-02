@@ -2,7 +2,7 @@ export const latihanData = [
   {
     id: 1,
     type: "pilihan",
-    question: "Pilih kalimat yang merupakan kalimat tanya:",
+    question: "Pilih kalimat yang merupakan kalimat tanya!",
     options: [
       { id: "a", text: "Apakah kamu sudah makan?" },
       { id: "b", text: "Saya sudah makan." },
@@ -13,7 +13,7 @@ export const latihanData = [
   {
     id: 2,
     type: "pilihan",
-    question: "Kalimat tanya yang menggunakan kata 'mengapa' adalah:",
+    question: "Kalimat tanya yang menggunakan kata 'mengapa' adalah ...",
     options: [
       { id: "a", text: "Siapa yang datang pagi ini?" },
       { id: "b", text: "Mengapa kamu terlambat?" },
@@ -24,7 +24,7 @@ export const latihanData = [
   {
     id: 3,
     type: "susun",
-    question: "Susun kata menjadi kalimat tanya yang benar:",
+    question: "Susun kata menjadi kalimat tanya yang benar!",
     words: [
       {
         id: "1",
@@ -61,7 +61,7 @@ export const quizData = [
     id: 2,
     type: "pilihan",
     question:
-      "Kalimat tanya yang menanyakan tempat diawali dengan kata 'di mana' adalah:",
+      "Kalimat tanya yang menanyakan tempat diawali dengan kata 'di mana' adalah ...",
     options: [
       { id: "a", text: "Di mana kamu menyimpan kunci?" },
       { id: "b", text: "Kamu menyimpan kunci di meja." },
@@ -72,7 +72,7 @@ export const quizData = [
   {
     id: 3,
     type: "susun",
-    question: "Susun kata berikut menjadi kalimat tanya yang tepat:",
+    question: "Susun kata berikut menjadi kalimat tanya yang tepat!",
     words: [
       {
         id: "1",

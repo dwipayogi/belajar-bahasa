@@ -1,4 +1,10 @@
-import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
+import {
+  Text,
+  StyleSheet,
+  View,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState, useMemo, useCallback } from "react";
 import { useAudio } from "@/hooks/useAudioPlayer";
@@ -201,39 +207,44 @@ export default function QuizScreen({
     <Container style={styles.container}>
       <ExitButton />
 
-      <View style={styles.headerContainer}>
-        <Text style={styles.headerTitle}>{title}</Text>
-      </View>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.headerContainer}>
+          <Text style={styles.headerTitle}>{title}</Text>
+        </View>
 
-      <View style={styles.questionContainer}>
-        <Text style={styles.questionText}>{currentItem.question}</Text>
-      </View>
+        <View style={styles.questionContainer}>
+          <Text style={styles.questionText}>{currentItem.question}</Text>
+        </View>
 
-      <View style={styles.optionsContainer}>
-        {currentItem.options?.map(renderOption)}
-      </View>
+        <View style={styles.optionsContainer}>
+          {currentItem.options?.map(renderOption)}
+        </View>
 
-      <View style={styles.buttonContainer}>
-        {showPreviousButton && !isFirst && (
+        <View style={styles.buttonContainer}>
+          {showPreviousButton && !isFirst && (
+            <Button
+              title="Kembali"
+              textColor={Colors.Black}
+              style={[styles.button, styles.previousButton]}
+              onPress={handlePrevious}
+            />
+          )}
           <Button
-            title="Kembali"
-            textColor={Colors.Black}
-            style={[styles.button, styles.previousButton]}
-            onPress={handlePrevious}
+            title={showResult ? (isLast ? "Selesai" : "Lanjut") : "Kirim"}
+            textColor={Colors.White}
+            style={[
+              styles.button,
+              styles.nextButton,
+              { opacity: !showResult && !selectedAnswer ? 0.5 : 1 },
+            ]}
+            onPress={handleNext}
+            disabled={!showResult && !selectedAnswer}
           />
-        )}
-        <Button
-          title={showResult ? (isLast ? "Selesai" : "Lanjut") : "Kirim"}
-          textColor={Colors.White}
-          style={[
-            styles.button,
-            styles.nextButton,
-            { opacity: !showResult && !selectedAnswer ? 0.5 : 1 },
-          ]}
-          onPress={handleNext}
-          disabled={!showResult && !selectedAnswer}
-        />
-      </View>
+        </View>
+      </ScrollView>
     </Container>
   );
 }
@@ -288,10 +299,14 @@ const optionStyles = {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "space-between",
-    alignItems: "center",
     padding: Sizes.fixMedium,
     backgroundColor: Colors.LightBlue,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingBottom: Sizes.fixMedium,
   },
   headerContainer: {
     alignItems: "center",
@@ -318,15 +333,13 @@ const styles = StyleSheet.create({
   optionsContainer: {
     width: "100%",
     gap: Sizes.fixSmall,
-    flex: 1,
-    justifyContent: "center",
   },
   buttonContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     width: "100%",
     gap: Sizes.fixSmall,
-    marginBottom: Sizes.fixMedium,
+    marginTop: Sizes.fixLarge,
   },
   button: {
     paddingVertical: Sizes.fixMedium,

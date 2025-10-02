@@ -2,7 +2,7 @@ export const latihanData = [
   {
     id: 1,
     type: "pilihan",
-    question: "Pilih kalimat yang merupakan kalimat perintah:",
+    question: "Pilih kalimat yang merupakan kalimat perintah!",
     options: [
       { id: "a", text: "Tolong ambilkan buku itu!" },
       { id: "b", text: "Saya membaca buku setiap hari." },
@@ -13,7 +13,7 @@ export const latihanData = [
   {
     id: 2,
     type: "pilihan",
-    question: "Kalimat perintah yang menggunakan akhiran '-kan' adalah:",
+    question: "Kalimat perintah yang menggunakan akhiran '-kan' adalah ...",
     options: [
       { id: "a", text: "Bacalah halaman ini!" },
       { id: "b", text: "Ambilkan air minum untuk saya!" },
@@ -24,7 +24,7 @@ export const latihanData = [
   {
     id: 3,
     type: "susun",
-    question: "Susun kata menjadi kalimat perintah yang benar:",
+    question: "Susun kata menjadi kalimat perintah yang benar!",
     words: [
       {
         id: "1",
@@ -60,7 +60,7 @@ export const quizData = [
   {
     id: 2,
     type: "pilihan",
-    question: "Kalimat perintah yang menggunakan kata ajakan 'Ayo' adalah:",
+    question: "Kalimat perintah yang menggunakan kata ajakan 'Ayo' adalah ...",
     options: [
       { id: "a", text: "Ayo kita membersihkan kelas!" },
       { id: "b", text: "Ia menyapu lantai." },
@@ -71,7 +71,7 @@ export const quizData = [
   {
     id: 3,
     type: "susun",
-    question: "Susun kata berikut menjadi kalimat perintah yang tepat:",
+    question: "Susun kata berikut menjadi kalimat perintah yang tepat!",
     words: [
       {
         id: "1",

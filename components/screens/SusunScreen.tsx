@@ -1,4 +1,11 @@
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Alert,
+  ScrollView,
+} from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useAudio } from "@/hooks/useAudioPlayer";
@@ -227,56 +234,63 @@ export default function SusunScreen({
   return (
     <Container style={styles.container}>
       <ExitButton />
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.instruction}>
-        Klik kotak-kotak kata di bawah untuk menyusun kalimat.
-      </Text>
 
-      <View style={styles.contentContainer}>
-        <Text style={styles.question}>{currentLatihan.question}</Text>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.instruction}>
+          Klik kotak-kotak kata di bawah untuk menyusun kalimat.
+        </Text>
 
-        {currentWordSet && (
-          <View style={styles.wordSetContainer}>
-            <Text style={styles.wordSetTitle}>
-              Soal {currentWordSetIndex + 1} dari {currentLatihan.words?.length}
-            </Text>
+        <View style={styles.contentContainer}>
+          <Text style={styles.question}>{currentLatihan.question}</Text>
 
-            <View style={styles.arrangedWordsContainer}>
-              <Text style={styles.arrangedWordsLabel}>Susunan Kalimat:</Text>
-              <View style={styles.arrangedWordsArea}>
-                {arrangedWords.length > 0 ? (
-                  arrangedWords.map((word, index) =>
-                    renderWordBox(word, index, true)
-                  )
-                ) : (
-                  <Text style={styles.emptyAreaText}>
-                    Susun kata-kata di sini
+          {currentWordSet && (
+            <View style={styles.wordSetContainer}>
+              <Text style={styles.wordSetTitle}>
+                Soal {currentWordSetIndex + 1} dari{" "}
+                {currentLatihan.words?.length}
+              </Text>
+
+              <View style={styles.arrangedWordsContainer}>
+                <Text style={styles.arrangedWordsLabel}>Susunan Kalimat:</Text>
+                <View style={styles.arrangedWordsArea}>
+                  {arrangedWords.length > 0 ? (
+                    arrangedWords.map((word, index) =>
+                      renderWordBox(word, index, true)
+                    )
+                  ) : (
+                    <Text style={styles.emptyAreaText}>
+                      Susun kata-kata di sini
+                    </Text>
+                  )}
+                </View>
+              </View>
+
+              <View style={styles.availableWordsContainer}>
+                <View style={styles.wordsToArrange}>
+                  {availableWords.map((word, index) =>
+                    renderWordBox(word, index, false)
+                  )}
+                </View>
+              </View>
+
+              {showResult && (
+                <View style={styles.resultContainer}>
+                  <Text style={styles.resultText}>
+                    {answerComparison.isCorrect ? "Benar!" : "Salah!"}
                   </Text>
-                )}
-              </View>
+                  <Text style={styles.correctAnswerText}>
+                    Jawaban yang benar: {currentWordSet.answer}
+                  </Text>
+                </View>
+              )}
             </View>
-
-            <View style={styles.availableWordsContainer}>
-              <View style={styles.wordsToArrange}>
-                {availableWords.map((word, index) =>
-                  renderWordBox(word, index, false)
-                )}
-              </View>
-            </View>
-
-            {showResult && (
-              <View style={styles.resultContainer}>
-                <Text style={styles.resultText}>
-                  {answerComparison.isCorrect ? "Benar!" : "Salah!"}
-                </Text>
-                <Text style={styles.correctAnswerText}>
-                  Jawaban yang benar: {currentWordSet.answer}
-                </Text>
-              </View>
-            )}
-          </View>
-        )}
-      </View>
+          )}
+        </View>
+      </ScrollView>
 
       <View style={styles.buttonContainer}>
         {showBackButton && (currentWordSetIndex > 0 || !isFirst) && (
@@ -316,16 +330,20 @@ export default function SusunScreen({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "space-around",
-    alignItems: "center",
     padding: Sizes.fixMedium,
     backgroundColor: Colors.Purple,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    alignItems: "center",
+    paddingBottom: Sizes.fixMedium,
   },
   title: {
     fontFamily: "Sniglet-ExtraBold",
     fontSize: Sizes.medium,
     color: Colors.White,
     marginBottom: Sizes.fixMedium,
+    marginTop: Sizes.fixMedium,
   },
   contentContainer: {
     flex: 1,
@@ -450,6 +468,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     width: "100%",
     gap: Sizes.fixSmall,
+    marginTop: Sizes.fixSmall,
   },
   button: {
     paddingVertical: Sizes.fixSmall,
