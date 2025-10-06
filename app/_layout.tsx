@@ -46,8 +46,8 @@ function RootLayoutNav() {
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         <Stack.Screen name="language" options={{ headerShown: false }} />
         <Stack.Screen name="finish" options={{ headerShown: false }} />
-        <Stack.Screen name="(inggris)" options={{ headerShown: false }} />
-        <Stack.Screen name="(indonesia)" options={{ headerShown: false }} />
+        <Stack.Screen name="english" options={{ headerShown: false }} />
+        <Stack.Screen name="indonesia" options={{ headerShown: false }} />
         <Stack.Screen name="(dashboard)" options={{ headerShown: false }} />
       </Stack>
       <ConfirmationModal />

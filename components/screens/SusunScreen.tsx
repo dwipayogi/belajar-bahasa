@@ -132,12 +132,25 @@ export default function SusunScreen({
 
     await new Promise((resolve) => setTimeout(resolve, AUDIO_DELAY));
 
+    // Simpan hasil dengan ID unik yang mencakup currentWordSetIndex
+    // Ini memastikan setiap soal dalam word set tersimpan secara terpisah
+    const uniqueQuestionNumber = currentId + currentWordSetIndex;
+
+    console.log("Saving quiz result:", {
+      questionId: currentId,
+      wordSetIndex: currentWordSetIndex,
+      uniqueQuestionNumber,
+      isCorrect,
+      type,
+      subcategory,
+    });
+
     await QuizResultHelper.saveAndSyncQuizResult(
       "Indonesia",
       type,
       "Drag_n_Drop",
       subcategory,
-      currentId,
+      uniqueQuestionNumber,
       isCorrect
     );
 
@@ -150,6 +163,7 @@ export default function SusunScreen({
     type,
     subcategory,
     currentId,
+    currentWordSetIndex,
   ]);
 
   const handleNext = useCallback(async () => {
