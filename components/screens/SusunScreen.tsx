@@ -134,7 +134,7 @@ export default function SusunScreen({
 
     // Simpan hasil dengan ID unik yang mencakup currentWordSetIndex
     // Ini memastikan setiap soal dalam word set tersimpan secara terpisah
-    const uniqueQuestionNumber = currentId + currentWordSetIndex;
+    const uniqueQuestionNumber = currentId * 10 + currentWordSetIndex + 1;
 
     console.log("Saving quiz result:", {
       questionId: currentId,
