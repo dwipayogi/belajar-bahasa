@@ -69,15 +69,15 @@ export default function ColorDetailScreen() {
 
   const handleNext = () => {
     if (!isLast) {
-      router.push(`/english/color/${currentId + 1}` as any);
+      router.replace(`/english/color/${currentId + 1}` as any);
     } else {
-      router.push("/english/color/quiz/fill" as any);
+      router.replace("/english/color/quiz/fill" as any);
     }
   };
 
   const handlePrevious = () => {
     if (!isFirst) {
-      router.push(`/english/color/${currentId - 1}` as any);
+      router.replace(`/english/color/${currentId - 1}` as any);
     }
   };
 

@@ -27,7 +27,7 @@ const Tujuan = memo(
     const router = useRouter();
 
     const handleNavigation = useCallback(() => {
-      router.push(navigationPath as any);
+      router.replace(navigationPath as any);
     }, [router, navigationPath]);
 
     return (

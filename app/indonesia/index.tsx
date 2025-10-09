@@ -1,5 +1,6 @@
 import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter, useNavigation } from "expo-router";
+import { CommonActions } from "@react-navigation/native";
 import { Image } from "expo-image";
 import { useEffect } from "react";
 
@@ -16,7 +17,6 @@ export default function IndonesiaScreen() {
     const resetScores = async () => {
       await UserSessionManager.resetScore();
     };
-
     resetScores();
   }, []);
 

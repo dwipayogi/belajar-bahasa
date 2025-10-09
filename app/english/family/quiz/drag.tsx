@@ -106,7 +106,7 @@ export default function PersonMatchingGame() {
         );
       }
 
-      router.push("/english/family/quiz/listening" as any);
+      router.replace("/english/family/quiz/listening" as any);
     }
   };
 

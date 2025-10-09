@@ -49,15 +49,15 @@ export default function FamilyDetailScreen() {
 
   const handleNext = () => {
     if (!isLast) {
-      router.push(`/english/family/${currentId + 1}` as any);
+      router.replace(`/english/family/${currentId + 1}` as any);
     } else {
-      router.push("/english/family/quiz/drag" as any);
+      router.replace("/english/family/quiz/drag" as any);
     }
   };
 
   const handlePrevious = () => {
     if (!isFirst) {
-      router.push(`/english/family/${currentId - 1}` as any);
+      router.replace(`/english/family/${currentId - 1}` as any);
     }
   };
 

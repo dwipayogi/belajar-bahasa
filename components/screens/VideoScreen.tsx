@@ -92,7 +92,7 @@ const VideoScreen = memo(
             title="Lanjut"
             textColor={Colors.White}
             onPress={() => {
-              router.dismiss(1);
+              router.dismiss(5);
               router.push(nextRoute as any);
             }}
             style={styles.buttonNext}

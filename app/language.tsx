@@ -15,7 +15,7 @@ export default function LanguageScreen() {
   async function handleLanguageSelect(language: "indonesia" | "english") {
     // Update current language di session
     await UserSessionManager.updateCurrentLanguage(language);
-    router.push(`/${language}`);
+    router.replace(`/${language}`);
   }
 
   useEffect(() => {

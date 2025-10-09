@@ -97,7 +97,7 @@ export default function FamilyListeningQuiz() {
         setHasAnswered(false);
       } else {
         // Quiz selesai, navigasi ke halaman finish
-        router.push("/finish" as any);
+        router.replace("/finish" as any);
       }
     } else {
       handleSubmit();
@@ -110,7 +110,7 @@ export default function FamilyListeningQuiz() {
         <Text style={styles.title}>No listening questions available</Text>
         <Button
           title="Back to Family"
-          onPress={() => router.push("/english/family" as any)}
+          onPress={() => router.replace("/english/family" as any)}
         />
       </Container>
     );

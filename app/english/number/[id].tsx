@@ -48,15 +48,15 @@ export default function NumberDetailScreen() {
 
   const handleNext = () => {
     if (!isLast) {
-      router.push(`/english/number/${currentId + 1}` as any);
+      router.replace(`/english/number/${currentId + 1}` as any);
     } else {
-      router.push("/english/number/quiz/1" as any);
+      router.replace("/english/number/quiz/1" as any);
     }
   };
 
   const handlePrevious = () => {
     if (!isFirst) {
-      router.push(`/english/number/${currentId - 1}` as any);
+      router.replace(`/english/number/${currentId - 1}` as any);
     }
   };
 

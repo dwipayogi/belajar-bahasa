@@ -136,15 +136,6 @@ export default function SusunScreen({
     // Ini memastikan setiap soal dalam word set tersimpan secara terpisah
     const uniqueQuestionNumber = currentId * 10 + currentWordSetIndex + 1;
 
-    console.log("Saving quiz result:", {
-      questionId: currentId,
-      wordSetIndex: currentWordSetIndex,
-      uniqueQuestionNumber,
-      isCorrect,
-      type,
-      subcategory,
-    });
-
     await QuizResultHelper.saveAndSyncQuizResult(
       "Indonesia",
       type,
@@ -172,9 +163,9 @@ export default function SusunScreen({
         setCurrentWordSetIndex((prev) => prev + 1);
       } else if (!navigationInfo.isLast) {
         const basePath = redirectPath.split("/").slice(0, -1).join("/");
-        router.push(`${basePath}/${currentId + 1}` as any);
+        router.replace(`${basePath}/${currentId + 1}` as any);
       } else {
-        router.push((nextPath || "/finish") as any);
+        router.replace((nextPath || "/finish") as any);
       }
     } else {
       handleSubmit();
@@ -196,7 +187,7 @@ export default function SusunScreen({
       setCurrentWordSetIndex((prev) => prev - 1);
     } else if (!navigationInfo.isFirst) {
       const basePath = redirectPath.split("/").slice(0, -1).join("/");
-      router.push(`${basePath}/${currentId - 1}` as any);
+      router.replace(`${basePath}/${currentId - 1}` as any);
     }
   }, [
     currentWordSetIndex,

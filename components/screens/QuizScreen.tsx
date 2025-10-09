@@ -121,25 +121,25 @@ export default function QuizScreen({
       if (!navigationInfo.isLast) {
         const nextChoiceItem = choiceData.find((item) => item.id > currentId);
         if (nextChoiceItem) {
-          router.push(`${basePath}/${nextChoiceItem.id}` as any);
+          router.replace(`${basePath}/${nextChoiceItem.id}` as any);
         } else {
           const susunQuestions = fullData.filter(
             (item) => item.type === "susun"
           );
           if (susunQuestions.length > 0) {
             const susunPath = basePath.replace("/pilihan", "/susun");
-            router.push(`${susunPath}/${susunQuestions[0].id}` as any);
+            router.replace(`${susunPath}/${susunQuestions[0].id}` as any);
           } else {
-            router.push("/finish" as any);
+            router.replace("/finish" as any);
           }
         }
       } else {
         const susunQuestions = fullData.filter((item) => item.type === "susun");
         if (susunQuestions.length > 0) {
           const susunPath = basePath.replace("/pilihan", "/susun");
-          router.push(`${susunPath}/${susunQuestions[0].id}` as any);
+          router.replace(`${susunPath}/${susunQuestions[0].id}` as any);
         } else {
-          router.push("/finish" as any);
+          router.replace("/finish" as any);
         }
       }
     } else {
@@ -163,7 +163,7 @@ export default function QuizScreen({
         .sort((a, b) => b.id - a.id)[0];
 
       if (previousChoiceItem) {
-        router.push(`${basePath}/${previousChoiceItem.id}` as any);
+        router.replace(`${basePath}/${previousChoiceItem.id}` as any);
       }
     }
   }, [navigationInfo.isFirst, choiceData, currentId, basePath, router]);

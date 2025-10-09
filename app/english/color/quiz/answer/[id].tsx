@@ -73,9 +73,9 @@ export default function QuizPage() {
     const hasNextQuestion = questions.find((q) => q.id === nextQuestionId);
 
     if (hasNextQuestion) {
-      router.push(`/english/color/quiz/answer/${nextQuestionId}`);
+      router.replace(`/english/color/quiz/answer/${nextQuestionId}`);
     } else {
-      router.push("/english/color/quiz/drag");
+      router.replace("/english/color/quiz/drag");
     }
   };
 

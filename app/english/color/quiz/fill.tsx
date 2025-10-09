@@ -131,7 +131,7 @@ export default function ColorQuizScreen() {
       );
     }
 
-    router.push("/english/color/quiz/answer/1" as any);
+    router.replace("/english/color/quiz/answer/1" as any);
   };
 
   const getInputBorderColor = (questionIndex: number, letterIndex: number) => {

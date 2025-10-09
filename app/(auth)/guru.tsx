@@ -35,7 +35,7 @@ export default function GuruScreen() {
       );
       if (response.ok) {
         Keyboard.dismiss(); // ensure no input remains focused before navigation
-        router.push("/(dashboard)/language");
+        router.replace("/(dashboard)/language");
       } else {
         Alert.alert("Username atau password salah");
       }

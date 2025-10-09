@@ -27,7 +27,7 @@ export default function SiswaScreen() {
     setIsLoading(true);
     try {
       await UserSessionManager.initializeSession(formattedName, "siswa");
-      router.push("/language");
+      router.replace("/language");
     } catch (error) {
       Alert.alert("Error", "Terjadi kesalahan saat login. Silakan coba lagi.");
     } finally {

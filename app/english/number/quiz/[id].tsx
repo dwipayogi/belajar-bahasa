@@ -34,10 +34,6 @@ export default function NumberQuizScreen() {
   const backgroundColor =
     backgroundColors[(currentId - 1) % backgroundColors.length];
 
-  const previousPageColor =
-    currentId > 1
-      ? backgroundColors[(currentId - 2) % backgroundColors.length]
-      : Colors.White;
   const nextPageColor =
     currentId < numbersQuiz.length
       ? backgroundColors[currentId % backgroundColors.length]
@@ -52,9 +48,9 @@ export default function NumberQuizScreen() {
   const handleNext = () => {
     if (showResult) {
       if (!isLast) {
-        router.push(`/english/number/quiz/${currentId + 1}` as any);
+        router.replace(`/english/number/quiz/${currentId + 1}` as any);
       } else {
-        router.push("/finish" as any);
+        router.replace("/finish" as any);
       }
     } else {
       handleSubmit();

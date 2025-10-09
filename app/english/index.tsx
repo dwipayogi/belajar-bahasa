@@ -95,12 +95,12 @@ const styles = StyleSheet.create({
     bottom: 40,
   },
   image: {
-    width: 1000,
-    height: 1400,
+    width: 800,
+    height: 1000,
     resizeMode: "contain",
     position: "absolute",
     top: 200,
-    left: -240,
+    left: -300,
     zIndex: -1,
   },
   textBase: {

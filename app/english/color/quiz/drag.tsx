@@ -99,7 +99,7 @@ export default function ColorMatchingGame() {
         );
       }
 
-      router.push("/finish" as any);
+      router.replace("/finish" as any);
     }
   };
 
