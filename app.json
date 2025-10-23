@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "belajar-bahasa",
-    "slug": "belajar-bahasa",
+    "name": "Duo Lingua",
+    "slug": "duo-lingua",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "belajarbahasa",
+    "scheme": "duolingua",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {

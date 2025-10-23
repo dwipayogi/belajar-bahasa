@@ -111,8 +111,8 @@ const styles = StyleSheet.create({
     bottom: 40,
   },
   image: {
-    width: 1000,
-    height: 1400,
+    width: 600,
+    height: 1000,
     resizeMode: "contain",
     position: "absolute",
     top: 200,
@@ -146,8 +146,8 @@ const styles = StyleSheet.create({
     borderRadius: Sizes.fixLarge,
   },
   buttonImage: {
-    width: Sizes.medium * 1.7,
-    height: Sizes.medium * 1.7,
+    width: Sizes.medium * 1.4,
+    height: Sizes.medium * 1.4,
     resizeMode: "contain",
   },
 });

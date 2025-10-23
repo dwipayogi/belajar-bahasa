@@ -53,23 +53,23 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = () => {
 
       if (isAtMainHome) {
         // Jika sudah di home utama, tetap di home
-        router.push("/language" as any);
+        router.replace("/language" as any);
       } else if (isAtIndonesiaHome || isAtEnglishHome) {
         // Jika sudah di home bahasa, kembali ke menu awal
-        router.push("/language" as any);
+        router.replace("/language" as any);
       } else if (currentLanguage === "indonesia" && isInIndonesiaSection) {
         // Jika di bagian Indonesia tapi bukan di home Indonesia, ke home Indonesia
-        router.push("/indonesia" as any);
+        router.replace("/indonesia" as any);
       } else if (currentLanguage === "english" && isInEnglishSection) {
         // Jika di bagian English tapi bukan di home English, ke home English
-        router.push("/english" as any);
+        router.replace("/english" as any);
       } else {
         // Default: kembali ke menu awal
-        router.push("/language" as any);
+        router.replace("/language" as any);
       }
     } catch (error) {
       hideModal();
-      router.push("/language" as any);
+      router.replace("/language" as any);
     }
   }
 

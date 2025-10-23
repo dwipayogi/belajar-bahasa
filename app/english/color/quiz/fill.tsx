@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Text, StyleSheet, View } from "react-native";
+import { Text, StyleSheet, View, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 
 import Container from "@/components/container";
@@ -135,10 +135,10 @@ export default function ColorQuizScreen() {
   };
 
   const getInputBorderColor = (questionIndex: number, letterIndex: number) => {
-    if (!isSubmitted) return Colors.Black;
+    if (!isSubmitted) return Colors.White;
 
     const answer = answers[questionIndex];
-    if (!answer) return Colors.Black;
+    if (!answer) return Colors.White;
 
     return answer.isCorrect ? Colors.Green : Colors.Red;
   };
@@ -146,82 +146,90 @@ export default function ColorQuizScreen() {
   return (
     <Container style={styles.container}>
       <ExitButton />
-      <View>
-        <Text style={styles.pageTitle}>Quiz</Text>
-        <Text style={styles.subtitle}>
-          Isilah kotak kosong supaya menjadi nama warna
-        </Text>
-      </View>
-
-      {questions.map((question, questionIndex) => (
-        <View key={question.id} style={styles.questionBox}>
-          <View style={styles.inputWrapper}>
-            <View style={styles.inputContainer}>
-              {Array.from({ length: question.word.length }).map(
-                (_, letterIndex) => (
-                  <TextInputComponent
-                    key={letterIndex}
-                    ref={(el: any) => {
-                      if (!inputRefs.current[questionIndex]) {
-                        inputRefs.current[questionIndex] = [];
-                      }
-                      inputRefs.current[questionIndex][letterIndex] = el;
-                    }}
-                    style={[
-                      styles.letterInput,
-                      question.prefilledIndex === letterIndex
-                        ? styles.prefilledInput
-                        : {},
-                      {
-                        borderColor: getInputBorderColor(
-                          questionIndex,
-                          letterIndex
-                        ),
-                        borderWidth: isSubmitted ? 3 : 1,
-                      },
-                    ]}
-                    maxLength={1}
-                    value={userInputs[questionIndex]?.[letterIndex] || ""}
-                    onChangeText={(text) =>
-                      handleInputChange(text, questionIndex, letterIndex)
-                    }
-                    autoCapitalize="none"
-                    editable={
-                      question.prefilledIndex !== letterIndex && !isSubmitted
-                    }
-                  />
-                )
-              )}
-            </View>
-            {isSubmitted &&
-              answers[questionIndex] &&
-              !answers[questionIndex].isCorrect && (
-                <View style={styles.correctAnswerContainer}>
-                  <Text style={styles.correctAnswerLabel}>Correct answer:</Text>
-                  <Text style={styles.correctAnswerText}>
-                    {question.word.toUpperCase()}
-                  </Text>
-                </View>
-              )}
-          </View>
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <View>
+          <Text style={styles.pageTitle}>Quiz</Text>
+          <Text style={styles.subtitle}>
+            Isilah kotak kosong supaya menjadi nama warna
+          </Text>
         </View>
-      ))}
 
-      <View style={styles.buttonContainer}>
-        <Button
-          title={isSubmitted ? "Next" : "Check Answers"}
-          textColor={Colors.White}
-          style={[
-            styles.button,
-            {
-              backgroundColor: Colors.Black,
-              opacity: isAllInputsFilled() ? 1 : 0.5,
-            },
-          ]}
-          onPress={handleNext}
-          disabled={!isAllInputsFilled()}
-        />
-      </View>
+        {questions.map((question, questionIndex) => (
+          <View key={question.id} style={styles.questionBox}>
+            <View style={styles.inputWrapper}>
+              <View style={styles.inputContainer}>
+                {Array.from({ length: question.word.length }).map(
+                  (_, letterIndex) => (
+                    <TextInputComponent
+                      key={letterIndex}
+                      ref={(el: any) => {
+                        if (!inputRefs.current[questionIndex]) {
+                          inputRefs.current[questionIndex] = [];
+                        }
+                        inputRefs.current[questionIndex][letterIndex] = el;
+                      }}
+                      style={[
+                        styles.letterInput,
+                        question.prefilledIndex === letterIndex
+                          ? styles.prefilledInput
+                          : {},
+                        {
+                          borderColor: getInputBorderColor(
+                            questionIndex,
+                            letterIndex
+                          ),
+                          borderWidth: isSubmitted ? 3 : 1,
+                        },
+                      ]}
+                      maxLength={1}
+                      value={userInputs[questionIndex]?.[letterIndex] || ""}
+                      onChangeText={(text) =>
+                        handleInputChange(text, questionIndex, letterIndex)
+                      }
+                      autoCapitalize="none"
+                      editable={
+                        question.prefilledIndex !== letterIndex && !isSubmitted
+                      }
+                    />
+                  )
+                )}
+              </View>
+              {isSubmitted &&
+                answers[questionIndex] &&
+                !answers[questionIndex].isCorrect && (
+                  <View style={styles.correctAnswerContainer}>
+                    <Text style={styles.correctAnswerLabel}>
+                      Correct answer:
+                    </Text>
+                    <Text style={styles.correctAnswerText}>
+                      {question.word.toUpperCase()}
+                    </Text>
+                  </View>
+                )}
+            </View>
+          </View>
+        ))}
+
+        <View style={styles.buttonContainer}>
+          <Button
+            title={isSubmitted ? "Next" : "Check Answers"}
+            textColor={Colors.White}
+            style={[
+              styles.button,
+              {
+                backgroundColor: Colors.Black,
+                opacity: isAllInputsFilled() ? 1 : 0.5,
+              },
+            ]}
+            onPress={handleNext}
+            disabled={!isAllInputsFilled()}
+          />
+        </View>
+      </ScrollView>
     </Container>
   );
 }
@@ -230,20 +238,28 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: Sizes.fixMedium,
+    justifyContent: "flex-start",
+    alignItems: "center",
+    backgroundColor: Colors.LightBlue,
+  },
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: "space-around",
     alignItems: "center",
-    backgroundColor: Colors.White,
+    width: "100%",
+    paddingBottom: Sizes.fixLarge,
   },
   pageTitle: {
     fontFamily: "Sniglet-ExtraBold",
     fontSize: Sizes.small,
     textAlign: "center",
+    color: Colors.White,
   },
   subtitle: {
     fontFamily: "Sniglet-Regular",
     fontSize: Sizes.xSmall / 1.2,
     textAlign: "center",
-    color: Colors.Black,
+    color: Colors.White,
     opacity: 0.8,
   },
   questionBox: {
@@ -263,14 +279,14 @@ const styles = StyleSheet.create({
     marginTop: Sizes.fixSmall,
   },
   letterInput: {
-    width: Sizes.small,
-    height: Sizes.small,
+    width: Sizes.small * 1.2,
+    height: Sizes.small * 1.2,
     textAlign: "center",
     margin: Sizes.fixXSmall,
     fontSize: Sizes.xSmall,
     backgroundColor: "rgba(255, 255, 255, 0.2)",
-    borderColor: Colors.Black,
-    color: Colors.Black,
+    borderColor: Colors.White,
+    color: Colors.White,
   },
   prefilledInput: {
     backgroundColor: "rgba(255, 255, 255, 0.5)",
