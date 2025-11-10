@@ -7,7 +7,7 @@ import TextInputComponent from "@/components/ui/textInput";
 import { ExitButton, Button } from "@/components/ui/button";
 import { Colors } from "@/constants/Colors";
 import Sizes from "@/constants/Sizes";
-import { colorsQuiz, FillBlankQuestion } from "@/data/color";
+import { colorsQuiz, FillBlankQuestion, matchingColors } from "@/data/color";
 import { QuizResultHelper } from "@/utils/userSession";
 
 export default function ColorQuizScreen() {
@@ -19,6 +19,11 @@ export default function ColorQuizScreen() {
 
   const quizId = 1;
   const questions = colorsQuiz[quizId - 1].questions as FillBlankQuestion[];
+
+  const getColorForWord = (word: string) => {
+    const item = matchingColors.find((c) => c.id === word.toLowerCase());
+    return item ? item.color : "#CCCCCC";
+  };
 
   useEffect(() => {
     inputRefs.current = questions.map(() => []);
@@ -161,6 +166,14 @@ export default function ColorQuizScreen() {
         {questions.map((question, questionIndex) => (
           <View key={question.id} style={styles.questionBox}>
             <View style={styles.inputWrapper}>
+              <View style={styles.colorSwatchContainer}>
+                <View
+                  style={[
+                    styles.colorSwatch,
+                    { backgroundColor: getColorForWord(question.word) },
+                  ]}
+                />
+              </View>
               <View style={styles.inputContainer}>
                 {Array.from({ length: question.word.length }).map(
                   (_, letterIndex) => (
@@ -270,6 +283,18 @@ const styles = StyleSheet.create({
   inputWrapper: {
     width: "100%",
     alignItems: "center",
+  },
+  colorSwatchContainer: {
+    width: "100%",
+    alignItems: "center",
+    marginTop: Sizes.fixSmall,
+  },
+  colorSwatch: {
+    width: Sizes.small * 2,
+    height: Sizes.small * 1,
+    borderRadius: Sizes.fixSmall,
+    borderWidth: 1,
+    borderColor: "rgba(0,0,0,0.15)",
   },
   inputContainer: {
     flexDirection: "row",
