@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -22,7 +22,11 @@ export default function QuizPage() {
 
   const currentQuestion = questions.find((q) => q.id === currentId);
 
-  const { playTrueAnswer, playWrongAnswer } = useAudio();
+  const { playTrueAnswer, playWrongAnswer, stopAllAudio } = useAudio();
+
+  useEffect(() => {
+    return () => stopAllAudio();
+  }, []);
 
   if (!currentQuestion) {
     return (
