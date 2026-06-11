@@ -170,7 +170,7 @@ const UserDetailPage = () => {
     const tLocal = (key: string) =>
       TRANSLATIONS[localeKey][key] || TRANSLATIONS.en[key] || key;
     const response = await fetch(
-      `https://isolab-ft-uny.space/api/users/${id}/answers/${savedLang}`
+      `https://belajar-bahasa-api.vercel.app/api/users/${id}/answers/${savedLang}`
     );
     const result: ApiResponse = await response.json();
     if (result.success && result.data) {

@@ -45,7 +45,7 @@ export interface QuizResult {
   answer: boolean;
 }
 
-const API_BASE_URL = "https://isolab-ft-uny.space/api";
+const API_BASE_URL = "https://belajar-bahasa-api.vercel.app/api";
 
 const USER_SESSION_KEY = "userSession";
 const QUIZ_RESULTS_KEY = "quizResults";

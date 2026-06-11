@@ -121,7 +121,7 @@ const Dashboard = () => {
 
         // Fetch users data
         const response = await fetch(
-          `https://isolab-ft-uny.space/api/users/language/${savedLang}`
+          `https://belajar-bahasa-api.vercel.app/api/users/language/${savedLang}`
         );
 
         if (!response.ok) {

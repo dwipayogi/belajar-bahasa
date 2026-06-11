@@ -24,7 +24,7 @@ export default function GuruScreen() {
     setIsLoading(true);
     try {
       let response = await fetch(
-        `https://isolab-ft-uny.space/api/users/login`,
+        `https://belajar-bahasa-api.vercel.app/api/users/login`,
         {
           method: "POST",
           headers: {
