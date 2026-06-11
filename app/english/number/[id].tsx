@@ -1,4 +1,10 @@
-import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
+import {
+  Text,
+  StyleSheet,
+  View,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import AntDesign from "@expo/vector-icons/AntDesign";
@@ -61,57 +67,62 @@ export default function NumberDetailScreen() {
   };
 
   return (
-    <Container style={[styles.container, { backgroundColor }]}>
-      <ExitButton />
-      <Text style={styles.title}>{currentNumber.subtitle}</Text>
-      <View style={styles.imageContainer}>
-        {Array.from({ length: currentId }, (_, index) => (
-          <Image
-            key={index}
-            source={currentNumber.image}
-            style={styles.image}
-          />
-        ))}
-        {currentId === 0 && (
-          <View style={styles.zeroContainer}>
-            <Text style={styles.zeroText}>∅</Text>
-          </View>
-        )}
-      </View>
-      <View style={styles.textContainer}>
-        <Text style={styles.subtitle}>{currentNumber.title}</Text>
-        <Text style={styles.translation}>{currentNumber.translation}</Text>
-      </View>
-
-      <View style={styles.multiButtonContainer}>
-        <TouchableOpacity style={styles.playButton} onPress={playAudio}>
-          <AntDesign name="sound" size={Sizes.xSmall} color="black" />
-        </TouchableOpacity>
-
-        <View style={styles.buttonContainer}>
-          {!isFirst && (
-            <Button
-              title="Previous"
-              textColor={Colors.White}
-              style={[styles.button, { backgroundColor: previousPageColor }]}
-              onPress={handlePrevious}
+    <Container style={{ flex: 1, backgroundColor }}>
+      <ScrollView
+        contentContainerStyle={styles.scrollContainer}
+        showsVerticalScrollIndicator={true}
+      >
+        <ExitButton />
+        <Text style={styles.title}>{currentNumber.subtitle}</Text>
+        <View style={styles.imageContainer}>
+          {Array.from({ length: currentId }, (_, index) => (
+            <Image
+              key={index}
+              source={currentNumber.image}
+              style={styles.image}
             />
+          ))}
+          {currentId === 0 && (
+            <View style={styles.zeroContainer}>
+              <Text style={styles.zeroText}>∅</Text>
+            </View>
           )}
-          <Button
-            textColor={Colors.White}
-            title={isLast ? "Finish" : "Next"}
-            style={[styles.button, { backgroundColor: nextPageColor }]}
-            onPress={handleNext}
-          />
         </View>
-      </View>
+        <View style={styles.textContainer}>
+          <Text style={styles.subtitle}>{currentNumber.title}</Text>
+          <Text style={styles.translation}>{currentNumber.translation}</Text>
+        </View>
+
+        <View style={styles.multiButtonContainer}>
+          <TouchableOpacity style={styles.playButton} onPress={playAudio}>
+            <AntDesign name="sound" size={Sizes.xSmall} color="black" />
+          </TouchableOpacity>
+
+          <View style={styles.buttonContainer}>
+            {!isFirst && (
+              <Button
+                title="Previous"
+                textColor={Colors.White}
+                style={[styles.button, { backgroundColor: previousPageColor }]}
+                onPress={handlePrevious}
+              />
+            )}
+            <Button
+              textColor={Colors.White}
+              title={isLast ? "Finish" : "Next"}
+              style={[styles.button, { backgroundColor: nextPageColor }]}
+              onPress={handleNext}
+            />
+          </View>
+        </View>
+      </ScrollView>
     </Container>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  scrollContainer: {
+    flexGrow: 1,
     justifyContent: "space-around",
     alignItems: "center",
     padding: Sizes.fixMedium,
