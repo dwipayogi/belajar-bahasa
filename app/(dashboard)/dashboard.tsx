@@ -10,7 +10,7 @@ import {
   Dimensions,
   RefreshControl,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Colors } from "@/constants/Colors";
@@ -245,8 +245,6 @@ const Dashboard = () => {
     [getMedal, getInitials]
   );
 
-  const insets = useSafeAreaInsets();
-
   // Render loading state
   if (loading && !refreshing) {
     return (
@@ -258,7 +256,7 @@ const Dashboard = () => {
   }
 
   return (
-    <View style={[styles.container, { paddingTop: Math.max(insets.top, 20), paddingBottom: Math.max(insets.bottom, 20), paddingLeft: Math.max(insets.left, 20), paddingRight: Math.max(insets.right, 20) }]}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.headerContainer}>
         <View>
           <Text style={styles.title}>{t("title")}</Text>
@@ -328,7 +326,7 @@ const Dashboard = () => {
           </TouchableOpacity>
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -338,6 +336,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#f5f7fb",
+    padding: 20,
   },
   decorationCircleBig: {
     position: "absolute",

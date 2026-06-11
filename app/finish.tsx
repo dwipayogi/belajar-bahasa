@@ -17,10 +17,9 @@ export default function FinishScreen() {
     null
   );
 
-  const { playFinishQuiz, stopAllAudio } = useAudio();
+  const { playFinishQuiz } = useAudio();
 
   const handleBackToHome = () => {
-    stopAllAudio();
     router.dismiss(15);
     if (language === "english") {
       router.push("/english");
@@ -60,8 +59,6 @@ export default function FinishScreen() {
     Vibration.vibrate(100);
     playFinishQuiz();
     fetchData();
-
-    return () => stopAllAudio();
   }, []);
 
   return (

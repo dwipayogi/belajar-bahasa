@@ -1,7 +1,6 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useEffect } from "react";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { useDynamicAudio } from "@/hooks/useAudioPlayer";
 
@@ -18,11 +17,7 @@ export default function NumberDetailScreen() {
   const currentId = parseInt(id as string);
   const currentNumber = numbers.find((num) => num.id === currentId);
   const currentAudio = numbers.find((num) => num.id === currentId)?.audio;
-  const { playAudio, stopAudio } = useDynamicAudio(currentAudio);
-
-  useEffect(() => {
-    return () => stopAudio();
-  }, []);
+  const { playAudio } = useDynamicAudio(currentAudio);
 
   if (!currentNumber) {
     router.replace("/english/number");

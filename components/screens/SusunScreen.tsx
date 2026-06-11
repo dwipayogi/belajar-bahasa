@@ -60,11 +60,7 @@ export default function SusunScreen({
   const [showResult, setShowResult] = useState(false);
   const [currentWordSetIndex, setCurrentWordSetIndex] = useState(0);
 
-  const { playTrueAnswer, playWrongAnswer, stopAllAudio } = useAudio();
-
-  useEffect(() => {
-    return () => stopAllAudio();
-  }, []);
+  const { playTrueAnswer, playWrongAnswer } = useAudio();
 
   const currentId = parseInt(id as string);
 
