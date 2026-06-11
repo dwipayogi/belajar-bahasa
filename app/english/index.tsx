@@ -13,7 +13,7 @@ import { UserSessionManager } from "@/utils/userSession";
 export default function EnglishScreen() {
   const router = useRouter();
   const audioSource = require("@/assets/audios/Hello.m4a");
-  const { playAudio, stopAudio } = useDynamicAudio(audioSource);
+  const { playAudio } = useDynamicAudio(audioSource);
 
   useEffect(() => {
     const resetScores = async () => {
@@ -22,8 +22,6 @@ export default function EnglishScreen() {
     };
     playAudio();
     resetScores();
-
-    return () => stopAudio();
   }, []);
 
   return (

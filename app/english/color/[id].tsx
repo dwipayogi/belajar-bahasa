@@ -1,7 +1,6 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useEffect } from "react";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { useDynamicAudio } from "@/hooks/useAudioPlayer";
 
@@ -18,11 +17,7 @@ export default function ColorDetailScreen() {
   const currentId = parseInt(id as string);
   const currentColor = colors.find((color) => color.id === currentId);
   const currentAudio = colors.find((color) => color.id === currentId)?.audio;
-  const { player, playAudio, stopAudio } = useDynamicAudio(currentAudio);
-
-  useEffect(() => {
-    return () => stopAudio();
-  }, []);
+  const { player, playAudio } = useDynamicAudio(currentAudio);
 
   if (!currentColor) {
     router.replace("/english/color");
