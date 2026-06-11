@@ -1,6 +1,7 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
+import { useEffect } from "react";
 import AntDesign from "@expo/vector-icons/AntDesign";
 import { useDynamicAudio } from "@/hooks/useAudioPlayer";
 
@@ -17,7 +18,11 @@ export default function FamilyDetailScreen() {
   const currentId = parseInt(id as string);
   const currentFamily = family.find((member) => member.id === currentId);
   const currentAudio = family.find((member) => member.id === currentId)?.audio;
-  const { playAudio } = useDynamicAudio(currentAudio);
+  const { playAudio, stopAudio } = useDynamicAudio(currentAudio);
+
+  useEffect(() => {
+    return () => stopAudio();
+  }, []);
 
   if (!currentFamily) {
     router.replace("/english/family");

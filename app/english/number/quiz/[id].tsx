@@ -1,7 +1,7 @@
 import { Text, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Image } from "expo-image";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Container from "@/components/container";
 import { ExitButton, Button } from "@/components/ui/button";
@@ -20,7 +20,11 @@ export default function NumberQuizScreen() {
   const currentId = parseInt(id as string);
   const currentQuiz = numbersQuiz.find((quiz) => quiz.id === currentId);
 
-  const { playTrueAnswer, playWrongAnswer } = useAudio();
+  const { playTrueAnswer, playWrongAnswer, stopAllAudio } = useAudio();
+
+  useEffect(() => {
+    return () => stopAllAudio();
+  }, []);
 
   if (!currentQuiz) {
     router.replace("/english/number");

@@ -29,10 +29,17 @@ export const useAudio = () => {
     finishQuizPlayer.play();
   };
 
+  const stopAllAudio = () => {
+    trueAnswerPlayer.pause();
+    wrongAnswerPlayer.pause();
+    finishQuizPlayer.pause();
+  };
+
   return {
     playTrueAnswer,
     playWrongAnswer,
     playFinishQuiz,
+    stopAllAudio,
     getAudioStatus,
   };
 };
@@ -45,8 +52,13 @@ export const useDynamicAudio = (audioSource: any) => {
     player.play();
   };
 
+  const stopAudio = () => {
+    player.pause();
+  };
+
   return {
     player,
     playAudio,
+    stopAudio,
   };
 };

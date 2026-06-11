@@ -8,7 +8,7 @@ import {
   Alert,
   TouchableOpacity,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocalSearchParams, router } from "expo-router";
 import { Colors } from "@/constants/Colors";
 import { FontAwesome } from "@expo/vector-icons";
@@ -259,8 +259,10 @@ const UserDetailPage = () => {
     );
   }
   const stats = getStatistics();
+  const insets = useSafeAreaInsets();
+
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={[styles.container, { paddingTop: Math.max(insets.top, 20), paddingBottom: Math.max(insets.bottom, 20), paddingLeft: Math.max(insets.left, 20), paddingRight: Math.max(insets.right, 20) }]}>
       <ScrollView style={styles.container}>
         <View style={styles.header}>
           <View style={styles.headerButtons}>
@@ -340,7 +342,7 @@ const UserDetailPage = () => {
           {userDetail.answers.map(renderAnswerCard)}
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 

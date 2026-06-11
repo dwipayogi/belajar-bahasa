@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from "react-native";
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
@@ -22,11 +22,18 @@ export default function FamilyListeningQuiz() {
 
   const listeningQuestions = familyQuiz.filter((q) => q.type === "listening");
   const currentQuestion = listeningQuestions[currentQuestionIndex];
-  const { playAudio: playQuestionAudio } = useDynamicAudio(
+  const { playAudio: playQuestionAudio, stopAudio: stopQuestionAudio } = useDynamicAudio(
     currentQuestion?.audio
   );
 
-  const { playTrueAnswer, playWrongAnswer } = useAudio();
+  const { playTrueAnswer, playWrongAnswer, stopAllAudio } = useAudio();
+
+  useEffect(() => {
+    return () => {
+      stopAllAudio();
+      stopQuestionAudio();
+    };
+  }, []);
 
   const getQuizOptions = (question: any) => {
     if (!question?.audio) return { options: [], correctAnswer: null };

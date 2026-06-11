@@ -6,7 +6,7 @@ import {
   ScrollView,
 } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { useAudio } from "@/hooks/useAudioPlayer";
 
 import Container from "@/components/container";
@@ -49,7 +49,11 @@ export default function QuizScreen({
   const [showResult, setShowResult] = useState(false);
 
   const currentId = parseInt(id as string);
-  const { playTrueAnswer, playWrongAnswer } = useAudio();
+  const { playTrueAnswer, playWrongAnswer, stopAllAudio } = useAudio();
+
+  useEffect(() => {
+    return () => stopAllAudio();
+  }, []);
 
   // Memoize filtered data and navigation info
   const { choiceData, currentItem, fullData, navigationInfo } = useMemo(() => {
