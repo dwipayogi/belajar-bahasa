@@ -56,7 +56,7 @@ export class UserSessionManager {
    */
   static async initializeSession(
     username: string,
-    role: "siswa" | "guru"
+    role: "siswa" | "guru",
   ): Promise<void> {
     const session: UserSession = {
       id: `temp_${Date.now()}`, // temporary ID sampai login ke server
@@ -81,7 +81,7 @@ export class UserSessionManager {
    */
   static async loginToServer(
     username: string,
-    password?: string
+    password?: string,
   ): Promise<boolean> {
     const response = await fetch(`${API_BASE_URL}/users`, {
       method: "POST",
@@ -112,7 +112,7 @@ export class UserSessionManager {
    * Update bahasa yang dipilih user
    */
   static async updateCurrentLanguage(
-    language: "indonesia" | "english"
+    language: "indonesia" | "english",
   ): Promise<void> {
     const session = await this.getUserSession();
     if (session) {
@@ -125,7 +125,7 @@ export class UserSessionManager {
    * Update session count berdasarkan bahasa quiz yang diselesaikan
    */
   static async updateSessionCount(
-    language: "indonesia" | "english"
+    language: "indonesia" | "english",
   ): Promise<void> {
     const session = await this.getUserSession();
     if (session) {
@@ -174,7 +174,7 @@ export const QuizResultHelper = {
     material: QuestionMaterial,
     number: number,
     answer: boolean,
-    sessionNumber?: number
+    sessionNumber?: number,
   ): Promise<void> {
     // Dapatkan session pengguna
     const session = await UserSessionManager.getUserSession();
@@ -213,7 +213,7 @@ export const QuizResultHelper = {
         r.title === quizResult.title &&
         r.type === quizResult.type &&
         r.material === quizResult.material &&
-        r.number === quizResult.number
+        r.number === quizResult.number,
     );
 
     if (matchIndex !== -1) {

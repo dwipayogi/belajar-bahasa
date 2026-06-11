@@ -105,7 +105,7 @@ const Dashboard = () => {
   // Memoize translator function
   const t = useCallback(
     (key: string) => TRANSLATIONS[locale][key] || TRANSLATIONS.en[key] || key,
-    [locale]
+    [locale],
   );
 
   // Fetch users data with improved error handling
@@ -121,7 +121,7 @@ const Dashboard = () => {
 
         // Fetch users data
         const response = await fetch(
-          `https://belajar-bahasa-api.vercel.app/api/users/language/${savedLang}`
+          `https://belajar-bahasa-api.vercel.app/api/users/language/${savedLang}`,
         );
 
         if (!response.ok) {
@@ -146,7 +146,7 @@ const Dashboard = () => {
         setRefreshing(false);
       }
     },
-    [t]
+    [t],
   );
 
   // Pull-to-refresh handler
@@ -189,7 +189,7 @@ const Dashboard = () => {
         <Text style={[styles.tableCellHeader]}>{t("headerScore")}</Text>
       </View>
     ),
-    [t]
+    [t],
   );
 
   // Render user row
@@ -242,7 +242,7 @@ const Dashboard = () => {
         </TouchableOpacity>
       );
     },
-    [getMedal, getInitials]
+    [getMedal, getInitials],
   );
 
   // Render loading state
